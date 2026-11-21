@@ -1,0 +1,1 @@
+The agent was interrupted by repeated model errors before finishing; partial work remains in the task container.
