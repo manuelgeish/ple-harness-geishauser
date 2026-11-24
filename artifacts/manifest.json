@@ -1,27 +1,28 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-11-21T16:15:17Z",
+  "created": "2026-11-24T07:45:07Z",
   "harness": {
     "name": "ple-runner-g",
     "model_api": "openai-compatible/gemini-2.5-flash",
-    "tree": "41627bfff59d920d932b0bfb27030b3e85c09ad638aeda9e66e696fc15085cc9",
+    "tree": "b386dc4e17e2c2b5140ee2aeae830325f382270ac4c22d0ea568bccf3f5b32a0",
     "files": {
       ".gitignore": "100644 e8b2b095b1dd3217a34ac297eb10cef3df71e833",
       "README.md": "100644 3cda0f5f39d28a1c5623a416bdf98cf3e49464de",
       "coerce_formats.py": "100644 88087f5c45e6a99be6b55ef4c1cc72c11f3d0ec4",
       "docs/writeup-outline.md": "100644 09ab45c44caa0d60743cb7e116598dfadf3b9484",
-      "harness.py": "100644 d3491b9aad5a068e45aa330bf7a9ac5eb35e87a7",
+      "harness.py": "100644 8916af8248c81ec8601b017c5c7a138d6c52ceb2",
       "index_context.py": "100644 80626780ac7669d552fbcb993708fa0d6e86011a",
       "package-lock.json": "100644 5dba6d2880e4966fca650af70db1c7345d14d20b",
       "package.json": "100644 701346d5e2e0f3fe4eee265d535319c0b8f634c5",
+      "py_check.py": "100644 7de7b972c00e0fe2b4b6d43141d500c929162645",
       "requirements.txt": "100644 7bc03d775075fc452cc88d8aa6292087dd8eec65",
       "serve.py": "100644 a0b209c2c38dc8204a48d1eb9e48b123f646707f",
       "submission.yaml": "100644 fc83f3833d1e3df8368d31a75792a325dd3561b8",
       "task-tools.ts": "100644 f0f8e7043d3d4c56e8c473b6af0686145706811b",
       "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40"
     },
-    "commit": "a1501f50fe84f9b8f7403a6009b90e9ab50ccf3d",
+    "commit": "46035c6e78e93d4f7666459b1696595fe7bab06d",
     "dirty": false
   },
   "tasks": {
@@ -144,12 +145,12 @@
       "skipped": []
     },
     "fire-test-validation-memo": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-runner-g-20261121-080504",
       "trial": "fire-test-validation-memo__nuyd5k4",
       "ended": "ok",
       "reward": 0.971154,
       "tree": "41627bfff59d920d932b0bfb27030b3e85c09ad638aeda9e66e696fc15085cc9",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "app/files/.context/Firm/HR/Billing/billing_by_engineer_2025.txt": "7d0e8f17a4d17f67679e6f96d5dc9fc3eebf129c",
         "app/files/.context/Firm/Ops/CFDME_staffing_assignments.txt": "8cffdd47c78bfd1f158853e88eb608a4c6a76e93",
@@ -180,6 +181,18 @@
         "app/files/output/validation_memo_E119.txt": "e95ad02c80c8674ad7da76db04c4bb23cd3a0cea",
         "app/files/redbutte_test_report.txt": "a8a9c8999a0c117b632aee36c5c05d29d9a94ff3"
       },
+      "final_message": "beab4abc24fe98051697254c3c3a7bb5df667ea6",
+      "deleted": [],
+      "skipped": []
+    },
+    "data-hall-mep-routing": {
+      "run": "ple-runner-g-20261124-074358",
+      "trial": "data-hall-mep-routing__HSwLCAg",
+      "ended": "ok",
+      "reward": 0.0,
+      "tree": "b386dc4e17e2c2b5140ee2aeae830325f382270ac4c22d0ea568bccf3f5b32a0",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {},
       "final_message": "beab4abc24fe98051697254c3c3a7bb5df667ea6",
       "deleted": [],
       "skipped": []
