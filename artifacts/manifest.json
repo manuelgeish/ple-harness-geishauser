@@ -1,7 +1,7 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-11-29T08:11:56Z",
+  "created": "2026-11-29T09:21:37Z",
   "harness": {
     "name": "ple-runner-g",
     "model_api": "openai-compatible/gemini-2.5-flash",
@@ -236,12 +236,12 @@
       "skipped": []
     },
     "landscape-sheet-revision": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-runner-g-20261129-080821",
       "trial": "landscape-sheet-revision__jqGNoMb",
       "ended": "ok",
       "reward": 1.0,
       "tree": "b386dc4e17e2c2b5140ee2aeae830325f382270ac4c22d0ea568bccf3f5b32a0",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "app/files/.context/Correspondence/Agency/DSR_Ph2_Comment_Response_Matrix.txt": "b2608cea7f0913a0e2d6b15fd5345be754af353c",
         "app/files/.context/Correspondence/Agency/DSR_Ph3_Transmittal_Clearance_Log.txt": "440f271389605a45ba8e8f686398ce307ea1393b",
@@ -275,6 +275,18 @@
         "app/files/output/memo_to_callaway_10-31-2026.md": "8c441ecc019858f1ce088643c53165f8fcec26be"
       },
       "final_message": "31a4bf34230e6d91a6e6f4a28f2c5307a115516c",
+      "deleted": [],
+      "skipped": []
+    },
+    "seismic-diaphragm-shear": {
+      "run": "ple-runner-g-20261129-092006",
+      "trial": "seismic-diaphragm-shear__MhWMcg8",
+      "ended": "ok",
+      "reward": 0.0,
+      "tree": "b386dc4e17e2c2b5140ee2aeae830325f382270ac4c22d0ea568bccf3f5b32a0",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {},
+      "final_message": "beab4abc24fe98051697254c3c3a7bb5df667ea6",
       "deleted": [],
       "skipped": []
     }
