@@ -1,0 +1,130 @@
+== sheet: Inputs
+Phase 3 Storm Drain HGL Calculation — Inputs |  |  | 
+Workbook prepared by Sundial Engineering & Survey — Project 2201-03 — Desert Sage Ranch Phase 3 |  |  | 
+Issued 07/2026, in support of the 08/21/2026 first submittal of the Phase 3 improvement plans. |  |  | 
+Project Information |  |  | 
+Item | Value |  | 
+Project | Desert Sage Ranch — Phase 3 |  | 
+Job Number | 2201-03 |  | 
+Location | Portion of Section 27, T. 22 S., R. 60 E., M.D.M., Enterprise, Clark County, Nevada |  | 
+Assessor Parcel No. | 177-27-201-001 |  | 
+Phase 3 Gross Area | 40.0 acres |  | 
+Number of Lots | 60 (half-acre single-family) |  | 
+Prepared by | Sundial Engineering & Survey |  | 
+Firm Address | 4720 South Rainbow Boulevard, Suite 210, Las Vegas, NV 89103 |  | 
+Nevada Certificate of Authority | NV COA #C-3874 |  | 
+Prepared for | Callaway Land Partners |  | 
+Worksheet Date | 07/2026 |  | 
+Supporting Submittal | Phase 3 first submittal — 08/21/2026 |  | 
+Basis and Criteria Source |  |  | 
+Item | Value |  | 
+Criteria Manual | Clark County Regional Flood Control District (CCRFCD) Hydrologic Criteria and Drainage Design Manual, edition applicable at time of preparation of the accepted master drainage study |  | 
+Governing Master Study | DSR Master Drainage Study, Sundial Engineering & Survey, Revision 1 dated 02/2022, accepted by CCRFCD 02/28/2022 |  | 
+Governing Storm | 100-year, 6-hour design storm (rainfall depth 2.38 in.) — governs storm drain sizing per CCRFCD manual and General Note 3 of the Phase 3 improvement plan set |  | 
+Peak Flow Source | Phase 3 Hydrology Worksheet, Sub-Basin Table and Peak Flows tab |  | 
+Analysis Reference | Line A trunk storm drain, Sheet C-8 of Phase 3 improvement plans (Sheets C-1 through C-9), Structures S-1 through S-14 |  | 
+Pipe Material | Class III reinforced concrete pipe (RCP), ASTM C76, per General Note 1 on Sheet C-8 |  | 
+Manning's Roughness | n = 0.013 (concrete pipe, per CCRFCD manual Table 800 default value) |  | 
+Full-flow Capacity Equation | Q = (1.486/n) · A · R^(2/3) · S^(1/2) — Manning's equation, U.S. customary units |  | 
+Friction Slope Equation | Sf = (n · V / 1.486 / R^(2/3))^2 — Manning's rearranged, used for surcharged pipe segments |  | 
+Junction Loss Method | HEC-22 / CCRFCD manual Section 900, energy-loss approach at junction structures using velocity head of outgoing pipe |  | 
+Freeboard Criterion | HGL to remain below rim elevation with minimum 0.5 ft clearance at all junction structures; 1.0 ft desired at trunk manholes per CCRFCD guidance |  | 
+Tailwater Assumption at Outfall to Detention Basin |  |  | 
+Item | Value |  | 
+Outfall structure | S-15 (Line B tie-in at north face of shared onsite detention basin, Sheet C-6) |  | 
+Design Storm at Outfall | 100-year, 6-hour peak inflow to shared onsite detention basin |  | 
+Tailwater Water Surface Elevation | 2,857.91 ft (NAVD 88) |  | 
+Tailwater Basis | Basin 100-year water surface elevation, 2,857.91 ft, from the storage-indication routing carried in the accepted master drainage study, Appendix D, and shown on Sheet C-9. The Line B outfall invert at S-15 is 2,852.50 ft, so the 60-in. outlet runs full and submerged at the design peak and the exit is modelled with Kex = 1.00. |  | 
+Sensitivity note | HGL computation was checked for a raised tailwater of 2,858.50 ft, the emergency spillway crest on Sheet C-9 and the highest water surface the basin can physically hold; HGL rises <= 0.4 ft at S-14 and diminishes rapidly upstream, and freeboard at all Line A structures remains above the CCRFCD 0.50 ft minimum. |  | 
+Basis Notes |  |  | 
+• Peak flows accumulated along Line A follow the sub-basin delineation carried on the Phase 3 Hydrology Worksheet (sub-basins 3A, 3B, 3C tributary to Line A; sub-basin 3D tributary to Line B upstream of the basin). |  |  | 
+• Structure numbering, station, rim elevation, pipe invert-in and invert-out, and pipe diameter values are taken verbatim from the Structure Schedule on Sheet C-8 of the improvement plans. |  |  | 
+• Pipe reach length is computed from the difference in stationing between consecutive S-structures along Line A; Reach 14 length is the plan-view length of the 60-inch RCP from S-14 south along Line B to the basin inflow structure S-15 as scaled from Sheet C-6. |  |  | 
+• Full-flow capacity is Manning's Q at the actual constructed slope of each reach. Where design flow exceeds full-flow capacity, the reach is analyzed as a surcharged (pressurized) pipe with velocity computed as Q divided by full cross-sectional area. |  |  | 
+• Junction losses at each structure are computed on the Junction Losses tab and added to the pipe friction losses on the HGL Summary tab. |  |  | 
+== sheet: Pipe Schedule
+Phase 3 Storm Drain — Pipe-by-Pipe Hydraulic Calculation, Line A (Sheet C-8) |  |  |  |  |  |  |  |  |  |  | 
+Structure numbering per Sheet C-8 of the Phase 3 improvement plans. Reaches 1 through 13 comprise the Line A trunk from S-1 (headwall/cleanout at STA 0+00.00) to S-14 (junction manhole tie to Line B at STA 26+49.65). Reach 14 is the 60-inch RCP outfall segment from S-14 south along Line B to the basin inflow structure S-15. |  |  |  |  |  |  |  |  |  |  | 
+Reach | From Node | To Node | Length (LF) | Diameter (in) | Slope (%) | Manning's n | Design Q (cfs) | Full-flow capacity (cfs) | Velocity (fps) | HGL Upstream (ft) | HGL Downstream (ft)
+R1 | S-1 | S-2 | 213.58 | 36 | 0.594 | 0.013 | 4 | 51.41 | 4.32 | 2872.67 | 2871.68
+R2 | S-2 | S-3 | 183.07 | 36 | 0.594 | 0.013 | 9 | 51.41 | 5.47 | 2871.68 | 2870.81
+R3 | S-3 | S-4 | 213.58 | 36 | 0.594 | 0.013 | 14 | 51.41 | 6.19 | 2870.81 | 2869.74
+R4 | S-4 | S-5 | 259.35 | 36 | 0.594 | 0.013 | 19 | 51.41 | 6.73 | 2869.74 | 2868.19
+R5 | S-5 | S-6 | 259.35 | 48 | 0.594 | 0.013 | 24 | 110.71 | 7.04 | 2868.19 | 2866.86
+R6 | S-6 | S-7 | 183.07 | 48 | 0.594 | 0.013 | 32 | 110.71 | 7.62 | 2866.86 | 2865.97
+R7 | S-7 | S-8 | 244.09 | 48 | 0.594 | 0.013 | 40 | 110.71 | 8.1 | 2865.97 | 2864.6
+R8 | S-8 | S-9 | 205.95 | 60 | 0.594 | 0.013 | 52 | 200.73 | 8.58 | 2864.6 | 2863.45
+R9 | S-9 | S-10 | 213.58 | 60 | 0.594 | 0.013 | 57 | 200.73 | 8.8 | 2863.45 | 2862.28
+R10 | S-10 | S-11 | 133.49 | 60 | 0.594 | 0.013 | 63 | 200.73 | 9.05 | 2862.28 | 2861.58
+R11 | S-11 | S-12 | 194.51 | 60 | 0.594 | 0.013 | 68 | 200.73 | 9.24 | 2861.58 | 2860.51
+R12 | S-12 | S-13 | 198.33 | 60 | 0.594 | 0.013 | 73 | 200.73 | 9.41 | 2860.51 | 2859.36
+R13 | S-13 | S-14 | 147.7 | 60 | 0.594 | 0.013 | 75 | 200.73 | 9.48 | 2859.36 | 2858.13
+R14 | S-14 | S-15 | 240 | 60 | 1.608 | 0.013 | 88.4 | 330.26 | 14.25 | 2858.13 | 2857.91
+Notes |  |  |  |  |  |  |  |  |  |  | 
+• Pipe slope is computed from the invert-out elevation of the upstream structure to the invert-in elevation of the downstream structure divided by pipe length. |  |  |  |  |  |  |  |  |  |  | 
+• Design Q values are the routed peak flows from the Phase 3 Hydrology Worksheet. Pipe sizes were set so that each reach conveys its design flow within full-flow capacity. |  |  |  |  |  |  |  |  |  |  | 
+• Design Q values reflect cumulative Phase 3 sub-basin runoff from the Hydrology Worksheet distributed along the Line A trunk between STA 0+00.00 and STA 26+49.65; sub-basins 3A, 3B and 3C are tributary to Line A. Sub-basin 3D drains to Line B upstream of the basin inflow. |  |  |  |  |  |  |  |  |  |  | 
+• Velocity is computed on the actual flow area at normal depth. Maximum 14.25 fps at R14, below the CCRFCD limit of 15 fps; the outfall discharges to the grouted rip-rap apron detailed on Sheet C-9. |  |  |  |  |  |  |  |  |  |  | 
+• HGL at each structure is the invert out from the Sheet C-8 Structure Schedule plus the normal depth computed from Manning at the design flow, since every reach conveys its design flow within full-flow capacity. |  |  |  |  |  |  |  |  |  |  | 
+• Line A parallels the recorded north boundary at a nominal 10.00 ft southerly offset, total run 2,649.67 ft at 0.5940 percent from S-1 invert out 2,872.10 to S-14 invert out 2,856.36. Line B then falls 1.608 percent over 240 LF to the basin inflow invert of 2,852.50. |  |  |  |  |  |  |  |  |  |  | 
+== sheet: Junction Losses
+Phase 3 Storm Drain — Junction Loss Application per CCRFCD Manual Section 900 |  |  |  |  | 
+Junction (structure) losses at each S-structure are computed as hj = Kj · V²/(2g), where V is the velocity in the outgoing pipe and Kj is the loss coefficient assigned per HEC-22 / CCRFCD manual Section 900 tables for the structure configuration (straight-through manhole, lateral inflow, curb inlet drop, bend, size change). Coefficients below are the values carried in the trunk HGL walkthrough. Entrance loss at S-1 (headwall entry from surface) and exit loss at S-15 (submerged outfall to basin) are shown at the ends of the table. |  |  |  |  | 
+Junction Loss Coefficient Table |  |  |  |  | 
+Structure | Configuration | Kj coefficient | V outgoing (fps) | V²/(2g) (ft) | Junction loss hj (ft)
+S-1 (entrance) | 5' dia. manhole (headwall / cleanout) | 0.5 | 4.32 | 0.289788819875776 | 0.144894409937888
+S-2 | Curb inlet + junction manhole | 0.3 | 5.47 | 0.464610248447205 | 0.139383074534161
+S-3 | Curb inlet | 0.3 | 6.19 | 0.59497049689441 | 0.178491149068323
+S-4 | Curb inlet + junction manhole | 0.35 | 6.73 | 0.703305900621118 | 0.246157065217391
+S-5 | Curb inlet | 0.3 | 7.04 | 0.769590062111801 | 0.23087701863354
+S-6 | Curb inlet + junction manhole | 0.75 | 7.62 | 0.901621118012422 | 0.676215838509317
+S-7 | Junction manhole | 0.2 | 8.1 | 1.01878881987578 | 0.203757763975155
+S-8 | Curb inlet + junction manhole | 0.8 | 8.58 | 1.14311180124224 | 0.914489440993789
+S-9 | Curb inlet | 0.65 | 8.8 | 1.20248447204969 | 0.781614906832298
+S-10 | Junction manhole (PC curve C2 area) | 0.3 | 9.05 | 1.27177795031056 | 0.381533385093168
+S-11 | Junction manhole (PT curve C2 area) | 0.3 | 9.24 | 1.32573913043478 | 0.397721739130435
+S-12 | Curb inlet + junction manhole | 0.3 | 9.41 | 1.37497049689441 | 0.412491149068323
+S-13 | Curb inlet | 0.35 | 9.48 | 1.39550310559006 | 0.488426086956522
+S-14 | Junction manhole (tie to Line B) | 0.85 | 14.25 | 3.15314440993789 | 2.6801727484472
+S-15 (exit) | Line B tie-in / basin inflow, submerged exit to shared onsite detention basin  [Kex =1.00] | 1 | 4.5 | 0.31444099378882 | 0.31444099378882
+Basis |  |  |  |  | 
+• Coefficients Kj are taken from CCRFCD manual Section 900, Table 902-1 (junction structure loss coefficients), consistent with FHWA HEC-22 Section 7.3 formulations for pressure-flow storm drain systems. |  |  |  |  | 
+• Entrance loss coefficient Ke = 0.50 applied at S-1 corresponds to a square-edged headwall entrance per CCRFCD manual Table 800-3. |  |  |  |  | 
+• Exit loss coefficient Kex = 1.00 applied at S-15 corresponds to a submerged pipe outlet discharging to a large storage impoundment (velocity head lost). |  |  |  |  | 
+• Velocity head V²/(2g) uses g = 32.2 ft/s². |  |  |  |  | 
+• Lateral-inflow coefficients at S-6, S-8 and S-9 reflect the angle of lateral entry from the tributary sub-basin flow and the ratio of lateral flow to outgoing flow, per CCRFCD manual Figure 902-1. Where the ratio Ql/Qo exceeds 0.5, the higher value in the coefficient range is used. |  |  |  |  | 
+• Junction losses are additive with pipe friction losses in the HGL walkthrough; total hydraulic loss between chambers = Sf·L (pipe friction) + hj (junction loss at the downstream chamber). |  |  |  |  | 
+== sheet: HGL Summary
+Phase 3 Storm Drain — Hydraulic Grade Line Summary, Structures S-1 through S-15 |  |  |  |  |  | 
+Final HGL profile along Line A of the Phase 3 storm drain trunk, walking upstream from the tailwater condition at the outfall to the shared onsite detention basin. HGL values include pipe friction losses (Pipe Schedule tab) and junction structure losses (Junction Losses tab). Freeboard is the difference between rim elevation and HGL — the depth of pressurized water surface below the top of the structure grate/cover. |  |  |  |  |  | 
+HGL by Structure |  |  |  |  |  | 
+Structure | Station | Rim Elevation (ft) | Pipe Crown at Structure (ft) | Chamber HGL (ft) | Freeboard: Rim − HGL (ft) | Freeboard Check
+S-1 | 0+00.00 | 2879.1 | 2,875.10 (36-in out) | 2872.67 | 6.42999999999984 | OK
+S-2 | 2+13.58 | 2878.6 | 2,873.83 (36-in out) | 2871.68 | 6.92000000000007 | OK
+S-3 | 3+96.65 | 2878.05 | 2,872.74 (36-in out) | 2870.81 | 7.24000000000024 | OK
+S-4 | 6+10.23 | 2877.42 | 2,871.47 (36-in out) | 2869.74 | 7.68000000000029 | OK
+S-5 | 8+69.58 | 2876.78 | 2,870.93 (48-in out) | 2868.19 | 8.59000000000015 | OK
+S-6 | 11+28.93 | 2876.1 | 2,869.39 (48-in out) | 2866.86 | 9.23999999999978 | OK
+S-7 | 13+12.00 | 2875.6 | 2,868.31 (48-in out) | 2865.97 | 9.63000000000011 | OK
+S-8 | 15+56.09 | 2874.94 | 2,867.86 (60-in out) | 2864.6 | 10.3400000000001 | OK
+S-9 | 17+62.04 | 2874.4 | 2,866.63 (60-in out) | 2863.45 | 10.9500000000003 | OK
+S-10 | 19+75.62 | 2873.85 | 2,865.36 (60-in out) | 2862.28 | 11.5699999999997 | OK — meets CCRFCD 0.5 ft minimum
+S-11 | 21+09.11 | 2873.6 | 2,864.57 (60-in out) | 2861.58 | 12.02 | OK
+S-12 | 23+03.62 | 2873.1 | 2,863.42 (60-in out) | 2860.51 | 12.5899999999997 | OK
+S-13 | 25+01.95 | 2872.55 | 2,862.24 (60-in out) | 2859.36 | 13.1900000000001 | OK — meets CCRFCD 0.5 ft minimum
+S-14 | 26+49.65 | 2872.1 | 2,861.36 (60-in out) | 2858.13 | 13.9699999999998 | OK — meets CCRFCD 0.5 ft minimum
+S-15 | Line B end at basin (top of berm) | 2859.2 | 2,857.50 (60-in out at basin inflow, invert 2,852.50) | 2857.91 | 1.28999999999996 | OK — meets CCRFCD 0.5 ft minimum
+Overall System Check — no reach is surcharged. The hydraulic grade line is the open-channel water surface at each structure, being invert out plus normal depth. Junction losses are tabulated on the Junction Losses tab and checked against the freeboard available at each structure; none consumes the CCRFCD 0.50 ft minimum. |  |  |  |  |  | 
+Profile direction check | OK — hydraulic grade line decreases at every structure from S-1 to S-15 |  |  |  |  | 
+Governing storm | 100-year, 6-hour |  |  |  |  | 
+Tailwater WSEL at outfall (S-15) | 2,857.91 ft |  |  |  |  | 
+Peak HGL on Line A trunk | 2,872.67 ft at S-1 |  |  |  |  | 
+Total head loss from S-1 to S-15 (friction + junction) | computed as open-channel water surface; see note |  |  |  |  | 
+Minimum freeboard along trunk | 1.29 ft (at S-15) |  |  |  |  | 
+CCRFCD minimum freeboard criterion | 0.50 ft at junction structures |  |  |  |  | 
+Maximum velocity | 14.25 fps (R14, 60-inch RCP) |  |  |  |  | 
+CCRFCD velocity limit | 15 fps for RCP |  |  |  |  | 
+Pipe surcharge condition | No reach flows surcharged; each reach conveys its design flow at or below full-flow capacity with the trunk at 36-60 in. |  |  |  |  | 
+Compliance Statement |  |  |  |  |  | 
+The Phase 3 storm drain trunk (Line A), Structures S-1 through S-14 as designed on Sheet C-8 of the Phase 3 improvement plans, conveys the CCRFCD 100-year, 6-hour design storm with the Hydraulic Grade Line remaining below rim elevation at every junction structure, satisfying the CCRFCD Hydrologic Criteria and Drainage Design Manual freeboard requirement. Sub-basin peak flows applied on Line A are consistent with the accepted master drainage study (CCRFCD-accepted 02/28/2022) as carried on the Phase 3 Hydrology Worksheet. Outfall condition at S-15 is consistent with the storage-indication routing of the shared onsite detention basin sized to the Phase 3 detention allocation of 6.4 acre-feet per the accepted master study. |  |  |  |  |  | 
+End of Workbook — Prepared by Sundial Engineering & Survey — Project 2201-03 — Desert Sage Ranch Phase 3 — Storm Drain HGL, Line A — 07/2026 |  |  |  |  |  | 

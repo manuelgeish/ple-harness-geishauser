@@ -1,0 +1,124 @@
+== sheet: Cover
+SUNDIAL ENGINEERING & SURVEY |  |  | 
+4720 South Rainbow Boulevard, Suite 210, Las Vegas, NV 89103 |  |  | 
+(702) 555-0142  |  NV COA #C-3874 |  |  | 
+PHASE 3 PLAN SET QA/QC CHECKLIST — INTERNAL |  |  | 
+Field | Value |  | 
+Project | Desert Sage Ranch — Phase 3 |  | 
+Job No. | 2201-03 |  | 
+Location | Rainbow Blvd. & Windmill Ln., Enterprise, Clark County, NV |  | 
+APN | 177-27-201-001 (portion) |  | 
+Application Nos. | TM-22-500041 · IP-26-100288 · FM-26-100290 |  | 
+Deliverable under review | Phase 3 Improvement Plans (C-1 through C-9) and Phase 3 Landscape Plans (L-1 through L-4) |  | 
+Target agency submittal | Clark County Public Works — Development Review |  | 
+First submittal date | 08/21/2026 |  | 
+Cover date (this checklist) | 08/18/2026 |  | 
+Project Manager | Max Braddock |  | 
+QA/QC Checker | Priya Sarwal (initials: PS) |  | 
+Checker discipline | Civil — Senior QC Reviewer |  | 
+Review basis | Sundial QA/QC Procedure QC-05 Rev. 4 — Plan Set Pre-Submittal Check |  | 
+Purpose |  |  | 
+Internal QA/QC check of the Phase 3 improvement plan set and the Phase 3 landscape sheets, run before the 08/21/2026 first submittal to Clark County. Three checklist areas are worked in sequence: (1) sheet index and title-block completeness; (2) cross-reference consistency between plan, profile, hydraulic worksheets and details; (3) base-file verification for the CAD backgrounds under the Phase 3 sheets. Findings are initialled by the checker. Items not initialled are open and must be closed by the drafter of record before submittal. |  |  | 
+Sign-off block |  |  | 
+Role | Name | Initials | Date
+Prepared by (PM) | Max Braddock | MB | 08/18/2026
+Reviewed by (QA/QC) | Priya Sarwal | PS | 08/18/2026
+Drafter of record | M. Reyes-Ojeda | MRO | —
+Engineer of record (checked by on sheets) | Jonathan R. Kessler, PE | JRK | —
+Distribution |  |  | 
+Max Braddock (PM) · Jonathan R. Kessler, PE (EOR / Principal-in-Charge) · M. Reyes-Ojeda (Drafter) · Bea Cortland, PLA (Ocotillo Landscape Studio — for L-1 through L-4 items) · Project file P:/2201-03 Desert Sage Ranch Ph 3/Design-Draft |  |  | 
+== sheet: Sheet Index Check
+Tab 2 — Sheet Index Check |  |  |  |  |  |  |  | 
+Verify title block completeness, revision block, sheet-of numbering, seal block presence (unsigned is expected for review submittal), and drawn-by / checked-by initials, for every sheet in the Phase 3 improvement plan set and the Phase 3 landscape sheets. |  |  |  |  |  |  |  | 
+Legend: OK = present and correct.  N/A = not applicable at this submittal stage (e.g. seals unsigned on review submittals per Sundial standard).  — = item not required on this sheet. |  |  |  |  |  |  |  | 
+Improvement Plans — Sheets C-1 through C-9 (24×36 landscape) |  |  |  |  |  |  |  | 
+Sheet | Title | Title block correct | Revision triangle | Sheet-of | Seal block | Drawn-by initials | Checked-by initials | PS
+C-1 | Cover Sheet, Vicinity Map, Sheet Index and General Notes | OK | Blank (no revisions) | 1 of 9 | Present, unsigned (review submittal) | PS | JRK | PS
+C-2 | Horizontal Control Plan — West Half | OK | Blank (no revisions) | 2 of 9 | Present, unsigned (review submittal) | PS | JRK | PS
+C-3 | Horizontal Control Plan — East Half | OK | Blank (no revisions) | 3 of 9 | Present, unsigned (review submittal) | PS | JRK | PS
+C-4 | Grading and Drainage Plan — Northwest Quadrant | OK | Blank (no revisions) | 4 of 9 | Present, unsigned (review submittal) | MRO | JRK | PS
+C-5 | Grading and Drainage Plan — Northeast Quadrant | OK | Blank (no revisions) | 5 of 9 | Present, unsigned (review submittal) | MRO | JRK | PS
+C-6 | Grading and Drainage Plan — Southwest Quadrant (Detention Basin) | OK | Blank (no revisions) | 6 of 9 | Present, unsigned (review submittal) | MRO | JRK | PS
+C-7 | Grading and Drainage Plan — Southeast Quadrant | OK | Blank (no revisions) | 7 of 9 | Present, unsigned (review submittal) | MRO | JRK | PS
+C-8 | Storm Drain Plan and Profile — North Boundary Alignment | OK | Blank (no revisions) | 8 of 9 | Present, unsigned (review submittal) | MRO | JRK | PS
+C-9 | Detention Basin Details, Sections and Weir Details | OK | Blank (no revisions) | 9 of 9 | Present, unsigned (review submittal) | MRO | JRK | PS
+Landscape Plans — Sheets L-1 through L-4 (24×36 landscape) |  |  |  |  |  |  |  | 
+Sheet | Title | Title block correct | Revision triangle | Sheet-of | Seal block | Drawn-by initials | Checked-by initials | PS
+L-1 | Cover, General Notes, Symbol Legend, Plant Schedule, Irrigation Legend, Compliance Note and Details | OK | Blank (no revisions) | 1 of 4 | Present, unsigned (review submittal) | BC | BC | PS
+L-2 | Typical Streetscape Sections and Streetscape Plan | OK | Blank (no revisions) | 2 of 4 | Present, unsigned (review submittal) | BC | BC | PS
+L-3 | Common-Area Park Plan — Parcel A | OK | Blank (no revisions) | 3 of 4 | Present, unsigned (review submittal) | BC | BC | PS
+L-4 | Entry Monument Treatment — Rainbow Blvd. at Phase 3 Interior Collector | OK | Blank (no revisions) | 4 of 4 | Present, unsigned (review submittal) | BC | BC | PS
+General notes to Tab 2 |  |  |  |  |  |  |  | 
+• Sheet-of pagination is continuous within each discipline set (C-1..C-9 numbered 1–9 of 9; L-1..L-4 numbered 1–4 of 4). Confirmed on every sheet. |  |  |  |  |  |  |  | 
+• Seal blocks appear on every sheet, unsigned. This is per Sundial convention for review submittals; blocks will be sealed at the acceptance / permit-issuance submittal only. PS. |  |  |  |  |  |  |  | 
+• Revision triangles are blank across all 13 sheets — no prior revisions to carry forward on first submittal. Rev. table headers are present on every sheet and correctly formatted. PS. |  |  |  |  |  |  |  | 
+• Landscape drawn-by (BC) and checked-by (BC — Bea Cortland, PLA) initials confirmed against Ocotillo Landscape Studio transmittal. PS. |  |  |  |  |  |  |  | 
+• Civil drawn-by initials confirmed against Sundial title-block standard: PS on C-1 through C-3, MRO on C-4 through C-9; checked-by (JRK) confirmed on all sheets. PS. |  |  |  |  |  |  |  | 
+== sheet: Cross-Reference Check
+Tab 3 — Cross-Reference Check |  |  |  |  |  | 
+Verify internal cross-referencing across the plan set: plan sheet vs. profile sheet, callout consistency between civil and landscape sheets, storm drain structure numbering between the plan sheet (C-8) and the storm drain HGL hydraulic worksheet, detail references, and section keys.  Legend as Tab 2. |  |  |  |  |  | 
+3.1  Plan-vs-profile references |  |  |  |  |  | 
+# | Item | Verified between | Result | PS |  | 
+1 | Storm drain trunk Line A — stationing continuous between plan and profile | C-8 plan view ↔ C-8 profile view | Stations agree at every labeled station; matchlines close. | PS |  | 
+2 | Storm drain trunk Line A — pipe sizes and slopes agree between plan callouts and profile labels | C-8 plan ↔ C-8 profile | 36″-60″ pipe sizes and slopes agree at every reach. | PS |  | 
+3 | Detention basin outlet — plan symbol tied to detail | C-6 basin plan ↔ C-9 outlet detail (RC headwall / orifice plate / trash rack) | Reference callout on C-6 correctly points to Detail 3/C-9. | PS |  | 
+4 | Grading tie to Phase 2 stub — Sta. 12+40 on Desert Sage Pkwy. | C-4 / C-8 plan ↔ Phase 2 as-built record drawings note on C-1 | Callout consistent on both sheets; invert and pipe size to be verified in field at construction per note 13 on C-1. | PS |  | 
+5 | Grading tie to Phase 2 stub — Sta. 3+60 on Chuckwalla Way | C-7 plan ↔ C-1 general note | Callout consistent. | PS |  | 
+3.2  Callout consistency between civil and landscape |  |  |  |  |  | 
+# | Item | Verified between | Result | PS |  | 
+6 | North-perimeter landscape strip — trench limits and surface restoration coordinated with landscape sheets | C-1 general note 2 ↔ L-1 / L-2 | Landscape sheets show planting hold-lines matching trench limits called on C-1. | PS |  | 
+7 | Curb-return gutter tie at Sta. 4+40 into storm drain inlet SD-INL-6 | C-6 ↔ C-8 | Inlet label matches on both sheets. | PS |  | 
+8 | Common-area park boundary — HOA parcel line | C-2 / C-3 horizontal control ↔ L-3 | Parcel line matches horizontal control on both sheets. | PS |  | 
+9 | Streetscape hardscape edge (curb face and sidewalk edge) | C-2 / C-3 ↔ L-1 / L-2 | Landscape edge aligns with civil face-of-curb dimensioned on horizontal control. | PS |  | 
+3.3  Storm drain structure numbering — plan sheet vs. hydraulic tabs |  |  |  |  |  | 
+The Phase 3 storm drain system carries structures S-1 through S-14 on Line A (trunk along the north portion of the parcel) and S-15 (basin inflow structure) on Line B (south leg tying to the detention basin). Line A is drawn on Sheet C-8. Verify numbering is consistent between the plan sheet and the Storm Drain HGL worksheet. |  |  |  |  |  | 
+# | Structure | Type per C-8 schedule | Station per C-8 | HGL worksheet row | Numbering match | PS
+10 | S-1 | 5' dia. manhole (headwall / cleanout) | 0+00.00 | Row for S-1 | Match | PS
+11 | S-2 | Curb inlet + junction manhole | 2+13.58 | Row for S-2 | Match | PS
+12 | S-3 | Curb inlet | 3+96.65 | Row for S-3 | Match | PS
+13 | S-4 | Curb inlet + junction manhole | 6+10.23 | Row for S-4 | Match | PS
+14 | S-5 | Curb inlet | 8+69.58 | Row for S-5 | Match | PS
+15 | S-6 | Curb inlet + junction manhole | 11+28.93 | Row for S-6 | Match | PS
+16 | S-7 | Junction manhole | 13+12.00 | Row for S-7 | Match | PS
+17 | S-8 | Curb inlet + junction manhole | 15+56.09 | Row for S-8 | Match | PS
+18 | S-9 | Curb inlet | 17+62.04 | Row for S-9 | Match | PS
+19 | S-10 | Junction manhole (PC curve C2 area) | 19+75.62 | Row for S-10 | Match | PS
+20 | S-11 | Junction manhole (PT curve C2 area) | 21+09.11 | Row for S-11 | Match | PS
+21 | S-12 | Curb inlet + junction manhole | 23+03.62 | Row for S-12 | Match | PS
+22 | S-13 | Curb inlet | 25+01.95 | Row for S-13 | Match | PS
+23 | S-14 | Junction manhole (tie to Line B) | 26+49.65 | Row for S-14 | Match | PS
+Result: All fourteen Line A structure numbers on Sheet C-8 are represented one-for-one in the Storm Drain HGL worksheet. No renumbering carried between plan and hydraulic tabs.  PS. |  |  |  |  |  | 
+3.4  Detail references |  |  |  |  |  | 
+# | Item | Called on | Referenced sheet / detail | Result | PS | 
+24 | Catch basin (Type A) — standard detail | C-4, C-5, C-7, C-8 | Detail 1/C-9 (per Clark County Uniform Standard Drawing 411) | Detail present and correctly keyed. | PS | 
+25 | Catch basin (Type B) — standard detail | C-6, C-8 | Detail 2/C-9 (per CCUSD 412) | Detail present and correctly keyed. | PS | 
+26 | Detention basin outlet control structure — RC headwall, orifice plate, trash rack | C-6, C-9 | Detail 3/C-9 | Detail present and correctly keyed; orifice diameter matches HGL worksheet inflow-outflow rating. | PS | 
+27 | Weir crest details — emergency spillway | C-9 | Detail 4/C-9 | Detail present; crest elevation matches basin section. | PS | 
+28 | Detention basin typical section | C-6, C-9 | Section A-A/C-9 | Section present; side slopes and freeboard match basin plan. | PS | 
+29 | Basin outlet swale section | C-9 | Section B-B/C-9 | Section present. | PS | 
+3.5  Section keys |  |  |  |  |  | 
+# | Item | Section key on | Referenced section | Result | PS | 
+30 | Grading section — typical street cross-section | C-4, C-5, C-7 | Section C-C / C-4 (per CCUSD 200-series) | Key arrow and cut-line orientation consistent between plan and section. | PS | 
+31 | Storm drain trench section | C-8 | Section D-D / C-8 | Section key present on plan; section drawn correctly on same sheet. | PS | 
+32 | Basin embankment section at outlet | C-9 | Section A-A / C-9 | Section key on C-6 plan matches section on C-9. | PS | 
+Cross-reference summary |  |  |  |  |  | 
+All plan-vs-profile stationing, callouts, structure numbering (S-1 through S-14 on Line A between Sheet C-8 and the Storm Drain HGL worksheet), detail references and section keys check internally consistent on the sheets as drawn. No open items in Tab 3.  PS. |  |  |  |  |  | 
+== sheet: Base-File Verification
+Tab 4 — Base-File Verification |  |  |  | 
+Verify the source of each background element carried under the Phase 3 improvement plan sheets. Each item lists the source cited on the CAD base-file layer log and confirms that source is documented in the project record. |  |  |  | 
+# | Item | Source cited | Status | Initials
+1 | Boundary geometry source | TENTATIVE MAP EXHIBIT (2022) — TM-22-500041 approved exhibit | Documented in project record; boundary called from tentative map exhibit. | INITIALLED — PS
+2 | Easement information source | TENTATIVE MAP EXHIBIT (2022) — TM-22-500041 approved exhibit | Documented in project record; easements shown on tentative map exhibit carried forward onto Phase 3 sheets. | INITIALLED — PS
+3 | Topography source | Aerial topographic survey by Sundial Survey Department, contour interval 1 ft, flown 03/2021, delivered on original 140-acre base at tentative map stage. | Documented in project record; topo not resurveyed for Phase 3. | INITIALLED — PS
+4 | Utility base source | Phase 2 as-built record drawings (Sundial Engineering & Survey) for stubs and existing improvements at the common phase boundary; tentative map exhibit for all other alignments within the Phase 3 remainder. | Documented in project record. | INITIALLED — PS
+5 | Aerial photo date | Base aerial imagery dated 04/2022 (Clark County GIS ortho tile, half-foot resolution). | Documented in project record. | INITIALLED — PS
+Base-file notes |  |  |  | 
+• The Phase 3 CAD base was assembled at tentative-map stage in 2022 and has been carried forward through the improvement-plan development for this phase. Boundary geometry and easement information under the Phase 3 sheets are drawn from the TENTATIVE MAP EXHIBIT (2022) as noted above. PS. |  |  |  | 
+• Topography was flown on the full 140-acre parcel in 03/2021 for the tentative map submittal and has not been re-flown for Phase 3. The Phase 3 remainder is largely undisturbed since that flight; no field evidence of grading changes on the remainder. PS. |  |  |  | 
+• Phase 2 as-built record drawings are used only for the stubs and existing improvements at the common phase boundary (storm drain stub at Sta. 12+40 on Desert Sage Pkwy., water stub at same station, sidewalk return at Rainbow Blvd. / Sage Bloom Dr., storm drain stub at Sta. 3+60 on Chuckwalla Way). PS. |  |  |  | 
+• No open items in Tab 4. Base-file inputs are sourced and initialled. |  |  |  | 
+End-of-checklist sign-off |  |  |  | 
+Role | Name | Initials | Date | 
+QA/QC Checker | Priya Sarwal | PS | 08/18/2026 | 
+Project Manager (accepts findings) | Max Braddock | MB | 08/18/2026 | 
+Filed to: P:/2201-03 Desert Sage Ranch Ph 3/Design-Drafting/Phase 3/  ·  Filename: DSR_Ph3_QAQC_Checklist.xlsx |  |  |  | 

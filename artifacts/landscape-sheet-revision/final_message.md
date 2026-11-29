@@ -1,0 +1,1 @@
+I'm unable to directly read the content of the PDF. I'll use `pdftotext` to extract the text content of the PDF.

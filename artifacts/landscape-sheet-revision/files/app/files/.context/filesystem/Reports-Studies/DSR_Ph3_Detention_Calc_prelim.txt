@@ -1,0 +1,93 @@
+== sheet: Inputs
+Preliminary Detention Calculation — Inputs |  |  | 
+Sundial Engineering & Survey  |  Project 2201-03  |  Desert Sage Ranch Phase 3 |  |  | 
+Project Identification |  |  | 
+Project | Desert Sage Ranch Phase 3 |  | 
+Job Number | 2201-03 |  | 
+Location | Portion of Section 27, T. 22 S., R. 60 E., M.D.M., Enterprise, Clark County, Nevada |  | 
+Assessor Parcel No. | 177-27-201-001 |  | 
+Phase 3 Gross Area | 40.0 acres |  | 
+Number of Lots | 60 (half-acre single-family) |  | 
+Prepared by | MRO (Sundial Engineering & Survey) |  | 
+Firm Address | 4720 South Rainbow Boulevard, Suite 210, Las Vegas, NV 89103 |  | 
+Nevada Certificate of Authority | NV COA #C-3874 |  | 
+Worksheet Date | 09/25/2026 |  | 
+Status | PRELIMINARY — internal working file |  | 
+Hydrologic Criteria Source |  |  | 
+Criteria Manual | Clark County Regional Flood Control District Hydrologic Criteria and Drainage Design Manual (current) |  | 
+Loss-rate Method | Green-Ampt with directly-connected impervious modeling, per current criteria |  | 
+Routing Method | Storage-indication (single onsite detention basin) |  | 
+Rainfall Atlas | CCRFCD current published atlas values, Enterprise sub-basin |  | 
+Design Storms |  |  | 
+Storm | Duration | Depth (in) | Application
+100-year | 6-hour | 2.42 | Peak discharge estimation and storm drain sizing
+100-year | 24-hour | 3.18 | Detention basin storage volume (governing)
+Cover Assumptions |  |  | 
+Phase 3 total tributary area | 40.0 acres |  | 
+Impervious cover assumption (project-wide) | 65% |  | 
+Pervious surface treatment | Desert planting, drip-irrigated |  | 
+Basis for impervious assumption | Roof + driveway + street + walk + pad coverage on half-acre single-family cover mix, computed from Phase 3 grading and drainage sheets C-4 through C-7 under current criteria manual §5.3 |  | 
+Basis Notes |  |  | 
+• Runoff coefficients on the Sub-basin Peak Flows tab are computed against the 65% impervious assumption applied uniformly across the Phase 3 tributary, per current criteria manual Table 5-3 for single-family residential half-acre lots. |  |  | 
+• Design storm depths above are the CCRFCD current published 100-year values at the project centroid. |  |  | 
+• Peak flows on the Sub-basin Peak Flows tab are fully developed 100-year, 6-hour values by sub-basin; the composite inflow hydrograph to the detention basin is developed on the Detention Sizing tab. |  |  | 
+• Preliminary worksheet — for engineer review prior to circulating to Principal. |  |  | 
+== sheet: Sub-basin Peak Flows
+Phase 3 Sub-basins — Peak Discharge Summary |  |  |  |  |  | 
+Sub-basin delineation A through E follows the Phase 3 storm drain layout on sheet C-8, aggregated to the five inlet clusters draining to the onsite basin. |  |  |  |  |  | 
+Sub-basin | Area (ac) | Impervious (%) | C-factor | Tc (min) | i₁₀₀ (in/hr) | Q₁₀₀ (cfs)
+A | 8 | 65 | 0.72 | 10 | 4.72 | 27.2
+B | 9.2 | 65 | 0.71 | 12 | 4.35 | 28.4
+C | 8.6 | 65 | 0.7 | 11 | 4.53 | 27.3
+D | 7.4 | 65 | 0.72 | 13 | 4.19 | 22.3
+E | 6.8 | 65 | 0.71 | 10 | 4.72 | 22.8
+Phase 3 Total | 40 | 65 | — | — | — | 128
+Notes: |  |  |  |  |  | 
+• Rainfall intensity i₁₀₀ read from CCRFCD current published IDF curves at the Phase 3 centroid, at each sub-basin Tc. |  |  |  |  |  | 
+• C-factors reflect the 65% impervious assumption applied uniformly across the Phase 3 tributary per current criteria. |  |  |  |  |  | 
+• Time of concentration (Tc) computed by kinematic wave for overland flow segment plus gutter/storm drain travel time to the basin inlet. |  |  |  |  |  | 
+• Summed peak flow shown is the arithmetic sum of sub-basin peaks; timing-adjusted inflow peak at the basin is developed on Tab 3. |  |  |  |  |  | 
+== sheet: Detention Sizing
+Reservoir Routing — Inflow / Outflow Hydrograph Summary |  |  |  | 
+Storage-indication routing of the composite Phase 3 inflow hydrograph through the proposed onsite detention basin. Governing storm: 100-year 24-hour. |  |  |  | 
+Composite Inflow Hydrograph |  |  |  | 
+Governing design storm | 100-year, 24-hour |  |  | 
+Storm depth | 3.18 in |  |  | 
+Composite tributary area (onsite + offsite) | 66.5 ac composite (40.0 ac Phase 3 onsite + 26.5 ac offsite tributary from the north) |  |  | 
+Weighted C-factor | 0.71 |  |  | 
+Peak inflow rate (routed sub-basin composite) | 32.1 cfs |  |  | 
+Time to peak inflow | 6 hr 20 min from storm start |  |  | 
+Total inflow volume, 24-hr storm | 12.5 ac-ft |  |  | 
+Outflow — Basin Release |  |  |  | 
+Release structure | Multi-stage outlet, low-flow orifice with overflow weir |  |  | 
+Design release rate at 100-year peak | 6.0 cfs |  |  | 
+Release rate basis | Phase 3 share of the composite downstream storm drain capacity at the shared outfall, per the accepted master drainage study. |  |  | 
+Routing Results — Reservoir Storage |  |  |  | 
+Time Step | Inflow (cfs) | Outflow (cfs) | ΔStorage (cfs) | Cumulative Storage (ac-ft)
+t = 0:00 | 0 | 0 | 0 | 0
+t = 2:00 | 2.2 | 0.6 | 1.6 | 0.1
+t = 4:00 | 11.4 | 2.5 | 8.9 | 1
+t = 5:30 | 26.1 | 4.6 | 21.5 | 2.9
+t = 6:20 | 32.1 | 5.9 | 26.2 | 4.5
+t = 6:40 | 30.4 | 6 | 24.4 | 5.2
+t = 7:15 | 24 | 6 | 18 | 6.2
+t = 8:00 | 16.7 | 6 | 10.7 | 7.1
+t = 10:00 | 6.1 | 5.2 | 0.9 | 8.1
+t = 14:00 | 1.1 | 3.4 | -2.3 | 7.9
+t = 20:00 | 0.2 | 1.3 | -1.1 | 7
+t = 24:00 | 0 | 0.4 | -0.4 | 6.8
+Basin Geometry (Preliminary) |  |  |  | 
+Basin footprint at top of storage | 2 | ac |  | 
+Average depth to design water surface | 4.05 | ft |  | 
+Freeboard (above design WSE) | 1 | ft |  | 
+Total basin depth (bottom to top of berm) | 5.05 | ft |  | 
+Side slopes | 4H:1V interior, 3H:1V exterior |  |  | 
+Bottom-line Result |  |  |  | 
+Required Detention Volume |  | 8.1 | Maximum cumulative storage during 100-year 24-hour routing | 
+Result reflects storage-indication routing of the composite inflow hydrograph against the multi-stage outlet. Cumulative storage is the running integral of (inflow - outflow) over the tabulated time steps. |  |  |  | 
+== sheet: Notes
+Working Notes — MRO — 09/25/2026 |  |  |  | 
+Preliminary — internal review notes |  |  |  | 
+Open Items |  |  |  | 
+• Confirm sub-basin Tc values with routing on Tab 2 before circulating to Principal. |  |  |  | 
+End of workbook — DSR_Ph3_Detention_Calc_prelim.xlsx — Sundial Engineering & Survey — 09/25/2026 |  |  |  | 

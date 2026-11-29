@@ -1,0 +1,116 @@
+SUNDIAL ENGINEERING & SURVEY
+4720 South Rainbow Boulevard, Suite 210
+Las Vegas, NV 89103
+(702) 555-0142  ·  NV COA #C-3874
+
+Project:  Desert Sage Ranch — Phase 2 Subdivision Improvements
+Job No.:  2201-03
+Owner / Subdivider:  Callaway Land Partners
+
+PRECONSTRUCTION MEETING — MEETING NOTES
+Meeting date:  03/28/2023
+Time:  9:00 a.m. – 11:15 a.m.
+Location:  Project site trailer, Desert Sage Ranch, Rainbow Blvd. & Windmill Ln., Las Vegas, NV 89178
+Called by:  Callaway Land Partners
+Chair:  Garrett Nokes, Callaway Land Partners
+Notes prepared by:  Max Braddock, Project Manager, Sundial Engineering & Survey
+Notes finalized and distributed:  06/14/2023 (incorporating CCFD approval letter dated 06/12/2023, received after the meeting)
+
+1.  Attendees
+
+Distribution of these notes: attendees above, plus CCFD Fire Plans Examiner (Capt. Emmett Roark) and Sundial project file 2201-03.
+
+2.  County Submittal and Inspection Sequence
+The construction inspection sequence was walked through by Terrence Kolb (Clark County Public Works — Development Review). The following items were agreed and will govern Phase 2 inspection administration:
+2.1  Inspection request procedure.
+Mesquite Basin will submit inspection requests through the County Public Works construction inspection portal not less than 48 hours in advance of the requested inspection window. Requests will cite the improvement plan sheet, station range, and item to be inspected. Sundial's field engineer will be copied on each request; where the field engineer's presence is required (e.g., subgrade acceptance, storm drain pressure test, pavement structural section) Sundial will attend jointly with the County inspector.
+2.2  Progressive inspections during construction.
+Phase 2 will be inspected on a rolling basis by item: rough grading and moisture-density; storm drain trench, bedding and pressure tests prior to backfill; curb-and-gutter forming; subbase; base; and pavement placement. County inspector will sign each item on County inspection form; Sundial will maintain the running set of signed reports in the construction record for Phase 2.
+2.3  Pre-final inspection.
+When the improvements listed on the approved plans are complete in the field — including punch-list-condition landscape, signing and striping, and the temporary construction stub at the north boundary as shown on the improvement plans — Callaway will submit a written request for pre-final inspection. County will schedule the pre-final walk within ten (10) working days of the request. Sundial and Mesquite Basin will attend. Any punch items identified will be logged on the County form on-site and returned to Callaway the same week.
+2.4  Final inspection and acceptance.
+Following completion of pre-final punch, Callaway will submit a written request for final inspection with a signed contractor statement that punch items are complete. County will schedule final inspection within ten (10) working days. On satisfactory final inspection, County Public Works will issue a written improvement acceptance letter under separate cover. It was noted that Phase 2 offsite improvements (Rainbow Blvd. frontage, curb return at Windmill Ln., traffic control device) may be finalled and accepted on a schedule independent of the onsite balance; the two acceptances will be handled as separate letters. This is consistent with the release provisions in the Phase 2 improvement agreement and performance bond.
+2.5  Record drawings.
+Sundial will prepare Phase 2 record drawings (as-builts) from contractor red-lines, field survey, and County inspection reports, for submission with the improvement acceptance package. Sundial will maintain a working red-line set at the trailer for the duration of construction; the general contractor will keep a mirrored set. Record drawings will be sealed and dated after final inspection.
+
+3.  Traffic Control and Access
+3.1  Construction access — primary.
+Primary construction ingress and egress for Phase 2 will be from Rainbow Blvd. at the approved Phase 2 entry throat. All haul routes into and out of the site will use this entry. A traffic control plan conforming to the MUTCD and Clark County Public Works standards has been submitted by Mesquite Basin and approved for the Rainbow Blvd. work zone (curb return, taper, and flagger station).
+3.2  Temporary construction stub across undeveloped Phase 3.
+A temporary construction stub will be graded and paved across the northern boundary of the built Phase 2 area, extending into and across the presently undeveloped Phase 3 parcel to tie back to Windmill Ln. This stub is called out on the approved improvement plans and shown on the traffic control exhibit distributed at the meeting.
+Two uses of the stub were confirmed and agreed:
+Construction traffic.  The stub will serve as a secondary construction access for material deliveries and heavy equipment during Phase 2 construction, relieving the Rainbow Blvd. entry.
+Secondary emergency access for occupied Phase 2.  Once dwelling units in Phase 2 are occupied and while Phase 3 remains undeveloped ground, the stub will serve as the secondary point of access required by CCFD for Phase 2 emergency response.
+Both uses are expressly temporary. The stub crosses ground that is planned for Phase 3 subdivision development. It exists only because the Phase 3 remainder is presently ungraded and open. When Phase 3 is developed the stub will be removed and superseded by whatever access configuration is approved for Phase 3 on its own merits. This limitation was discussed in the meeting and was subsequently confirmed in writing by CCFD.
+CCFD approval status.
+At the time of the meeting, the CCFD access approval for Phase 2 was under review. Following the meeting, CCFD issued its formal approval by letter dated 06/12/2023 (Capt. Emmett Roark, Fire Plans Examiner). The letter approves the secondary access configuration for Phase 2 as a temporary condition pending development of Phase 3. That temporary designation is acknowledged on the record. Callaway and Sundial will maintain the CCFD letter in the project record and will treat the stub as a Phase 2 arrangement only; nothing in the CCFD Phase 2 correspondence is to be read as approval of an access configuration for Phase 3.
+3.3  Stub construction and maintenance.
+Mesquite Basin will construct the stub to the section and alignment shown on the approved Phase 2 improvement plans (compacted aggregate base with a bituminous surface course of the section noted on Sheet C-6). The stub will be barricaded at the Phase 3-side terminus with a Type III barricade and CCFD-compliant emergency-access knock-down gate. The stub will be maintained by Callaway for the duration of Phase 2 occupancy and until Phase 3 construction commences. Weekly inspection of the stub surface and barricade will be logged by Mesquite Basin during construction and by Callaway/HOA thereafter.
+3.4  Signage.
+"Emergency Access Only — No Public Through-Access" signage will be posted at the stub in both directions, per CCFD sign schedule. Contractor construction-access signage will be posted separately during the construction period only.
+
+4.  BMP Installation Sequence per SWPPP
+The project Stormwater Pollution Prevention Plan (SWPPP), as authored by Sundial and covered under the NDEP General Permit NVR100000 Notice of Intent for Desert Sage Ranch, governs installation and sequencing of construction stormwater BMPs. The following sequence was walked and agreed on-site:
+4.1  Prior to any grading disturbance.
+The following perimeter and inlet-protection BMPs will be installed and inspected before any Phase 2 earthwork begins:
+Silt fence and reinforced silt fence along the downgradient (south and west) perimeter of the Phase 2 disturbance area, as shown on the SWPPP site map.
+Stabilized construction entrance (rock pad with wheel-wash provision) at the Rainbow Blvd. primary construction entry.
+Stabilized construction entrance (rock pad) at the temporary stub terminus at Windmill Ln.
+Inlet protection (sandbag berm or filter insert) at all existing off-site catch basins within 100 ft of the disturbance boundary along Rainbow Blvd. and Windmill Ln.
+Concrete washout containment at the location shown on the SWPPP site map, off the primary construction entry.
+Sundial's field engineer will walk the perimeter BMPs with Mesquite Basin's superintendent and sign the SWPPP inspection log the day the perimeter is complete and before earthwork disturbance begins.
+4.2  During mass grading.
+Track-out control at both construction entries will be inspected daily by Mesquite Basin and after each significant rainfall event. Wind-erosion control (application of water and, where directed, tackifier) will follow the schedule in the SWPPP and the requirements of the Clark County Department of Environment and Sustainability dust control permit for the site.
+4.3  As storm drain becomes operational.
+As Phase 2 catch basins are installed, inlet protection (gravel bag or filter fabric type as noted in the SWPPP) will be placed at each basin the same day the frame and grate are set. Protection will remain in place until final stabilization or until paving is complete, whichever is later.
+4.4  Stabilization.
+Temporary stabilization of disturbed areas that will remain inactive for more than fourteen (14) days will be by application of tackifier or hydromulch, per the SWPPP. Final stabilization will be by landscape installation in improved areas and by soil binder / gravel treatment on Phase-2-facing slopes of the Phase 3 remainder that are disturbed by grading of the temporary stub.
+4.5  Inspections and records.
+Mesquite Basin will conduct SWPPP inspections weekly and within 24 hours after any rainfall of 0.25 inch or greater, log each inspection on the SWPPP inspection form, and correct deficiencies within the timeframes specified in the SWPPP. Sundial will spot-audit inspections at not less than a monthly interval. All SWPPP records will be kept at the site trailer and available for review by NDEP or Clark County inspectors.
+4.6  Notice of Termination.
+When Phase 2 improvements reach final stabilization and the improvements are accepted, Sundial will prepare and file a Notice of Termination with NDEP under NVR100000 to close construction stormwater coverage for the Phase 2 area of disturbance. The Notice of Termination will be limited to the Phase 2 area of disturbance and will be filed in the project record.
+
+5.  Utility Coordination
+5.1  Wet utilities.
+Water.  Water main installation is by Mesquite Basin under LVVWD standard specifications, on the alignments and to the sizes shown on the approved plans. Pressure test and disinfection to LVVWD standards; LVVWD field acceptance required prior to service connection. LVVWD inspector to be scheduled by Mesquite Basin through the LVVWD construction desk with 48-hour notice.
+Sewer.  Sewer main installation is by Mesquite Basin under CCWRD standard specifications. Mandrel test and low-pressure air test on completed reaches; CCWRD field acceptance required prior to backfill approval. Manhole vacuum test on all manholes. CCWRD inspection scheduled through CCWRD Plan Review Engineer's office (Vince Alarid, CCWRD).
+5.2  Dry utilities (joint trench).
+Composite dry utility plan (electric — NV Energy; gas — Southwest Gas; telecom — CenturyLink and Cox) is on file. Joint trench and conduit installation to be sequenced by Mesquite Basin after storm drain and sewer are backfilled and prior to base course. Each dry utility purveyor will inspect its own facilities prior to trench closure. The dry utility coordinator will attend a joint trench pre-installation meeting on-site before joint trench work begins; date to be set by Mesquite Basin.
+5.3  Locating existing.
+Blue-stake / USA North 811 will be called by Mesquite Basin for each work area 48 hours in advance of digging. Sundial will provide the contractor with the survey-verified locations of the offsite tie-ins at Rainbow Blvd.
+5.4  Utility crossing conflicts.
+Any utility crossing conflict identified in the field will be reported by Mesquite Basin to Sundial the same day. Sundial will provide a resolution or field revision within 24 hours where possible; where a field revision affects an approved plan sheet, Sundial will issue a numbered field revision memo and copy the County construction inspector.
+5.5  Fire protection features.
+Hydrant locations and fire department connections were walked by CCFD (Insp. Voight). Hydrant spacing on the plans meets CCFD standard. Hydrants are to be operational (flushed, tested, and flowed) prior to combustible construction commencing above the foundation on any dwelling unit. Hydrant flow test to be witnessed by CCFD and coordinated by Callaway's builder.
+
+6.  Action Items Carried into Construction
+The following action list was compiled at the close of the meeting. Owners are named.
+
+
+End of Meeting Notes.
+Prepared by:
+Max Braddock, Project Manager
+Sundial Engineering & Survey
+mbraddock@sundialensv.com  ·  (702) 555-0144
+Name | Role | Organization
+Garrett Nokes | VP, Land Development — Owner's Project Manager | Callaway Land Partners
+Blake Ordway | Construction Manager | Callaway Land Partners
+Max Braddock | Project Manager (Engineer of Record's office) | Sundial Engineering & Survey
+Wendell G. Hoback, P.E. | Field Engineer of Record / Construction Observation Lead | Sundial Engineering & Survey
+Reggie Marlon | Project Manager (Prime Subdivision Improvements Contract) | Mesquite Basin Constructors, LLC
+Dolan Yates | Site Superintendent | Mesquite Basin Constructors, LLC
+Terrence Kolb | Construction Inspector, Development Review | Clark County Public Works
+Insp. Chad Voight | Fire Prevention Inspector | Clark County Fire Department
+# | Action | Owner | Due
+1 | Post approved Phase 2 traffic control plan at the trailer; distribute to all trades. | Mesquite Basin (Marlon) | Before mobilization
+2 | Install perimeter BMPs, both stabilized construction entrances, and off-site inlet protection; obtain Sundial field-verified sign-off before earthwork begins. | Mesquite Basin (Yates) | Before earthwork
+3 | File Phase 2 NDEP NVR100000 record confirmation in the site SWPPP binder at the trailer; confirm Phase 2 disturbance area on the NOI matches the SWPPP site map. | Sundial (Braddock) | Week of 04/03/2023
+4 | Confirm CCFD Phase 2 access approval in writing (temporary designation to be stated on the face of the letter). Circulate letter to distribution upon receipt. | Callaway (Ordway) with Sundial support | Before occupancy of first Phase 2 dwellings
+5 | Construct the temporary construction stub across undeveloped Phase 3 to the section and alignment shown on the approved plans; barricade the Phase-3-side terminus with Type III barricade and CCFD-compliant emergency-access gate; post "Emergency Access Only" signage per CCFD schedule. | Mesquite Basin (Yates) | With Phase 2 mainline paving
+6 | Establish weekly stub-condition inspection log during construction; hand off log format to Callaway/HOA for the occupied-Phase-2 period. | Sundial (Hoback) | Ongoing
+7 | Schedule LVVWD, CCWRD, dry utility joint trench, and CCFD inspections through respective agency desks with not less than 48-hour notice; keep master inspection calendar at the trailer. | Mesquite Basin (Marlon) | Ongoing
+8 | Maintain running as-built red-line set at the trailer; mirrored set at Sundial. | Mesquite Basin (Yates) and Sundial (Hoback) | Ongoing
+9 | Log all County construction inspection reports in Sundial's Phase 2 construction record as received. | Sundial (Braddock) | Ongoing
+10 | Prior to Phase 2 pre-final inspection request, walk site with Sundial and confirm all approved improvements are complete and record-drawing red-lines are up to date. | Callaway (Ordway) and Sundial (Hoback) | Prior to pre-final
+11 | On Phase 2 improvement acceptance, prepare and file NDEP NVR100000 Notice of Termination for the Phase 2 area of disturbance. | Sundial (Braddock) | Following acceptance
+12 | Note in the Phase 2 construction record that the temporary construction stub crossing the undeveloped Phase 3 parcel is a temporary condition acknowledged under the CCFD approval letter dated 06/10/2023, pending development of Phase 3. | Sundial (Braddock) | With record drawings

@@ -1,0 +1,77 @@
+SUNDIAL ENGINEERING & SURVEY
+4720 South Rainbow Boulevard, Suite 210
+Las Vegas, NV 89103
+(702) 555-0142  ·  NV COA #C-3874
+
+Project: Desert Sage Ranch — Phase 3 Improvement Plans and Final Map
+Sundial Project No.: 2201-03
+Applicant / Owner: Callaway Land Partners
+
+Pre-Application Meeting — Meeting Notes
+Meeting date: 06/22/2026
+Time: 10:00 a.m. – 11:20 a.m.
+Location: Clark County Development Services, conference room (500 S. Grand Central Pkwy., Las Vegas)
+Notes prepared by: Max Braddock, Project Manager, Sundial Engineering & Survey
+Notes issued: 06/23/2026
+
+1. Attendees
+Callaway Land Partners was invited but did not attend; Max Braddock represented applicant-side coordination.
+2. Purpose
+Pre-application discussion of the Desert Sage Ranch Phase 3 improvement plan and final map resubmittal package under the current code cycle. Objective was to align the design team and County reviewers on submittal composition, review path, and any threshold issues that ought to be flagged before intake, so the package can move through Public Works plan check on the first submittal without a routing surprise.
+Phase 3 is the final 40.0 acres (60 half-acre lots) of the 140-acre subdivision entitled under Tentative Map TM-22-500041 (approved 03/14/2022). Phases 1 and 2 are built and occupied; the first final map in the series was recorded in 2024.
+3. Topics Discussed
+3.1 Submittal package composition and application numbers. Max walked through the intended package. County has already issued application numbers on the intake pre-check:
+Improvement Plans: IP-26-100288
+Final Map: FM-26-100290
+Package as contemplated for first submittal:
+Improvement plan set (grading, drainage, streets, wet/dry utility composite) — Sundial
+Landscape and irrigation set — Ocotillo Landscape Studio
+Final Map (three-sheet, second in the TM-22-500041 series) — Sundial Survey
+Supporting reports: updated drainage narrative referencing the approved master drainage study; geotechnical addendum; traffic memo confirming trip generation is unchanged from tentative-map assumptions
+Title report and closure package — Callaway to procure through Silver Butte Title & Escrow
+Agency will-serve / capacity confirmations from LVVWD and CCWRD (see 3.5)
+Dale Yeoman confirmed the two application numbers above are the correct references and should appear on the title block and cover sheets of every submitted sheet. He asked that IP-26-100288 be cited on the drainage narrative title page as well.
+3.2 Drainage — master study governs. Priya summarized the drainage approach: Phase 3 drains to the detention basin sized under the approved master drainage study for the subdivision. Detention allocation for Phase 3 was fixed in that study; there are no departures anticipated in the resubmittal.
+Dale confirmed that so long as the Phase 3 improvement plans match the volumes and outfall configuration in the district-approved master drainage study, no fresh hydrology submittal to Regional Flood Control is required — a narrative-level reconciliation in the drainage report is sufficient. He noted plan check will still verify the basin geometry against the study.
+Priya to include a reconciliation table (basin volume as built into Phase 1/2, allocations for Phase 3, and headroom) in the drainage narrative.
+3.3 Landscape — significant-change threshold. Bea Cortland summarized the landscape approach: streetscape palette carried forward from the approved 2022 Phase 1/2 palette (desert planting throughout streetscapes; turf confined to the HOA common-area park). Species list is substantially the same as Phase 1/2. Some substitutions in the shrub layer may be proposed as availability has shifted since 2022.
+Odette Marchetti raised that any landscape changes from the approved 2022 palette may require review beyond staff level depending on extent — the significant-change threshold has to be evaluated on the actual proposed change. She referenced condition 14 of the tentative map approval letter, which contemplates design review as a public hearing before the Town Advisory Board and Planning Commission for significant changes to approved plans, including landscape and streetscape treatments in common areas.
+Discussion did not resolve where the significant-change threshold sits for this project. Odette noted the evaluation is fact-specific and that the design team should provide a red-line comparison of the proposed Phase 3 palette against the 2022 approved palette so Planning can make that call once the actual proposed change is on paper. Bea agreed to prepare that comparison as part of the landscape resubmittal.
+No commitment was made at the meeting as to whether the resubmittal will or will not trigger design review. The point was flagged for the team's awareness; a written determination from Planning would follow the submittal.
+3.4 Fire access. Lt. Salazar (attending for Capt. Roark) noted that the CCFD review will focus on the permanent buildout access configuration for Phase 3. The temporary secondary access accepted at Phase 2 buildout was approved as a temporary condition pending Phase 3 development, and Phase 3 improvement plans need to show the permanent second point of access consistent with the tentative map. Any deviation from what was shown on TM-22-500041 should be pre-coordinated with Capt. Roark before submittal.
+Sundial to circulate the current Phase 3 access layout to CCFD in advance of the formal submittal for informal review; the substantive determination on the permanent buildout condition will come from CCFD through the plan check letter.
+3.5 Utilities. K. Odhiambo confirmed that separate confirmations from Las Vegas Valley Water District (LVVWD) and Clark County Water Reclamation District (CCWRD) will be needed for the resubmittal package. These are separate agency confirmations obtained by the applicant/engineer directly with each district; the County does not procure them.
+Noted for the record; no further discussion.
+3.6 SWPPP / grading permit sequencing. Priya asked about sequencing between improvement plan approval and the grading permit / SWPPP. Dale confirmed the standard sequence:
+Improvement plans routed and approved (IP-26-100288)
+NDEP Bureau of Water Pollution Control NOI filed by contractor; SWPPP prepared under NPDES general construction permit
+Grading permit application submitted to Public Works with the SWPPP and approved improvement plans referenced
+Grading permit issued once bonds/estimate are posted through Callaway
+The grading permit cannot issue ahead of improvement plan approval. Dale mentioned that Callaway will need to have the surety and cost estimate lined up on the Public Works side before grading permit issuance, but that this is not a first-submittal item.
+4. Agreed Submittal Route
+The resubmittal will be routed through Clark County Public Works, Development Review, with Comprehensive Planning coordination on the landscape and final map conditions. Dale Yeoman is the assigned civil plans examiner (Public Works). Odette Marchetti is the point of contact on the Comprehensive Planning side for the tentative map conditions carry-forward and the significant-change evaluation.
+Public Works will circulate the improvement plans internally to CCFD and Landscape review. Applicant is responsible for obtaining LVVWD and CCWRD confirmations separately (see 3.5) and including them in the submittal package.
+Formal intake will be at the Public Works counter under application numbers IP-26-100288 (improvement plans) and FM-26-100290 (final map).
+5. Action Items
+
+End of notes. Distribute to attendees for correction; unless corrected within five business days, notes are the record of the meeting.
+
+Max Braddock, PM
+Sundial Engineering & Survey — NV COA #C-3874
+4720 South Rainbow Boulevard, Suite 210, Las Vegas, NV 89103
+mbraddock@sundialensv.com | (702) 555-0144
+Name | Affiliation | Role | Present
+Max Braddock | Sundial Engineering & Survey | Project Manager | In person
+Priya Sarwal | Sundial Engineering & Survey | Civil design lead | In person
+Bea Cortland, PLA | Ocotillo Landscape Studio | Landscape architect (subconsultant) | By phone
+Odette Marchetti | Clark County Comprehensive Planning | Principal Planner | In person
+Dale Yeoman, PE | Clark County Public Works, Development Review | Civil Plans Examiner | In person
+Lt. R. Salazar | Clark County Fire Department | Fire Plans review (alternate for Capt. Roark) | In person
+K. Odhiambo | Clark County Development Services | Utilities coordination | In person
+# | Action | Owner | Target
+1 | Prepare improvement plan set, drainage narrative reconciliation, and final map for first submittal | Sundial (Braddock / Sarwal) | Advance of submittal
+2 | Circulate current Phase 3 permanent-access layout to CCFD (Capt. Roark) for informal pre-review | Sundial (Braddock) | Ahead of formal submittal
+3 | Update Phase 3 landscape and irrigation sheets against the 2022 approved palette; prepare red-line comparison for Planning | Ocotillo (Cortland) | Advance of submittal
+4 | Procure updated preliminary title report and closure package for the Phase 3 final map | Callaway (title order through Silver Butte Title & Escrow) | Advance of submittal
+5 | Obtain current LVVWD and CCWRD confirmations for inclusion in the submittal package | Sundial (Braddock) with Callaway | Advance of submittal
+6 | Confirm bond/estimate posting path with Public Works ahead of grading permit application | Callaway (Nokes) | Post-IP approval

@@ -1,0 +1,244 @@
+== sheet: Cover
+ | ENGINEER'S ESTIMATE OF PROBABLE COST | 
+ | Basis for Phase 3 Performance Bond | 
+ | Project | Desert Sage Ranch Phase 3
+ | Job Number | 2201-03
+ | Location | Rainbow Blvd. & Windmill Ln., Las Vegas, NV 89178
+ | Assessor Parcel Number | 177-27-201-001
+ | Legal Description | Portion of Section 27, T. 22 S., R. 60 E., M.D.M., Clark County, Nevada
+ | Total Acreage | 40.0 acres
+ | Lots | 60 lots (half-acre, single-family residential)
+ | Improvement Plan Application | IP-26-100288
+ | Final Map Application | FM-26-100290
+ | Scope of Estimate | Phase 3 Improvements Only
+ | Prepared By | Sundial Engineering & Survey
+ |  | 4720 South Rainbow Boulevard, Suite 210
+ |  | Las Vegas, NV 89103
+ |  | (702) 555-0142
+ |  | NV COA #C-3874
+ | Project Manager | Max Braddock — mbraddock@sundialensv.com — (702) 555-0144
+ | Principal-in-Charge (Sealed By) | Jonathan R. Kessler, PE
+ |  | Nevada Professional Engineer License No. 14203
+ | Prepared For | Callaway Land Partners
+ |  | 8880 W. Sunset Road, Suite 400
+ |  | Las Vegas, NV 89148
+ | Client Contact | Garrett Nokes, VP Land Development
+ | Date of Estimate | 10/10/2026
+ | Estimate Revision | 0 — Initial issue
+ | Pricing Criteria Source | Clark County Uniform Unit Cost Schedule for Bonding of Subdivision Improvements, effective 01/01/2026, issued by Clark County Public Works, Development Review Division
+ | Rounding Convention | Unit prices per published schedule; line item extensions to the dollar; final bonded amount rounded up to the next $1,000 per Sched. Sec. 12.02
+ | Estimate Currency | US Dollars
+ | Certification. | The undersigned certifies that this Engineer's Estimate of Probable Cost has been prepared in accordance with the Clark County Uniform Unit Cost Schedule effective 01/01/2026, that quantities have been taken from the Phase 3 Improvement Plans and Final Map submittal package prepared by Sundial Engineering & Survey (job number 2201-03), and that the estimate is offered as the basis for the Phase 3 Performance Bond to be posted with Clark County Public Works, Development Review Division, upon execution of the Phase 3 Subdivision Improvement Agreement.
+ | Sealed by: | 
+ | Jonathan R. Kessler, PE | 
+ | Principal-in-Charge, Sundial Engineering & Survey | 
+ | Nevada P.E. License No. 14203 | 
+ | Date: 10/10/2026 | 
+ | [SEAL] | 
+== sheet: Estimate
+Desert Sage Ranch Phase 3 — Engineer's Estimate of Probable Cost |  |  |  |  | 
+Job No. 2201-03  ·  60 lots, 40.0 acres  ·  Prepared 10/10/2026 |  |  |  |  | 
+Unit prices per Clark County Uniform Unit Cost Schedule, effective 01/01/2026. |  |  |  |  | 
+SECTION 1 — EARTHWORK |  |  |  |  | 
+Item | Description | Quantity | Unit | Unit Price | Extended Cost
+1.01 | Clearing and grubbing, complete | 40 | AC | 3850 | 154000
+1.06 | Roadway excavation (unclassified), haul on-site | 10000 | CY | 9.5 | 95000
+1.08 | Structural excavation, storm drain and utility trench | 2500 | CY | 14 | 35000
+1.09 | Embankment, on-site borrow, compacted in place | 8000 | CY | 8.75 | 70000
+1.11 | Subgrade preparation, scarify 12" and recompact | 14000 | SY | 3.25 | 45500
+1.13 | Fine grading, streets and lot pads | 12000 | SY | 2.1 | 25200
+1.14 | Rough grading, common area and drainage tracts | 15000 | SY | 1.65 | 24750
+1.15 | Dust control (SNHD Section 90 compliance), duration of construction — 40.0 acres disturbed at the $1,200/acre schedule floor | 1 | LS | 48000 | 48000
+1.16 | Stormwater pollution prevention (BMP install/maintain/remove), NVR100000 compliance — 1.5% of items 1.01 through 1.14 per schedule | 1 | LS | 6741.75 | 6741.75
+ | Section 1 Subtotal — Earthwork |  |  |  | 504191.75
+SECTION 2 — STORM DRAIN AND DETENTION |  |  |  |  | 
+Item | Description | Quantity | Unit | Unit Price | Extended Cost
+2.04 | 36-inch RCP, Class III, in trench, complete in place (S-1 to S-5, STA 0+00.00 to 8+69.58) | 870 | LF | 172 | 149640
+2.06 | 48-inch RCP, Class III, in trench, complete in place (S-5 to S-8, STA 8+69.58 to 15+56.09) | 687 | LF | 258 | 177246
+2.08 | 60-inch RCP, Class III, in trench, complete in place (S-8 to S-14 and Line B, STA 15+56.09 to 26+49.65) | 1334 | LF | 372 | 496248
+2.30 | Catch basin, Type A, standard curb inlet, depth ≤ 6 ft | 12 | EA | 4850 | 58200
+2.34 | Drop inlet, area drain | 2 | EA | 3900 | 7800
+2.35 | Storm drain manhole, 48-inch dia., depth ≤ 8 ft | 14 | EA | 6400 | 89600
+2.39 | Junction structure, cast-in-place, sized per plan | 60 | CY | 1150 | 69000
+2.40 | Headwall, cast-in-place, up to 48-inch pipe | 2 | EA | 5400 | 10800
+2.42 | Riprap, D50 = 12 inches, on filter fabric | 500 | SY | 86 | 43000
+2.44 | Detention basin excavation, unclassified material (6.4 ac-ft allocation) | 10000 | CY | 9.75 | 97500
+2.45 | Detention basin outlet structure, per plan | 1 | LS | 28000 | 28000
+2.46 | Detention basin fencing, 6-ft chain link with 3-strand barbed | 1400 | LF | 34 | 47600
+2.99 | Field connections to Phase 2 storm outfall structure and adjustments, allowance | 1 | LS | 2300 | 2300
+ | Section 2 Subtotal — Storm Drain and Detention |  |  |  | 1276934
+SECTION 3 — STREETS AND PAVING |  |  |  |  | 
+Item | Description | Quantity | Unit | Unit Price | Extended Cost
+3.01 | Asphaltic concrete pavement, Type II, 3-inch thickness | 12000 | SY | 22.5 | 270000
+3.05 | Aggregate base course, Type II, 6-inch thickness | 12000 | SY | 9.25 | 111000
+3.08 | Prime coat, MC-70 | 12000 | SY | 1.15 | 13800
+3.09 | Tack coat, SS-1h | 12000 | SY | 0.85 | 10200
+3.20 | Type A vertical curb and gutter, 6-inch curb face | 8300 | LF | 28.5 | 236550
+3.25 | Portland cement concrete sidewalk, 4-inch thickness | 25000 | SF | 8.1 | 202500
+3.27 | Concrete driveway approach, residential, per Uniform Std Drawing | 60 | EA | 2650 | 159000
+3.29 | Curb access ramp (ADA), directional, per Uniform Std Drawing | 8 | EA | 2175 | 17400
+3.32 | Cross-gutter, Portland cement concrete, 8-inch thickness | 120 | SY | 115 | 13800
+3.99 | Miscellaneous street appurtenances and utility grade adjustments, allowance | 1 | LS | 3550 | 3550
+ | Section 3 Subtotal — Streets and Paving |  |  |  | 1037800
+SECTION 4 — WET UTILITIES (WATER AND SANITARY SEWER) |  |  |  |  | 
+4A. Water Distribution (coordinated with Las Vegas Valley Water District) |  |  |  |  | 
+Item | Description | Quantity | Unit | Unit Price | Extended Cost
+4.02 | 8-inch DIP water main, Class 350, in trench, complete in place | 3500 | LF | 88 | 308000
+4.21 | Gate valve, 8-inch, resilient wedge, with box and cover | 14 | EA | 2750 | 38500
+4.27 | Fire hydrant, three-way, complete with lateral, bury, break-off, and valve | 14 | EA | 6850 | 95900
+4.28 | Blow-off assembly, 2-inch | 2 | EA | 1875 | 3750
+4.30 | Service tap and lateral, 1-inch, main to meter setter, ≤ 30 ft | 60 | EA | 1650 | 99000
+4.31 | Meter setter, 1-inch, in box | 60 | EA | 985 | 59100
+4.34 | Connection to existing water main, wet tap, ≤ 12-inch | 1 | EA | 6500 | 6500
+4.36 | Pressure testing and disinfection, per water district specification | 3500 | LF | 2.1 | 7350
+ | Water Subtotal |  |  |  | 618100
+4B. Sanitary Sewer (coordinated with Clark County Water Reclamation District) |  |  |  |  | 
+Item | Description | Quantity | Unit | Unit Price | Extended Cost
+5.01 | 8-inch PVC gravity sewer, ≤ 8 ft cover | 2100 | LF | 62 | 130200
+5.02 | 8-inch PVC gravity sewer, > 8 ft and ≤ 12 ft cover | 900 | LF | 82 | 73800
+5.20 | Sanitary sewer manhole, 48-inch dia., depth ≤ 8 ft | 10 | EA | 5750 | 57500
+5.21 | Sanitary sewer manhole, 48-inch dia., depth > 8 and ≤ 12 ft | 3 | EA | 7600 | 22800
+5.27 | Sewer service lateral, 4-inch, from main to right-of-way line | 60 | EA | 1275 | 76500
+5.29 | Cleanout, 4-inch or 6-inch, at right-of-way line | 60 | EA | 485 | 29100
+5.30 | Connection to existing manhole, core drill and boot | 2 | EA | 3200 | 6400
+5.31 | Air testing and mandrel testing, per specification | 3000 | LF | 1.55 | 4650
+5.32 | Television inspection (CCTV), post-construction | 3000 | LF | 2.85 | 8550
+ | Sewer Subtotal |  |  |  | 409500
+4C. Wet Utilities Field Adjustments |  |  |  |  | 
+Item | Description | Quantity | Unit | Unit Price | Extended Cost
+4.99 | Field connections, appurtenances, and adjustments to Phase 2 stubs, allowance | 1 | LS | 3500 | 3500
+ | Section 4 Subtotal — Wet Utilities |  |  |  | 1031100
+SECTION 5 — DRY UTILITIES (JOINT TRENCH AND APPURTENANCES) |  |  |  |  | 
+Trenching, bedding, and civil appurtenances only. Conduit, cable, transformer internals, and switchgear priced separately by serving purveyors and not duplicated in this estimate. |  |  |  |  | 
+Item | Description | Quantity | Unit | Unit Price | Extended Cost
+6.02 | Joint trench, 30-inch wide, ≤ 48-inch depth, sand bedding and backfill | 6000 | LF | 22.5 | 135000
+6.03 | Joint trench, 36-inch wide, ≤ 54-inch depth, sand bedding and backfill | 500 | LF | 27.25 | 13625
+6.04 | Sand backfill, imported bedding sand only | 750 | CY | 32 | 24000
+6.05 | Concrete-encased conduit crossing, per detail | 400 | LF | 58 | 23200
+6.06 | Bore and jack, under existing pavement, 4-inch through 6-inch casing | 250 | LF | 155 | 38750
+6.07 | Bore and jack, under existing pavement, 8-inch through 12-inch casing | 100 | LF | 225 | 22500
+6.08 | Transformer pad, pad-mounted, in place, 6′ × 8′ on 6-inch concrete pad | 6 | EA | 2850 | 17100
+6.09 | Handhole or pull box, standard 30" x 48" | 30 | EA | 985 | 29550
+6.10 | Streetlight foundation, standard 30-inch dia., 6-ft deep, cast-in-place | 24 | EA | 1650 | 39600
+6.11 | Streetlight pole, 25-ft aluminum with LED luminaire | 24 | EA | 4200 | 100800
+6.12 | Streetlight conduit and conductor, in joint trench | 6000 | LF | 8.5 | 51000
+6.13 | Streetlight service pedestal, complete | 2 | EA | 6800 | 13600
+6.99 | Composite joint-trench coordination and field adjustments (per utility purveyors), allowance | 1 | LS | 8475 | 8475
+ | Section 5 Subtotal — Dry Utilities |  |  |  | 517200
+SECTION 6 — LANDSCAPE AND IRRIGATION (COMMON AREAS) |  |  |  |  | 
+Landscape and irrigation for HOA-owned common area, entry features, and streetscape frontages, priced per installed and inclusive of 90-day plant establishment. |  |  |  |  | 
+6A. Landscape |  |  |  |  | 
+Item | Description | Quantity | Unit | Unit Price | Extended Cost
+7.01 | Soil preparation, ripping, amendment, fine grading, planted area | 80000 | SF | 0.42 | 33600
+7.02 | Decomposed granite surfacing, 3-inch depth, on filter fabric | 65000 | SF | 1.15 | 74750
+7.03 | Cobble surfacing, 3-inch to 6-inch, on filter fabric | 3600 | SF | 2.4 | 8640
+7.05 | Boulder placement, ¼-ton to 1-ton, delivered and set | 30 | EA | 185 | 5550
+7.06 | Boulder placement, 1-ton to 3-ton, delivered and set | 15 | EA | 425 | 6375
+7.09 | Tree, 24-inch box, planted, staked, and mulched (street frontage and entry accent) | 64 | EA | 485 | 31040
+7.10 | Tree, 36-inch box, planted, staked, and mulched (park shade) | 10 | EA | 1150 | 11500
+7.11 | Shrub, 1-gallon container, planted | 600 | EA | 18.5 | 11100
+7.12 | Shrub, 5-gallon container, planted | 600 | EA | 34 | 20400
+7.14 | Accent grass or perennial, 1-gallon container | 400 | EA | 17.5 | 7000
+7.16 | Functional turf sod, cool-season blend (Kentucky bluegrass / perennial ryegrass), on prepared subgrade (common-area park) | 18400 | SF | 2.15 | 39560
+7.17 | Concrete mow strip, 6-inch wide x 8-inch deep | 600 | LF | 12.75 | 7650
+ | Landscape Subtotal |  |  |  | 257165
+6B. Irrigation |  |  |  |  | 
+Item | Description | Quantity | Unit | Unit Price | Extended Cost
+7.30 | Irrigation controller, smart, weather-based, wall-mounted, 24-station | 2 | EA | 3850 | 7700
+7.31 | Irrigation controller pedestal enclosure, stainless steel | 2 | EA | 1950 | 3900
+7.32 | Reduced-pressure backflow preventer, 2-inch, with enclosure | 2 | EA | 4600 | 9200
+7.33 | Master valve, 2-inch, with box | 2 | EA | 685 | 1370
+7.34 | Flow sensor, 2-inch, with box | 2 | EA | 985 | 1970
+7.35 | Remote control valve, 1-inch, with box | 40 | EA | 275 | 11000
+7.36 | Remote control valve, 1.5-inch, with box | 12 | EA | 385 | 4620
+7.38 | Mainline, Class 315 PVC, 2-inch, in trench | 2000 | LF | 9.25 | 18500
+7.39 | Mainline, Class 315 PVC, 3-inch, in trench | 400 | LF | 14.5 | 5800
+7.40 | Lateral line, Class 200 PVC, 1-inch, in trench | 3500 | LF | 3.15 | 11025
+7.41 | Drip tubing, subsurface, 12-inch on-center emitters, in prepared bed | 55000 | SF | 0.65 | 35750
+7.42 | Point-source drip emitter assembly, per tree or shrub | 750 | EA | 12.5 | 9375
+7.43 | Pop-up spray head, rotor or fixed, in turf area | 40 | EA | 42 | 1680
+7.44 | Sleeve under pavement, 4-inch PVC | 400 | LF | 16 | 6400
+7.46 | Irrigation service tap and meter setter, 1-inch, dedicated landscape meter | 2 | EA | 1850 | 3700
+ | Irrigation Subtotal |  |  |  | 131990
+6C. Landscape/Irrigation Field Adjustments |  |  |  |  | 
+Item | Description | Quantity | Unit | Unit Price | Extended Cost
+7.99 | Field adjustments, plant establishment coordination, and punchlist allowance | 1 | LS | 185 | 185
+ | Section 6 Subtotal — Landscape and Irrigation |  |  |  | 389340
+SECTION 7 — MONUMENTATION AND SURVEY |  |  |  |  | 
+Set by, or under the direct supervision of, a Nevada-licensed Professional Land Surveyor. |  |  |  |  | 
+Item | Description | Quantity | Unit | Unit Price | Extended Cost
+8.01 | Section/quarter/centerline monument, well-and-cover in pavement | 2 | EA | 1650 | 3300
+8.02 | Street centerline intersection monument, well-and-cover in pavement | 6 | EA | 1275 | 7650
+8.03 | Boundary monument, permanent, 2-inch iron pipe with cap | 10 | EA | 325 | 3250
+8.04 | Lot corner, ½-inch rebar with cap, set flush | 240 | EA | 85 | 20400
+8.05 | Point on curve or point on tangent, on right-of-way | 8 | EA | 95 | 760
+8.06 | Benchmark, brass tablet in concrete, elevation referenced | 2 | EA | 625 | 1250
+8.07 | Monument tie sheet, prepared and filed with County Surveyor | 12 | EA | 210 | 2520
+8.09 | Record of Survey preparation and recordation (per NRS 625.340) | 1 | LS | 870 | 870
+ | Section 7 Subtotal — Monumentation |  |  |  | 40000
+SECTION 8 — TRAFFIC CONTROL AND SIGNAGE |  |  |  |  | 
+Item | Description | Quantity | Unit | Unit Price | Extended Cost
+9.01 | Traffic control plan preparation, sealed by NV-licensed engineer | 1 | LS | 2500 | 2500
+9.02 | Construction traffic control, standard subdivision, per calendar day | 30 | DAY | 685 | 20550
+9.03 | Construction traffic control, arterial or collector interface, per calendar day | 8 | DAY | 1850 | 14800
+9.04 | Portable changeable message sign, per day | 20 | DAY | 185 | 3700
+9.06 | Type III barricade, in place, per day | 40 | EA | 28 | 1120
+9.07 | Traffic cones, drums, delineators, per day per unit | 300 | EA | 4.5 | 1350
+9.08 | Flagging, per flag person per hour | 40 | HR | 72 | 2880
+9.09 | Permanent regulatory or warning sign, on breakaway post | 12 | EA | 475 | 5700
+9.11 | Speed limit sign, complete on post | 6 | EA | 425 | 2550
+9.13 | Pavement message ("STOP AHEAD," "SCHOOL," or similar), thermoplastic | 6 | EA | 475 | 2850
+3.44 | Stop sign (R1-1), 30-inch, on post | 4 | EA | 450 | 1800
+9.99 | Traffic control field adjustments allowance | 1 | LS | 200 | 200
+ | Section 8 Subtotal — Traffic Control and Signage |  |  |  | 60000
+CONSTRUCTION SUBTOTAL |  |  |  |  | 
+Section | Category |  |  |  | Amount
+1 | Earthwork |  |  |  | 504191.75
+2 | Storm Drain and Detention |  |  |  | 1276934
+3 | Streets and Paving |  |  |  | 1037800
+4 | Wet Utilities (Water and Sanitary Sewer) |  |  |  | 1031100
+5 | Dry Utilities (Joint Trench and Appurtenances) |  |  |  | 517200
+6 | Landscape and Irrigation (Common Areas) |  |  |  | 389340
+7 | Monumentation and Survey |  |  |  | 40000
+8 | Traffic Control and Signage |  |  |  | 60000
+ | Construction Subtotal (Sections 1–8) |  |  |  | 4856565.75
+SECTION 9 — MOBILIZATION, BONDS, INSURANCE, AND CONTINGENCY (per Sched. Sec. 11) |  |  |  |  | 
+Item | Description | Quantity | Unit | Unit Price | Extended Cost
+11.01 | Mobilization, demobilization, bonds, and contractor's insurance (lump sum allowance) | 1 | LS | 350000 | 350000
+11.03 | Contingency (lump sum allowance) | 1 | LS | 150000 | 150000
+ | Section 9 Subtotal — Allowances |  |  |  | 500000
+ | Note: Sec. 9 allowances are agreed lump sums under Uniform Unit Cost Schedule Addendum No. 1, items 11.05 and 11.06 (effective 03/01/2026), which permit agreed lump sums in place of the default Sec. 11 percentages. Schedule item 11.02 (design, survey and construction inspection) is owner-carried outside the bonded estimate under 11.06. |  |  |  | 
+GRAND TOTAL |  |  |  |  | 
+ | Construction Subtotal (Sections 1–8) |  |  |  | 4856565.75
+ | Allowances (Section 9) |  |  |  | 500000
+ | ENGINEER'S ESTIMATE OF PROBABLE COST — PHASE 3 IMPROVEMENTS (rounded up to the next $1,000 per Sched. Sec. 12.02) |  |  |  | 5357000
+== sheet: Summary
+ | Desert Sage Ranch Phase 3 — Bonding Summary | 
+ | Job No. 2201-03  ·  60 lots, 40.0 acres  ·  Prepared 10/10/2026 | 
+ | Estimate at a Glance | 
+ | Category | Amount
+ | Earthwork | 504191.75
+ | Storm Drain and Detention | 1276934
+ | Streets and Paving | 1037800
+ | Wet Utilities (Water and Sewer) | 1031100
+ | Dry Utilities (Joint Trench) | 517200
+ | Landscape and Irrigation (Common Areas) | 389340
+ | Monumentation and Survey | 40000
+ | Traffic Control and Signage | 60000
+ | Construction Subtotal | 4856565.75
+ | Mobilization, Bonds, Insurance (lump sum allowance) | 350000
+ | Contingency (lump sum allowance) | 150000
+ | ENGINEER'S ESTIMATE — TOTAL | 5357000
+ | Bond Basis Statement | 
+ | Phase 3 Improvements — Engineer's Estimate: $5,357,000. Basis for Phase 3 Performance Bond. | 
+ | The bonded amount above shall be posted with Clark County Public Works, Development Review Division, in conjunction with execution of the Phase 3 Subdivision Improvement Agreement, prior to recordation of the Phase 3 Final Map (FM-26-100290). Bond instrument to name Callaway Land Partners as principal and Clark County as obligee, in a form acceptable to the County Attorney and the Department. Labor and material bond, where separately required, shall be posted at the same amount. | 
+ | Scope | 
+ | Estimate covers PHASE 3 IMPROVEMENTS ONLY. Does not address prior-phase security instruments. | 
+ | The improvements bonded under this estimate are those shown on the Phase 3 Improvement Plans (Sheets C-1 through C-9, Sundial Engineering & Survey, job number 2201-03) and the associated Landscape Plans (Sheets L-1 through L-4, Ocotillo Landscape Studio), covering the 40.0-acre Phase 3 remainder parcel and the 60 lots depicted thereon. Off-site improvements outside the Phase 3 boundary, and any improvements built and previously accepted by Clark County under earlier phase submittals, are excluded from this estimate. | 
+ | Pricing and Reliance | 
+ | Unit prices in this estimate are drawn from the Clark County Uniform Unit Cost Schedule for Bonding of Subdivision Improvements, effective 01/01/2026, and are believed by the engineer to represent Southern Nevada market conditions applicable to the Phase 3 scope of work as of the date of estimate. Project-specific pricing, if later documented and approved under the preface conditions of the Schedule, may govern for bonding in accordance with Sched. Sec. 12.01. Contingency, mobilization, bonds, and insurance are applied per Sched. Sec. 11. The final bonded amount stated herein has been rounded up to the next $1,000 in accordance with Sched. Sec. 12.02. | 
+ | Preparer | 
+ | Sundial Engineering & Survey — Max Braddock, Project Manager | 
+ | Sealed by Jonathan R. Kessler, PE — Nevada P.E. License No. 14203 | 
+ | NV COA #C-3874 | 
+ | Date: 10/10/2026 | 
