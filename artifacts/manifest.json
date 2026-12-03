@@ -1,7 +1,7 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-12-02T10:33:24Z",
+  "created": "2026-12-03T08:31:31Z",
   "harness": {
     "name": "ple-runner-g",
     "model_api": "openai-compatible/gemini-2.5-flash",
@@ -303,8 +303,20 @@
       "skipped": []
     },
     "division-26-specifications": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-runner-g-20261202-103145",
       "trial": "division-26-specifications__B7ov4uj",
+      "ended": "ok",
+      "reward": 0.0,
+      "tree": "b386dc4e17e2c2b5140ee2aeae830325f382270ac4c22d0ea568bccf3f5b32a0",
+      "files": {},
+      "final_message": "beab4abc24fe98051697254c3c3a7bb5df667ea6",
+      "deleted": [],
+      "skipped": []
+    },
+    "data-center-site-model": {
+      "run": "ple-runner-g-20261203-082945",
+      "trial": "data-center-site-model__SQZ4hf2",
       "ended": "ok",
       "reward": 0.0,
       "tree": "b386dc4e17e2c2b5140ee2aeae830325f382270ac4c22d0ea568bccf3f5b32a0",
