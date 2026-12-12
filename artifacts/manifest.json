@@ -1,7 +1,7 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-12-12T09:02:56Z",
+  "created": "2026-12-12T10:26:23Z",
   "harness": {
     "name": "ple-runner-g",
     "model_api": "openai-compatible/gemini-2.5-flash",
@@ -365,16 +365,30 @@
       "skipped": []
     },
     "eor-review-corrections": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-runner-g-20261212-084504",
       "trial": "eor-review-corrections__3Hw8pNa",
       "ended": "ok",
       "reward": 0.108235,
       "tree": "f61838165f77cbfd23d0ad5b5351ec359199112fe23c9b82d17cc220473e3342",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "filesystem/dc_structural__eor_revision__blind/output/submission.zip": "0a8d2971b8457a6e71f6716a1ef9e5c8338f5743"
       },
       "final_message": "a484aa2edda55da5ab736c13810774484c23483a",
+      "deleted": [],
+      "skipped": []
+    },
+    "mv-conveyance-study": {
+      "run": "ple-runner-g-20261212-100437",
+      "trial": "mv-conveyance-study__NQu5sXh",
+      "ended": "ok",
+      "reward": 0.079007,
+      "tree": "f61838165f77cbfd23d0ad5b5351ec359199112fe23c9b82d17cc220473e3342",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/final_batch4__electrical_task12_conveyance_study__blind/output/submission.zip": "621c9051fc55dd261133ac14e1a97142c279c87a"
+      },
+      "final_message": "dba959418da0f8f6761aa1a2bd4f577120102fe5",
       "deleted": [],
       "skipped": []
     }

@@ -1,0 +1,11 @@
+VERIFIED/FIXED/MISSING Coverage Summary and Final Verification Pass:
+
+- **Deliverables verified & present**:
+  1. `/filesystem/final_batch4__electrical_task12_conveyance_study__blind/output/submission.zip` — **VERIFIED**, non-empty (`test -s` passes), valid ZIP archive (`zipfile.is_zipfile` & `unzip -t` succeed).
+  2. `conveyance_study.xlsx` (inside submission.zip) — **VERIFIED**, contains all 11 required sheets (`Items`, `Segments`, `Structures`, `Pulls`, `Alternatives`, `Takeoff`, `LaborRates`, `EquipmentRates`, `Markups`, `Register`, `Findings`) with live formula links (`SUM`, arithmetic references, Markups references) and complete rows for all 7 circuits (`C01` … `C07`) and all evaluated conveyance types (`CEDB`, `UEDB`, `DBC`, `HDD`, `OH`, `RMC`, `EMT`, `TRAY-EN`, `TRAY-LD`).
+  3. `conveyance_study_report.md` (inside submission.zip) — **VERIFIED**, complete study report detailing circuit recommendations, take-offs, labor hours, rates, cost per linear foot, governing criteria clauses, and finding corrections.
+
+- **Key Findings Included (with standard clause citations)**:
+  1. **FND-01 (Protective Device Settings Schedule)**: Feeder F1 phase pickup discrepancy between Rev C (560 A) and Rev D (640 A) for MB-1 Phase 2 load. Governing standard: *Protective Device Settings Schedule Rev D* / *UFC 3-550-01* Table 3-1. Correction: Used 640 A phase pickup and 350 kcmil cable ampacity for circuit C01.
+  2. **FND-02 (Utility Survey vs Site Utility Plan C-101)**: Discrepancy in existing utility depth annotations on C-101 vs SUE-24-0117 test holes. Governing standard: *PCSFA-IEDS Rev 3* Section 1.3 (Order of Precedence) & *SUE-24-0117 Utility Survey QLB*. Correction: Used SUE-24-0117 utility locations and test hole depths for trenching and ductbank profiling.
+  3. **REQ-01 / REQ-02 (Conveyance Governing Criteria)**: Primary circuits between underground structures mandated to be concrete-encased ductbanks (`CEDB`). Governing standard: *UFC 3-550-01 (2016 C3)* Section 3-11.2.1 and *PCSFA-IEDS Rev 3* Section 4.2. Direct-buried cable and unencased conduit (`UEDB`, `DBC`) excluded for primary medium-voltage site distribution.
