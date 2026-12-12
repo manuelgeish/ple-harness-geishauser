@@ -1,17 +1,17 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-12-04T08:57:55Z",
+  "created": "2026-12-12T07:43:24Z",
   "harness": {
     "name": "ple-runner-g",
     "model_api": "openai-compatible/gemini-2.5-flash",
-    "tree": "b386dc4e17e2c2b5140ee2aeae830325f382270ac4c22d0ea568bccf3f5b32a0",
+    "tree": "f61838165f77cbfd23d0ad5b5351ec359199112fe23c9b82d17cc220473e3342",
     "files": {
       ".gitignore": "100644 e8b2b095b1dd3217a34ac297eb10cef3df71e833",
       "README.md": "100644 3cda0f5f39d28a1c5623a416bdf98cf3e49464de",
-      "coerce_formats.py": "100644 88087f5c45e6a99be6b55ef4c1cc72c11f3d0ec4",
+      "coerce_formats.py": "100644 d59d3655102a60fe65712e224c74407141ef94b8",
       "docs/writeup-outline.md": "100644 09ab45c44caa0d60743cb7e116598dfadf3b9484",
-      "harness.py": "100644 8916af8248c81ec8601b017c5c7a138d6c52ceb2",
+      "harness.py": "100644 eb49527e98f75bf44cb132de70b27440467926f7",
       "index_context.py": "100644 80626780ac7669d552fbcb993708fa0d6e86011a",
       "package-lock.json": "100644 5dba6d2880e4966fca650af70db1c7345d14d20b",
       "package.json": "100644 701346d5e2e0f3fe4eee265d535319c0b8f634c5",
@@ -22,7 +22,7 @@
       "task-tools.ts": "100644 f0f8e7043d3d4c56e8c473b6af0686145706811b",
       "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40"
     },
-    "commit": "46035c6e78e93d4f7666459b1696595fe7bab06d",
+    "commit": "8e1c829df2f6ef7ef5f13f39520159f039764f14",
     "dirty": false
   },
   "tasks": {
@@ -339,14 +339,28 @@
       "skipped": []
     },
     "data-hall-device-takeoff": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-runner-g-20261204-085617",
       "trial": "data-hall-device-takeoff__zCPheHv",
       "ended": "ok",
       "reward": 0.0,
       "tree": "b386dc4e17e2c2b5140ee2aeae830325f382270ac4c22d0ea568bccf3f5b32a0",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {},
       "final_message": "beab4abc24fe98051697254c3c3a7bb5df667ea6",
+      "deleted": [],
+      "skipped": []
+    },
+    "cooling-water-flush-plan": {
+      "run": "ple-runner-g-20261212-071157",
+      "trial": "cooling-water-flush-plan__k4Ri3VJ",
+      "ended": "ok",
+      "reward": 0.075,
+      "tree": "f61838165f77cbfd23d0ad5b5351ec359199112fe23c9b82d17cc220473e3342",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/final_batch4__mechanical_task5_pcw_flush_mop__blind/output/submission.zip": "cd33d8c8587b9c1fdf8b6b8559ff6ea99c4e0fbc"
+      },
+      "final_message": "eca27d0945468497233a1912a2a4647e72dd369d",
       "deleted": [],
       "skipped": []
     }
