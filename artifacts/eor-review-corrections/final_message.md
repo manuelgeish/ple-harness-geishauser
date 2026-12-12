@@ -1,0 +1,1 @@
+sub-step: explore files under project/output_gen or check what already exists. Let's run a bash command to check existing files, unzipping output/submission.zip, and checking what is inside.

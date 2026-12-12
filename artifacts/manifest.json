@@ -1,7 +1,7 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-12-12T07:43:24Z",
+  "created": "2026-12-12T09:02:56Z",
   "harness": {
     "name": "ple-runner-g",
     "model_api": "openai-compatible/gemini-2.5-flash",
@@ -351,16 +351,30 @@
       "skipped": []
     },
     "cooling-water-flush-plan": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-runner-g-20261212-071157",
       "trial": "cooling-water-flush-plan__k4Ri3VJ",
       "ended": "ok",
       "reward": 0.075,
       "tree": "f61838165f77cbfd23d0ad5b5351ec359199112fe23c9b82d17cc220473e3342",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "filesystem/final_batch4__mechanical_task5_pcw_flush_mop__blind/output/submission.zip": "cd33d8c8587b9c1fdf8b6b8559ff6ea99c4e0fbc"
       },
       "final_message": "eca27d0945468497233a1912a2a4647e72dd369d",
+      "deleted": [],
+      "skipped": []
+    },
+    "eor-review-corrections": {
+      "run": "ple-runner-g-20261212-084504",
+      "trial": "eor-review-corrections__3Hw8pNa",
+      "ended": "ok",
+      "reward": 0.108235,
+      "tree": "f61838165f77cbfd23d0ad5b5351ec359199112fe23c9b82d17cc220473e3342",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/dc_structural__eor_revision__blind/output/submission.zip": "0a8d2971b8457a6e71f6716a1ef9e5c8338f5743"
+      },
+      "final_message": "a484aa2edda55da5ab736c13810774484c23483a",
       "deleted": [],
       "skipped": []
     }
