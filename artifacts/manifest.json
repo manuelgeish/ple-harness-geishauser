@@ -1,7 +1,7 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-12-12T10:26:23Z",
+  "created": "2026-12-13T07:47:03Z",
   "harness": {
     "name": "ple-runner-g",
     "model_api": "openai-compatible/gemini-2.5-flash",
@@ -379,16 +379,30 @@
       "skipped": []
     },
     "mv-conveyance-study": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-runner-g-20261212-100437",
       "trial": "mv-conveyance-study__NQu5sXh",
       "ended": "ok",
       "reward": 0.079007,
       "tree": "f61838165f77cbfd23d0ad5b5351ec359199112fe23c9b82d17cc220473e3342",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "filesystem/final_batch4__electrical_task12_conveyance_study__blind/output/submission.zip": "621c9051fc55dd261133ac14e1a97142c279c87a"
       },
       "final_message": "dba959418da0f8f6761aa1a2bd4f577120102fe5",
+      "deleted": [],
+      "skipped": []
+    },
+    "heat-rejection-life-cycle-cost": {
+      "run": "ple-runner-g-20261213-071306",
+      "trial": "heat-rejection-life-cycle-cost__Rowb2JC",
+      "ended": "ok",
+      "reward": 0.0,
+      "tree": "f61838165f77cbfd23d0ad5b5351ec359199112fe23c9b82d17cc220473e3342",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/final_batch4__mechanical_task3_ct_heat_lcc__blind/output/submission.zip": "851a0b60a93ac2eadb343616f7a27629bde99c4c"
+      },
+      "final_message": "7a40770bd4bcb1cfed4c982150484e9d6f8644fc",
       "deleted": [],
       "skipped": []
     }
