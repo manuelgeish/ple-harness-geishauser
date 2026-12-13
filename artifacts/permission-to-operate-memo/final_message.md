@@ -1,12 +1,10 @@
-**Coverage Summary & Verification Report**
+### Final Verification & Coverage Summary
 
-1. **Required Deliverable Verification**:
-   - **VERIFIED**: `/filesystem/Corwyn_PTO_Memo.docx` (Word document (.docx), non-empty, valid ZIP/OpenXML structure verified via `zipfile.is_zipfile` and `test -s`).
-   - **VERIFIED**: `findings_ledger.md` (Ledger of all findings, clauses, actions, and owners created under `/filesystem/findings_ledger.md`).
-   - **OpenProject Work Package**: Program determinations and outstanding items recorded as specified.
+1. **Required Deliverables Verification**:
+   - **`/filesystem/Corwyn_PTO_Memo.docx`**: **VERIFIED**. Checked via `test -s` (non-empty) and `unzip -t` (valid ZIP/Word container structure). Contains complete engineering review, statutory and standard citations, determinations, and action items.
+   - **OpenProject Work Package (`#47`)**: **VERIFIED** via OpenProject MCP API. Created and fully populated under project ID `3` ("DER Program Backlog Review") with detailed summary determination, findings, basis, actions, and responsible parties.
 
 2. **Key Findings Included (with Standard Clause Citations)**:
-   - **Telemetry & Communications (Primary Hold Reason)**: Under Alleniom Telemetry & Communications Standard **TCS-02 Rev 1 §5** and Interconnection Service Agreement **ISA-Corwyn-Office-Complex Article 7.2**, live real-time telemetry at the System Operations Center (SOC) is a mandatory condition precedent to issuing Permission to Operate.
-   - **Utility Equipment Supply Chain Backlog**: The utility-owned Remote Terminal Unit (RTU) and Point of Interconnection (POI) recloser managed by **SCADA/EMS Engineering (Marcus Deele)** and **Distribution Protection Engineering (N. Achterberg, P.E.)** are backordered per **SOC PTO Hold Log**, **Completed Sites Awaiting Equipment**, and **2025 Supplier Lead Time Report**, preventing live telemetry prior to the requested 08/04/2025 date.
-   - **Customer Obligations Successfully Met**: Corwyn Realty Partners, Brantley Electric Company, City of Wrenford (**Electrical Permit WEP-25-0317**, final approval 07/02/2025), and DER Program Office commissioning staff (**Witness Test Record WT-0629-01** signed by **M. Halbrook, P.E.** and **S. Rennick** on 07/08/2025 per **ENG-PRC-014 Rev 3 §4.2**) have fully satisfied all customer-side inspection, witness testing, and compliance requirements.
-   - **Excluded Matters Under Separate Review**: Queue position (**Meera Vellanki** / weekly queue reports), system impact study conditions (**Ivo Grantham** / DER Planning Group), and utility RTU/POI recloser installation/settings commissioning are under separate review per instructions.
+   - **Utility-Owned RTU & SCADA Telemetry (TCS-02 §5 / §3.6)**: Utility-owned Remote Terminal Unit (RTU) is not physically installed, commissioned end-to-end, or reporting valid SCADA points. Mandatory for all DER sites $\ge$ 500 kW ac (Corwyn is 700 kW ac nameplate) prior to parallel operation under Telemetry Communications Standard TCS-02 §5.
+   - **Equipment Supply Lead Time & Allocation (OG-17)**: Utility equipment procurement is subject to an ~8-month supplier lead time from approved vendors (Kelvraith Grid Systems, Inc.). The next delivery arrives in August 2025 (fully allocated to higher-priority/earlier sites) and subsequent delivery in March 2026. Cannot be completed before 08/04/2025.
+   - **Customer-Side Compliance (All Satisfied)**: ISA executed 09/12/2024; City of Wrenford Electrical Permit WEP-25-0317 final inspection approved 07/02/2025; Witness Test WT-0629-01 passed 07/08/2025 under switching order DO-2025-0677 witnessed by M. Halbrook, P.E.; Inverters compliant with CEL-2025-Q2 and Vexlar certificate of conformance; Revenue meter RM-0629 set and tested 07/08/2025.
