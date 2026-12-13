@@ -1,0 +1,2 @@
+COMPONENT | BASIS (record file name, locator, and governing standard/code clause) | ACTION REQUIRED BEFORE 08/04/2025 | OWNER PARTY
+Utility-Owned RTU and POI Recloser | SOC PTO Hold Log; Completed Sites Awaiting Equipment.xlsx; TCS-02 §3.6, §5 | Manufacture, deliver, install, and commission utility RTU and POI recloser, and establish live telemetry at SOC | SCADA/EMS Engineering (Marcus Deele) / Distribution Protection Engineering (N. Achterberg, P.E.)
