@@ -1,0 +1,81 @@
+== sheet: Inputs & Rates
+ | Irrigation Demand Worksheet — Desert Sage Ranch, Phase 3 |  |  | 
+ | Tab 1 — Inputs & Rates |  |  | 
+ | Inputs Block |  |  | 
+ | Field | Value |  | 
+ | Project | Desert Sage Ranch — Phase 3 |  | 
+ | Job No. | 2201-03 |  | 
+ | County Application | IP-26-100288 |  | 
+ | Location | Rainbow Blvd. & Windmill Ln., Enterprise, unincorporated Clark County, NV |  | 
+ | Client | Callaway Land Partners |  | 
+ | Preparer | Bea Cortland, PLA — NV LA #742 |  | 
+ | Firm | Ocotillo Landscape Studio, 2325 E. Charleston Blvd., Las Vegas, NV 89104 |  | 
+ | Date Prepared | 08/15/2026 |  | 
+ | Submittal Date | 08/21/2026 |  | 
+ | Criteria Source (1) | SNWA Landscape Water Budget Guidance |  | 
+ | Criteria Source (2) | Clark County Water Reclamation District irrigation guidance |  | 
+ | Regulatory Reference | Clark County Code Title 30, Chapter 30.64 |  | 
+ | Application Rate Table |  |  | 
+ | Row | Category | Delivery | Application Rate
+ | 1 | Spray-irrigated turf | Fixed spray, dedicated station | 5.5 feet per year
+ | 2 | Drip-irrigated desert planting (shrubs, groundcover, accents) | In-line drip, low-volume emitters | 1.0 foot per year
+ | 3 | Drip-irrigated trees | Point-source drip / bubbler, per tree | 2,000 gallons per tree per year
+ | Unit Conversion Notes |  |  | 
+ | • | 1 acre = 43,560 square feet |  | 
+ | • | 1 acre-foot = 43,560 cubic feet |  | 
+ | • | 1 acre-foot = 325,851 gallons |  | 
+ | • | Depth application (ft/yr) × area (sf) = annual volume (cubic feet) |  | 
+ | • | Annual volume (cubic feet) ÷ 43,560 = acre-feet per year |  | 
+ | • | Annual volume (gallons) ÷ 325,851 = acre-feet per year |  | 
+ | Notes on Method |  |  | 
+ | • | Rates above are annual gross application to the irrigated footprint; they include a distribution-uniformity allowance consistent with SNWA landscape water budget methodology. |  | 
+ | • | Turf rate applies to fixed spray heads on a dedicated station serving cool-season sod within the HOA common-area park at Parcel A. |  | 
+ | • | Desert planting rate applies to the aggregate planted footprint of shrub and groundcover masses served by in-line drip, exclusive of decomposed granite mulch surfaces not planted. |  | 
+ | • | Per-tree allowance applies to 24-inch box trees at installation, sized to establish canopy over a fifteen-year period. |  | 
+ | • | Rates are consistent with the rate basis carried forward from the 2022-approved Phase 1 & 2 landscape package. |  | 
+== sheet: Spray Turf
+ | Tab 2 — Spray Turf |  |  |  |  | 
+ | Line-item breakdown of spray-irrigated turf areas within Phase 3. Under Clark County Code sec. 30.64.030(j), turf is permitted only in conjunction with the HOA common-area park; no turf occurs in any streetscape, median, entry, or lot. |  |  |  |  | 
+ | Line | Location | Area (sf) | Rate (ft/yr) | Volume (cu ft/yr) | Volume (ac-ft/yr)
+ | 1 | Common-Area Park — Parcel A | 18400 | 5.5 | 101200 | 2.32323232323232
+ |  | Spray Turf Subtotal | 18400 |  | 101200 | 2.32323232323232
+ | Calculation shown: |  |  |  |  | 
+ | Common-Area Park — Parcel A: 18,400 sf × 5.5 ft/yr = 101,200 cubic feet = 2.32 acre-feet/year |  |  |  |  | 
+ | Notes. | Parcel A turf is a single contiguous cool-season sod area within the HOA common-area park, served by a dedicated station with matched precipitation-rate rotors, rain-sensor lockout and freeze-sensor lockout. No streetscape or median turf is proposed. |  |  |  | 
+== sheet: Drip Planting
+ | Tab 3 — Drip Planting |  |  |  | 
+ | Line-item breakdown of drip-irrigated desert planting areas (shrubs, groundcovers and accents). Areas below reflect the aggregate planted footprint of shrub and groundcover masses; decomposed granite mulch fill between masses is not counted as irrigated area. |  |  |  | 
+ | Line | Location | Area (sf) | Rate (ft/yr) | Volume (cu ft/yr)
+ | 1 | Common-Area Park — Parcel A, shrub massing | 3100 | 1 | 3100
+ | 2 | Common-Area Park — Parcel A, groundcover and accent planting | 1700 | 1 | 1700
+ | 3 | Windmill Ln. frontage strips (north side) | 6850 | 1 | 6850
+ | 4 | Interior collector — streetscape strips (both sides) | 9120 | 1 | 9120
+ | 5 | Entry monument planting — Rainbow Blvd. / interior collector | 1430 | 1 | 1430
+ |  | Drip Planting Subtotal | 22200 |  | 22200
+ | Calculation shown: |  |  |  | 
+ | Drip-irrigated desert planting: 22,200 sf x 1.0 ft/yr = 22,200 cu ft/yr (22,200 / 43,560 = 0.51 acre-feet/year). Line items match the Phase 3 Common Area Turf and Planting Tabulation. |  |  |  | 
+ | Notes. | All drip stations are separate from the turf station and from the tree bubbler circuits. Emitter counts and flow rates on a per-shrub basis are shown on Sheet L-2 (streetscape sections) and Sheet L-3 (park plan); the aggregate footprint is the basis for annual demand. |  |  | 
+== sheet: Trees
+ | Tab 4 — Trees |  |  |  | 
+ | Per-tree annual allowance applied to the tree count shown on Sheet L-1 plant schedule and located on Sheet L-2 (streetscape) and Sheet L-3 (park). |  |  |  | 
+ | Line | Category | Count | Rate (gal/tree/yr) | Volume (gal/yr)
+ | 1 | Street frontage trees (CHL, PAR, PBR per L-1) | 58 | 2000 | 116000
+ | 2 | Entry monument accent trees (PIE per L-4) | 6 | 2000 | 12000
+ | 3 | Common-Area Park — Parcel A interior shade trees (ULP per L-3) | 10 | 2000 | 20000
+ |  | Tree Subtotal | 74 |  | 148000
+ | Calculation shown: |  |  |  | 
+ | 74 trees x 2,000 gallons per tree per year = 148,000 gallons per year (58 street + 6 entry monument + 10 park interior, per L-1) |  |  |  | 
+ | (148,000 / 325,851 = 0.454 -> 0.45 acre-feet/year) |  |  |  | 
+ | Notes. | Trees are served by point-source drip or bubbler on a dedicated circuit sized to deliver the annual allowance across the growing-season schedule, with reduced winter run times. Minimum installation size is 24-inch box, single-trunk unless noted. |  |  | 
+== sheet: SUMMARY
+ | Tab 5 — SUMMARY |  | 
+ | Total annual irrigation demand for Phase 3 landscape improvements, grouped by planted area. |  | 
+ | Component Breakdown |  | 
+ | Component | Area (sf) | Annual Demand (ac-ft/yr)
+ | Landscape planting areas (turf and desert planting, Parcel A and streetscape) | 40600 | 2.83
+ | Trees (per-tree allowance) | — | 0.45
+ | TOTAL | 40600 | 3.28
+ | Bottom Line |  | 
+ | Total planted area: 40,600 sf. |  | 
+ | Total annual irrigation demand: 3.28 acre-feet per year. |  | 
+ | Prepared by Bea Cortland, PLA — Ocotillo Landscape Studio, 08/15/2026, for the 08/21/2026 Phase 3 plan check submittal. |  | 

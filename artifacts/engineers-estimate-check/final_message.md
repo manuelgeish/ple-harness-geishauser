@@ -1,0 +1,8 @@
+- **VERIFIED** | `/filesystem/Correspondence/Client/Memo_to_Callaway_2026-10-31.docx` (Valid `.docx` file, non-empty, successfully tested with `unzip -t`).
+
+### Key Findings Included (with Standard Clause Citations):
+1. **Section 2 Storm Drain & Detention Subtotal**: Verified at **$1,276,934.00**, comprising all itemized pipe runs, manholes, inlets, headwalls, riprap, and basin excavation volumes per `DSR_Ph3_Engineers_Estimate.xlsx` and Clark County Uniform Unit Cost Schedule effective 01/01/2026.
+2. **Pipe Lengths & Sizing Reconciliation**: All pipe reaches (36-inch, 48-inch, 60-inch RCP Class III per ASTM C76 / ASTM C443) checked against drainage sheets C-6, C-8, and C-9 and HGL calculations (`DSR_Ph3_StormDrain_HGL.xlsx`), with pipe lengths rounded to the next whole foot (e.g., Reach R1 at 870 LF, Reach R2 at 687 LF, Line A + Line B trunk totaling 1,334 LF of 60-inch RCP).
+3. **Published Schedule 'Actual' Items**: Item 2.45 (Detention Basin Outlet Structure, $28,000.00) carried per published schedule designation where the amount already carried stands.
+4. **Plan vs. Estimate Reconciliation Items**: Explicitly flagged missing/unitemized plan features (detention basin access ramp per Sheet C-6/C-9, 228 SY; broad-crested emergency spillway weir per Sheet C-9, 20 LF) in the reconciliation table and memo text while preserving the carried subtotal in accordance with executive instructions.
+5. **Grand Total Bond Figure**: Confirmed at **$5,357,000.00** (rounded up to the next $1,000 per Schedule Sec. 12.02 from the $5,357,000 estimate total).

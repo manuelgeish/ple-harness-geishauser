@@ -1,0 +1,72 @@
+== sheet: Inputs & Rates
+Landscape Water Budget Worksheet |  |  | 
+Desert Sage Ranch — Phase 3 |  |  | 
+Inputs Block |  |  | 
+Field | Value |  | 
+Workbook Title | Phase 3 Landscape Water Budget |  | 
+Project | Desert Sage Ranch — Phase 3 |  | 
+Job No. | 2201-03 |  | 
+County Applications | TM-22-500041 · IP-26-100288 · FM-26-100290 |  | 
+Location | Rainbow Blvd. & Windmill Ln., Enterprise, unincorporated Clark County, NV |  | 
+Client | Callaway Land Partners |  | 
+Preparer | Bea Cortland, PLA — NV LA #742 |  | 
+Firm | Ocotillo Landscape Studio |  | 
+Firm Address | 2325 E. Charleston Blvd., Las Vegas, NV 89104 |  | 
+Date Prepared | 08/15/2026 |  | 
+Submittal Date | 08/21/2026 |  | 
+Criteria Source | SNWA Landscape Water Budget Guidance |  | 
+Companion Worksheet | DSR_Irrigation_Demand_Worksheet.xlsx (Ocotillo Landscape Studio, 08/15/2026) |  | 
+Drawing Reference | Sheets L-1 through L-4, Issue for Plan Check 08/21/2026 |  | 
+Application Rate Table |  |  | 
+Rate basis carried forward from the Phase 1 & 2 landscape package and reconciled to the SNWA Landscape Water Budget Guidance. |  |  | 
+Row | Category | Delivery Method | Application Rate
+1 | Spray-irrigated turf | Fixed spray, dedicated station | 5.5 feet per year
+2 | Drip-irrigated desert planting | In-line drip, low-volume emitters | 1.0 foot per year
+3 | Drip-irrigated trees | Point-source drip / bubbler, per tree | 2,000 gallons per tree per year
+Unit Conversion Notes |  |  | 
+• 1 acre = 43,560 square feet |  |  | 
+• 1 acre-foot = 43,560 cubic feet = 325,851 gallons |  |  | 
+• Depth application (ft/yr) × irrigated area (sf) ÷ 43,560 = acre-feet per year |  |  | 
+• Per-tree allowance (gal/tree/yr) × tree count ÷ 325,851 = acre-feet per year |  |  | 
+Method Notes |  |  | 
+• Rates are annual gross application to the irrigated footprint and include a distribution-uniformity allowance consistent with SNWA landscape water budget methodology. |  |  | 
+• Turf rate applies to fixed spray heads on a dedicated station serving cool-season sod within the HOA common-area park at Parcel A. |  |  | 
+• Desert planting rate applies to the aggregate planted footprint of shrub and groundcover masses served by in-line drip; decomposed granite mulch surfaces between planted masses are not counted as irrigated area. |  |  | 
+• Per-tree allowance applies to 24-inch box trees at installation, sized to establish canopy over a fifteen-year period. |  |  | 
+• Delivery method and irrigation efficiency reported on the Hydrozones tab are consistent with the dedicated-station configuration shown on Sheet L-1 (General Note 5) and the streetscape drip configuration on Sheet L-2. |  |  | 
+== sheet: Hydrozones
+Hydrozone Water Budget |  |  |  |  | 
+Landscape water budget organised by hydrozone. Applied water reported to two decimal places in acre-feet per year, consistent with SNWA Landscape Water Budget Guidance. Areas match the Phase 3 Common Area Turf and Planting Tabulation (Ocotillo Landscape Studio, 08/15/2026); tree count matches the Phase 3 landscape sheets (L-1 plant schedule). |  |  |  |  | 
+Hydrozone | Area (sf) | Plant Factor | Delivery Method | Irrigation Efficiency | Applied Water (ac-ft/yr)
+HZ-1 Common-Area Park Turf — Parcel A | 18400 | 0.7 | Spray | 0.7 | 2.32
+HZ-2 Common-Area Drip Planting (shrub, groundcover, streetscape drip, entry) | 22200 | 0.2 | Drip | 0.85 | 0.51
+HZ-3 Trees (74 trees x 2,000 gal/tree/yr) | — | — | Drip | — | 0.45
+Hydrozone Notes |  |  |  |  | 
+HZ-1 — Common-Area Park Turf (Parcel A). Single contiguous cool-season turf area within the HOA common-area park; spray-irrigated on a dedicated station with matched precipitation-rate rotors, rain-sensor lockout and freeze-sensor lockout. No streetscape, median, entry or lot turf occurs anywhere in Phase 3. |  |  |  |  | 
+HZ-2 — Common-Area Drip Planting. Aggregate footprint of drip-irrigated desert planting: Parcel A perimeter shrub massing and groundcover, Windmill Ln. and interior collector streetscape strips, and the Rainbow Blvd. entry monument accent planting. All drip stations are separate from the turf station and from the tree bubbler circuits. |  |  |  |  | 
+HZ-3 — Trees. 74 trees as shown on the Phase 3 landscape sheets: 58 street frontage, 6 entry monument accent and 10 park interior shade trees. |  |  |  |  | 
+Calculation Shown |  |  |  |  | 
+• HZ-1: 18,400 sf × 5.5 ft/yr = 101,200 cu ft/yr → 101,200 ÷ 43,560 = 2.32 ac-ft/yr |  |  |  |  | 
+• HZ-2: 22,200 sf x 1.0 ft/yr = 22,200 cu ft/yr -> 0.51 ac-ft/yr |  |  |  |  | 
+• HZ-3: 74 trees x 2,000 gal/tree/yr = 148,000 gal/yr -> 0.45 ac-ft/yr |  |  |  |  | 
+== sheet: Totals
+Phase 3 Landscape Water Budget — Totals | 
+Sum of applied water across all hydrozones for Phase 3 landscape improvements, as shown on Sheets L-1 through L-4 (Issue for Plan Check 08/21/2026). | 
+Hydrozone | Applied Water (ac-ft/yr)
+HZ-1 — Common-Area Park Turf | 2.32
+HZ-2 — Common-Area Drip Planting | 0.51
+HZ-3 — Trees | 0.45
+Total Applied Water | 3.28
+Bottom Line | 
+Total Applied Water = 3.28 acre-feet per year. | 
+Total applied water for the Phase 3 landscape improvements as shown on the 08/21/2026 landscape submittal. Value reconciles to the total demand reported on the companion Irrigation Demand Worksheet (DSR_Irrigation_Demand_Worksheet.xlsx, Ocotillo Landscape Studio, 08/15/2026). | 
+Prepared by Bea Cortland, PLA — Ocotillo Landscape Studio · NV LA #742 · 2325 E. Charleston Blvd., Las Vegas, NV 89104 · 08/15/2026 · Supports Desert Sage Ranch Phase 3 landscape submittal 08/21/2026. | 
+== sheet: Compliance Scenario
+Compliance Scenario | 
+No alternative scenario prepared. | 
+This tab is reserved for an alternative-standards or waiver scenario if one is later requested by the reviewing agency or by the design team. As of the preparation date, no alternative scenario has been requested and none has been prepared. The baseline landscape water budget on the preceding tabs stands on its own for the 08/21/2026 submittal. | 
+Field | Value
+Alternative Scenario Prepared | No
+Basis for This Tab | Reserved
+Trigger for Preparation | Written request from the reviewing agency or from the design team
+Status at 08/15/2026 | Not prepared — no request received
