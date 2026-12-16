@@ -1,0 +1,324 @@
+Page 1
+CCPW Development Review — Desert Sage Ranch Phase 2 — Offsite Acceptance
+CLARK COUNTY
+DEPARTMENT OF PUBLIC WORKS
+Development Review Division
+500 S. Grand Central Parkway, 1st Floor  •  Las Vegas, NV 89155-1799  •  Tel: (702) 455-6000
+March 17, 2025
+Mr. Garrett Nokes
+Vice President, Land Development
+Callaway Land Partners LLC
+8880 W. Sunset Road, Suite 400
+Las Vegas, NV 89148
+Re:  Desert Sage Ranch Phase 2 — Acceptance of Offsite Improvements / Prefinal Inspection
+Closeout
+Project:
+Desert Sage Ranch, Phase 2
+Location:
+Rainbow Blvd. & Windmill Ln., Las Vegas, NV 89178
+APN:
+177-27-201-001
+Tentative Map:
+TM-22-500041
+Recorded Final Map:
+NFM-24-0118
+Subdivision Improvement
+Agreement:
+recorded 01/18/2023, Instrument No. 20230118-0002215
+Performance and Guaranty
+Bond:
+No. SU-2222-2023-Ph2 (Aegis Surety Company)
+Dear Mr. Nokes:
+Clark County Public Works, Development Review Division, has completed the prefinal and final
+inspection of the OFFSITE IMPROVEMENTS scheduled at Exhibit A to the Phase 2 Subdivision
+Improvement Agreement identified above, in accordance with Chapter 30.32 of the Clark County Code
+and Article VI of the Agreement. The offsite component of the Work is found to be in substantial
+conformance with the approved Plans and the applicable Uniform Standard Specifications for Public
+Works' Construction Off-Site Improvements — Clark County Area, and is hereby ACCEPTED. The
+closed offsite punch list, executed by the assigned County construction inspector on 03/12/2025, is
+attached and made part of this Acceptance.
+The accepted offsite items, itemized against the bonded offsite schedule of Exhibit A to the
+$3,200,000 Phase 2 performance bond, are as follows:
+Item
+Description
+Bonded Value
+Status
+OS-1
+Collector road half-improvements, Windmill Ln. (paving, curb, gutter,
+sidewalk, striping, signage)
+$612,000
+Accepted
+OS-2
+Offsite signal modifications, Rainbow Blvd. / Windmill Ln. (mast arms,
+controller cabinet upgrade, detection, interconnect)
+$228,500
+Accepted
+OS-3
+Offsite storm drain trunk connection (RCP, manholes, connection to
+existing trunk)
+$196,750
+Accepted
+OS-4
+Offsite streetlighting, luminaires and conduit
+$34,250
+Accepted
+OS-5
+Traffic control, mobilization and offsite general conditions
+$28,500
+Accepted
+Offsite subtotal accepted
+$1,100,000
+
+Page 2
+CCPW Development Review — Desert Sage Ranch Phase 2 — Offsite Acceptance
+The total of the accepted offsite items is $1,100,000, matching the offsite subtotal of the improvement
+schedule attached to the Agreement as Exhibit A.
+The ONSITE IMPROVEMENTS scheduled at Exhibit A remain under warranty inspection and are
+NOT accepted by this letter. A separate acceptance for the onsite improvements will follow upon
+completion of the warranty inspection. The County reserves all rights under Article V and Article VI of
+the Agreement with respect to the onsite component, including the right to require corrections to quality,
+workmanship or materials prior to written acceptance of that component.
+This Acceptance is limited to the offsite component of the Work. Nothing in this letter shall be construed
+to accept, waive or otherwise address any portion of the Work not expressly enumerated above.
+Please retain this letter with your project records. Should you have questions regarding the closed offsite
+punch list or the inspection record, please contact the undersigned at (702) 555-4110 or
+dale.yeoman@clarkcountynv.gov.
+Sincerely,
+_______________________________
+Dale Yeoman, PE
+Civil Plans Examiner
+Development Review Division
+Clark County Public Works
+NV PE #17832
+Attachments:
+    Attachment 1 — Closed Offsite Punch List, Desert Sage Ranch Phase 2 (executed 03/12/2025)
+cc:
+    Max Braddock, PM — Sundial Engineering & Survey, 4720 South Rainbow Boulevard, Suite 210, Las Vegas, NV
+89103
+    File — CCPW Development Review, Project No. 22-500041 / NFM-24-0118
+
+Page 3
+CCPW Development Review — Desert Sage Ranch Phase 2 — Offsite Acceptance
+ATTACHMENT 1
+CLOSED OFFSITE PUNCH LIST — DESERT SAGE RANCH PHASE 2
+Project:
+Desert Sage Ranch, Phase 2
+SIA / Bond Reference:
+Bond No. SU-2222-2023-Ph2; SIA Instrument No. 20230118-0002215
+Prefinal Walk:
+02/12/2025
+Final Walk:
+03/05/2025
+Closed and executed by:
+H. Zamora, Sr. Construction Inspector, CCPW Development Review —
+03/12/2025
+All items listed below have been observed by the assigned County construction inspector as completed and
+corrected. This punch list is CLOSED as to the offsite component of the Work. Onsite items are tracked on
+a separate list not included herewith.
+No.
+SIA
+Item
+Location / Station
+Deficiency Noted at
+Prefinal
+Corrective Action
+Reinspecti
+on
+Status
+1
+OS-1
+Windmill Ln., Sta.
+12+40 to 13+80 (SB
+curb line)
+Two panels of curb and
+gutter exhibited hairline
+cracking exceeding tolerance
+Panels removed and
+replaced; new concrete cured
+and swept
+03/05/2025
+CLOSE
+D
+2
+OS-1
+Windmill Ln., Sta.
+14+20 (SB)
+ADA ramp truncated dome
+color did not match approved
+specification
+Domes replaced with
+approved federal-yellow
+product
+03/05/2025
+CLOSE
+D
+3
+OS-1
+Windmill Ln. (full
+offsite length)
+Lane striping thermoplastic
+missed short segment at
+north taper
+Missing thermoplastic
+completed to specification
+03/05/2025
+CLOSE
+D
+4
+OS-1
+Windmill Ln. /
+Rainbow Blvd. NE
+corner
+R1-1 stop sign at incorrect
+height per MUTCD
+Post reset; measured to
+standard
+03/05/2025
+CLOSE
+D
+5
+OS-2
+Rainbow Blvd. /
+Windmill Ln.
+intersection, SE mast
+arm
+Detection loop showing
+intermittent no-call condition
+Loop head reseated;
+controller cabinet
+reprogrammed and verified
+through two cycles by traffic
+operations
+03/05/2025
+CLOSE
+D
+6
+OS-2
+Controller cabinet, SE
+quadrant
+Interconnect cable not
+terminated to labeling
+standard
+Terminations re-executed;
+cabinet routing updated to
+CCPW ITS labeling standard
+03/05/2025
+CLOSE
+D
+7
+OS-2
+NW mast arm
+Signal head visor cracked
+(shipping damage identified
+at prefinal)
+Head replaced; alignment
+verified
+03/05/2025
+CLOSE
+D
+8
+OS-3
+Offsite trunk manhole
+MH-OS-3, Rainbow
+Blvd. easement
+Frame and cover not flush
+with finished grade (+1/2"
+ridge)
+Frame reset to grade;
+adjustment ring corrected
+03/05/2025
+CLOSE
+D
+9
+OS-3
+Trunk connection
+tie-in vault
+Grout at RCP-to-trunk
+connection incomplete on
+north haunch
+Grout completed and cured;
+vault reinspected dry
+03/05/2025
+CLOSE
+D
+10
+OS-4
+Offsite streetlight
+SL-OS-4, pole 3
+Pole hand-hole cover
+missing
+Cover installed; fasteners
+torqued
+03/05/2025
+CLOSE
+D
+11
+OS-4
+Offsite streetlight pull
+box PB-08
+Pull box lid not stamped
+with utility designation
+Lid replaced with correctly
+stamped unit
+03/05/2025
+CLOSE
+D
+12
+OS-5
+Offsite work zone
+limits
+Two temporary Type III
+barricades left in place at
+rollover to final striping
+Barricades demobilized; site
+restored
+03/05/2025
+CLOSE
+D
+
+Page 4
+CCPW Development Review — Desert Sage Ranch Phase 2 — Offsite Acceptance
+No.
+SIA
+Item
+Location / Station
+Deficiency Noted at
+Prefinal
+Corrective Action
+Reinspecti
+on
+Status
+13
+OS-5
+Offsite easement
+corridor, north side of
+Windmill Ln.
+Construction debris (broken
+conduit stub, banding) not
+fully removed
+Corridor policed and
+restored to preconstruction
+condition
+03/05/2025
+CLOSE
+D
+Punch List Summary
+Items opened at prefinal walk (02/12/2025)
+13
+Items closed at final walk (03/05/2025)
+13
+Items outstanding at 03/12/2025
+0
+Executed:
+_______________________________
+H. Zamora
+Sr. Construction Inspector
+Clark County Public Works — Development Review
+Date: 03/12/2025
+Reviewed:
+_______________________________
+Dale Yeoman, PE
+Civil Plans Examiner
+Clark County Public Works — Development Review
+Date: 03/17/2025
+End of correspondence — CCPW Development Review, Desert Sage Ranch Phase 2, Offsite Acceptance dated 03/17/2025.

@@ -1,0 +1,91 @@
+== sheet: Cover
+DSR Phase 3 — Resubmittal Schedule and Task Tracker | 
+Working document dated 10/31/2026 | 
+Project | Desert Sage Ranch Phase 3 (Job No. 2201-03)
+Improvement Plans | IP-26-100288
+Final Map | FM-26-100290
+Related Tentative Map | TM-22-500041
+Maintained by | Max Braddock, PM — Sundial Engineering & Survey
+Contact | mbraddock@sundialensv.com  |  702-555-0144
+Purpose | Track responses to the Clark County Public Works first-round comment letter dated 10/09/2026 through the 11/30/2026 resubmittal target.
+Tab 1 — Comment Response Log | 30 comments transcribed from CC-PW letter dated 10/09/2026.
+Tab 2 — Milestones | Key dates governing the Phase 3 resubmittal and recordation window.
+Tab 3 — Budget | Resubmittal-phase budget lines maintained through second-round County approval.
+Tab 4 — Outstanding Items | Punch list of open items requiring resolution ahead of the 11/30/2026 resubmittal target.
+== sheet: Comment Response Log
+Tab 1 — Comment Response Log |  |  |  |  |  | 
+Comments transcribed from CC-PW letter dated 10/09/2026 (IP-26-100288 / FM-26-100290). Internal completion targeted 11/22/2026 to allow one week for QC, principal review, and transmittal assembly before the 11/30/2026 resubmittal. |  |  |  |  |  | 
+Item | Discipline | Comment Ref | Owner | Due Date | Status | Notes
+1 | Grading/Drainage | G-1 | Max Braddock | 11/22/2026 | In progress | Add grading/drainage narrative to C-1; cross-reference master drainage study by title and date.
+2 | Grading/Drainage | G-2 | Sundial — Grading lead | 11/22/2026 | In progress | Extend 1-ft contours 50 ft beyond boundary on C-4 through C-7; north and east limits are the gaps.
+3 | Grading/Drainage | G-3 | Max Braddock | 11/22/2026 | Open | Reconcile C-9 basin volume with the master drainage study; add basin summary block citing allocation, provided volume, and study reference.
+4 | Grading/Drainage | G-4 | Sundial — Drainage lead | 11/22/2026 | In progress | Emergency spillway freeboard and downstream apron on C-9; add sizing per RFCD Hydrologic Criteria & Drainage Design Manual.
+5 | Grading/Drainage | G-5 | Sundial — Drainage lead | 11/22/2026 | In progress | Storm drain HGL/EGL through structures on C-8; check pipe cover at Sta. 4+80 (currently ≈ 2.6 ft against 3.0 ft min).
+6 | Grading/Drainage | G-6 | Sundial — Drainage lead | 11/22/2026 | In progress | Inlet capacity calcs for on-grade and sag inlets; gutter spread at Windmill Ln. / Desert Sage Pkwy. low point exceeds half-street criterion — revise inlet layout.
+7 | Grading/Drainage | G-7 | Sundial — Grading lead | 11/22/2026 | Open | Tie-in to Phase 2 temporary construction stub at north boundary on C-4 and C-8; note removal of temporary end structure, invert match, ROW pavement restoration.
+8 | Grading/Drainage | G-8 | Max Braddock | 11/22/2026 | Open | Add stand-alone ESC sheet per Construction Site BMP Manual; call out NDEP NVR100000 coverage and provide the applicable NOI number.
+9 | Landscape | L-1 | Bea Cortland, PLA | 11/22/2026 | In progress | L-1 through L-4 to be sealed by landscape architect of record at resubmittal.
+10 | Landscape | L-2 | Bea Cortland, PLA | 11/22/2026 | Pending client | Turf classification for Parcel A (Parcel D on the civil sheets) per Title 30 sec. 30.64.030(j); provide functional turf tabulation. Conversion plan required for nonfunctional turf against 12/31/2026 compliance date. Awaiting client direction on park amenities scope.
+11 | Landscape | L-3 | Bea Cortland, PLA | 11/22/2026 | Pending client | Revise the compliance note on L-1 to cite the applicable code standard and address the functional turf classification requirements of Title 30 sec. 30.64.030(j).
+12 | Landscape | L-4 | Bea Cortland, PLA | 11/22/2026 | Open | Street frontage planting revised to 1 tree per 20 lf. Comment cites 4,160 lf frontage, 208 required against 58 shown. Revised planting plan and revised annual irrigation demand due with resubmittal.
+13 | Landscape | L-5 | Bea Cortland, PLA | 11/22/2026 | In progress | Streetscape typical sections on L-2 — dimension setback of planting from face of curb; confirm no turf within 10 ft of street or curb per Title 30 sec. 30.64.030(j).
+14 | Landscape | L-6 | Bea Cortland, PLA | 11/22/2026 | In progress | Reconcile L-1 plant schedule quantities with graphic count on L-2 and L-3.
+15 | Fire Access | F-1 | Max Braddock | 11/22/2026 | Open | Confirm permanent second point of access for the Phase 3 buildout condition and show it on the street plan. Coordination call with Capt. Roark (CCFD) to be scheduled.
+16 | Fire Access | F-2 | Sundial — Streets lead | 11/22/2026 | In progress | Fire apparatus turning-movement exhibits at east-limit cul-de-sacs; verify 45-ft inside radius.
+17 | Fire Access | F-3 | Sundial — Utilities lead | 11/22/2026 | In progress | Hydrant locations, spacing, and flow assumptions on utility plan; max 500-ft spacing on interior residential streets; hydrants within 250 ft of farthest lot corner.
+18 | Fire Access | F-4 | Sundial — Streets lead | 11/22/2026 | Open | "NO PARKING — FIRE LANE" signage plan for street segments narrower than 32 ft face-to-face and aerial-apparatus access at common-area park.
+19 | Utilities | U-1 | Sundial — Utilities lead | 11/22/2026 | In progress | Dry utility composite plan referenced by title/date on C-1 or included under same cover; show joint-trench alignment along north boundary on storm drain plan and resolve conflicts with recorded easement.
+20 | Utilities | U-2 | Max Braddock | 11/22/2026 | Open | Current will-serve/capacity confirmation letters from all applicable utility agencies included in resubmittal package. Confirmations to be verified as current at plan approval.
+21 | Utilities | U-3 | Sundial — Utilities lead | 11/22/2026 | In progress | Sewer main size, slope, and rim/invert at every manhole on utility plan; several manholes currently labeled with rim only.
+22 | Utilities | U-4 | Sundial — Utilities lead | 11/22/2026 | In progress | Confirm 10-ft horizontal / 18-in vertical water-to-sewer separation per Uniform Design and Construction Standards; call out crossings at Sta. 3+15 and 7+90 of Desert Sage Pkwy..
+23 | Utilities | U-5 | Sundial — Utilities lead | 11/22/2026 | Open | Demonstrate coordination with affected grantees for the joint-trench corridor along the north boundary; confirm storm drain crossing details with the dry utility coordinator.
+24 | Mapping | M-1 | Max Braddock | 11/22/2026 | Open | Confirm the applicable final map presentation deadline under NRS 278.360 with Comprehensive Planning. See Outstanding Items.
+25 | Mapping | M-2 | Sundial — Survey lead | 11/22/2026 | In progress | Plot all easements of record on the boundary and interior sheets and confirm the base file against the record documents listed in the preliminary title report.
+26 | Mapping | M-3 | Sundial — Survey lead | 11/22/2026 | In progress | Reconcile Basis of Bearings on Sheet 1 with Phase 1 & 2 recorded map.
+27 | Mapping | M-4 | Max Braddock | 11/22/2026 | Open | Plot Schedule B exceptions from preliminary title report SBT-2026-04188 (effective 07/01/2026) on the boundary and interior sheets, or address in written response. Confirm currency of the report at resubmittal.
+28 | Mapping | M-5 | Max Braddock | 11/22/2026 | Pending client | Owner's Certificate and Dedication block to be completed with current authorized signatory for Callaway Land Partners; Nevada statutory notary form. Awaiting client confirmation of signatory.
+29 | Mapping | M-6 | Sundial — Survey lead | 11/22/2026 | In progress | County Surveyor's Certificate, Zoning Approval, Division of Water Resources approval, and SNHD certificate blocks — verify spacing and format against current County templates; blocks will be routed for signature after technical review.
+30 | Mapping | M-7 | Sundial — Survey lead | 11/22/2026 | In progress | Closure sheets and geometric calculations for County Surveyor; lot closure per Clark County Land Surveyor's Manual; curve and line tables cross-referenced to map faces.
+== sheet: Milestones
+Tab 2 — Milestones |  | 
+Key dates governing the Phase 3 resubmittal and recordation window. |  | 
+Date | Milestone | Notes
+08/21/2026 | Phase 3 first submittal to Clark County Public Works | Improvement plans (Sheets C-1 through C-9), final map, and supporting studies transmitted; application numbers IP-26-100288 and FM-26-100290 assigned.
+10/09/2026 | Clark County Public Works first-round comment letter received | Comments organized in General (binding) and Advisory sections; annotated matrix required with resubmittal.
+10/31/2026 | Anchor date — tracker as of | Working baseline for the resubmittal schedule.
+11/18/2026 | Enterprise TAB meeting | Enterprise Town Advisory Board — Lorna Pike, Chair. Item posting deadlines and hearing procedure per TAB calendar.
+11/22/2026 | Internal target: all comment responses drafted, sheets revised, red-lines complete | Allows one week for QC, principal review, transmittal assembly ahead of the resubmittal target.
+11/30/2026 | Phase 3 resubmittal target to Clark County Public Works | Annotated comment matrix, red-lined set, clean revised sheets, and revised/reissued supporting documents (irrigation worksheet, ESC plan, updated will-serve/capacity confirmations, updated preliminary title report).
+12/18/2026 | Target Phase 3 final map recordation | Contingent on second-round approval and completion of certificate-set signatures (County Surveyor, Zoning, Division of Water Resources, SNHD).
+— | Map presentation deadline (NRS 278.360) | CONFIRM WITH PLANNING — successive final map in TM-22-500041 series. Confirm the operative presentation date with Odette Marchetti, Principal Planner, Clark County Comprehensive Planning.
+12/31/2026 | Nonfunctional turf compliance deadline | Southern Nevada statutory conversion deadline; drives the L-2 turf classification and conversion plan schedule for Parcel A (Parcel D on the civil sheets).
+== sheet: Budget
+Tab 3 — Budget |  |  | 
+Resubmittal-phase budget lines maintained through second-round County approval. All figures in US dollars. |  |  | 
+Line | Category | Amount | Notes
+B-01 | Phase 3 Engineer's Estimate — Bond Basis | 5357000 | Per Engineer's Estimate of Probable Cost, dated 10/10/2026, sealed by Jonathan R. Kessler, PE (NV #14203). Basis for the Phase 3 Performance Bond to be posted with Clark County Public Works, Development Review Division, in conjunction with the Phase 3 Subdivision Improvement Agreement, prior to recordation of FM-26-100290.
+B-02 | Sundial Engineering & Survey — Resubmittal engineering (comment response, sheet revisions, revised worksheets) | 58400 | Time-and-materials against approved resubmittal-phase fee amendment; includes updates to C-1 through C-9, ESC sheet, dry utility coordination, closure package.
+B-03 | Sundial Engineering & Survey — Survey and mapping (base file update, easements, closure) | 18700 | Base file rebuilt to recorded Phase 1 & 2 map; boundary and interior easement plotting; certificate-set format check.
+B-04 | Ocotillo Landscape Studio — Landscape resubmittal (sheet revisions, plant schedule, revised irrigation demand) | 14300 | Bea Cortland, PLA (NV LA #742). Includes L-1 through L-4 revisions, compliance note revision, revised irrigation worksheet.
+B-05 | Traffic engineering subconsultant — supplemental exhibits (as needed for F-2) | 6500 | Placeholder; scope confirmation pending outcome of CCFD coordination on F-1.
+B-06 | Dry utility joint-trench coordinator — composite plan revision (U-1) | 4200 | Update composite plan to reference-current recorded easement corridor; joint-trench alignment shown on storm drain sheets.
+B-07 | Silver Butte Title & Escrow — Schedule B exception plot and coordination (M-4) | 650 | Coordination and Schedule B plot against SBT-2026-04188; no report update ordered, the current report runs to 01/01/2027.
+B-08 | County resubmittal and third-party review fees | 12000 | Estimate; actual fees per current Clark County Public Works fee schedule at receipt of resubmittal.
+B-09 | Reprographics, ePlans processing, transmittal logistics | 2200 | Bond sets for the certificate-signature routing after technical approval.
+B-10 | Resubmittal-phase contingency (10% of B-02 through B-09) |  | Rounded; against unforeseen scope arising from second-round comments or agency coordination.
+ | Subtotal — Resubmittal-phase fees (B-02 through B-09) |  | 
+ | Total resubmittal-phase budget (B-02 through B-10) |  | 
+== sheet: Outstanding Items
+Tab 4 — Outstanding Items |  |  |  | 
+Punch list of open items requiring resolution ahead of the 11/30/2026 resubmittal target. |  |  |  | 
+# | Item | Owner | Target | Notes
+1 | Confirm map presentation deadline with Comprehensive Planning | Max Braddock | 11/06/2026 | NRS 278.360 successive-map clock. Confirm operative presentation date with Odette Marchetti, Principal Planner, Clark County Comprehensive Planning, before scheduling the recordation. Milestones tab carries a placeholder marked CONFIRM WITH PLANNING until this is resolved in writing.
+2 | Confirm utility capacity confirmations are current at plan approval | Max Braddock | 11/06/2026 | Confirm all utility agency clearances (will-serve, capacity confirmation) are current at the time of plan approval.
+3 | Client direction on Parcel A (Parcel D on the civil sheets) park amenities (drives L-2, L-3) | Max Braddock / Callaway Land Partners | 11/07/2026 | Awaiting Callaway confirmation of the park amenity program so that landscape resubmittal reflects the actual Parcel A (Parcel D on the civil sheets) condition. HOA has requested amenity parity with Phase 1/2.
+4 | Revised compliance note on L-1 | Bea Cortland, PLA | 11/13/2026 | Coordinate revised compliance note wording with Callaway counsel (Vogel & Marsh LLP) ahead of the landscape resubmittal.
+5 | Coordination call with Capt. Emmett Roark (CCFD) on F-1 permanent second access | Max Braddock | 11/10/2026 | Confirm CCFD's expectation for the permanent alignment and any interim measures during construction.
+6 | Schedule B exception plot from preliminary title report SBT-2026-04188 | Max Braddock | 11/06/2026 | Plot Schedule B exceptions to the survey base and confirm report currency at resubmittal; SBT-2026-04188 is effective 07/01/2026 and remains current through 01/01/2027 under the six-month standard in comment M-4.
+7 | Confirm current authorized signatory for Callaway Land Partners (M-5) | Max Braddock / Callaway Land Partners | 11/13/2026 | Owner's Certificate and Dedication block; Nevada statutory notary form.
+8 | RFCD confirmation of no changes to accepted Phase 3 detention allocation | Max Braddock | 11/13/2026 | Basin summary block on C-9 to reference the district-accepted allocation.
+9 | Enterprise TAB — decision on whether landscape resubmittal materially changes character of Parcel A (Advisory A-3) | Max Braddock | 11/10/2026 | Review applicable conditions of approval before resubmitting landscape revisions. Any revision that materially changes approved plan character may require additional process before plan approval; coordinate with Comprehensive Planning.
+10 | NDEP NVR100000 NOI status for the ESC sheet callout (G-8) | Max Braddock | 11/13/2026 | Confirm status of coverage / NOI number for callout on the ESC sheet at resubmittal.

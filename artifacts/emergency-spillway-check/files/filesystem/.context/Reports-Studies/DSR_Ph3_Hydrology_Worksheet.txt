@@ -1,0 +1,67 @@
+== sheet: Inputs
+Phase 3 Hydrology Worksheet — Inputs |  |  | 
+Workbook prepared by Sundial Engineering & Survey — Project 2201-03 — Desert Sage Ranch Phase 3 |  |  | 
+Issued 07/2026, in support of the 08/21/2026 first submittal of the Phase 3 improvement plans. |  |  | 
+Project Information |  |  | 
+Item | Value |  | 
+Project | Desert Sage Ranch — Phase 3 |  | 
+Job Number | 2201-03 |  | 
+Location | Portion of Section 27, T. 22 S., R. 60 E., M.D.M., Enterprise, Clark County, Nevada |  | 
+Assessor Parcel No. | 177-27-201-001 |  | 
+Phase 3 Gross Area | 40.0 acres |  | 
+Number of Lots | 60 (half-acre single-family) |  | 
+Prepared by | Sundial Engineering & Survey |  | 
+Firm Address | 4720 South Rainbow Boulevard, Suite 210, Las Vegas, NV 89103 |  | 
+Nevada Certificate of Authority | NV COA #C-3874 |  | 
+Prepared for | Callaway Land Partners |  | 
+Worksheet Date | 07/2026 |  | 
+Supporting Submittal | Phase 3 first submittal — 08/21/2026 |  | 
+Hydrologic Criteria Source |  |  | 
+Item | Value |  | 
+Criteria Manual | Clark County Regional Flood Control District Hydrologic Criteria and Drainage Design Manual, edition applicable at the time of preparation of the accepted master drainage study |  | 
+Governing Master Study | DSR Master Drainage Study, Sundial Engineering & Survey, Revision 1 dated 02/2022 |  | 
+CCRFCD Acceptance | 02/28/2022 |  | 
+Rainfall Atlas Zone | Enterprise sub-basin, CCRFCD atlas values at time of master study preparation |  | 
+Loss-rate Method | Green-Ampt (pervious) with directly-connected impervious modeling — per CCRFCD manual |  | 
+Routing Method | Storage-indication (shared onsite detention) |  | 
+Design Storms |  |  | 
+Storm | Duration | Depth (in) | Application
+100-year | 6-hour | 2.38 | Peak discharge estimation and storm drain sizing
+100-year | 24-hour | 3.18 | Detention basin storage volume (governing)
+Basis Notes |  |  | 
+• Sub-basin numbering below follows the delineation carried in Appendix B of the accepted master drainage study. |  |  | 
+• Impervious cover reflects the approved half-acre single-family lot type with associated streets, driveways, streetscape landscape strips and HOA common-area park. |  |  | 
+• Peak flows on the Peak Flows tab are fully developed 100-year, 6-hour values inclusive of onsite Phase 3 tributary; the shared outfall release rate is fixed by the master study allowance and is not recomputed here. |  |  | 
+• Detention sizing is governed by the accepted Master Drainage Study; refer to that document for storage allocation. |  |  | 
+== sheet: Tributary Area Breakdown
+Phase 3 Sub-Basins — Tributary Breakdown |  |  |  |  | 
+Sub-basin IDs 3A, 3B, 3C and 3D correspond to the Phase 3 sub-basin delineation carried on Appendix B of the accepted master drainage study. Sub-basin boundaries reflect the roof, driveway, roadway, streetscape and HOA common-area park cover mix at build-out. |  |  |  |  | 
+Sub-Basin Table |  |  |  |  | 
+Sub-basin | Area (ac) | Impervious (%) | C-factor | Tc (min) | Q100 (cfs)
+3A | 9.6 | 42 | 0.6 | 12 | 23.8
+3B | 12.4 | 44 | 0.62 | 14 | 29.6
+3C | 10.8 | 41 | 0.59 | 13 | 25.5
+3D | 7.2 | 40 | 0.58 | 11 | 17.9
+Phase 3 Total | 40 | 42 | — | — | —
+Notes |  |  |  |  | 
+• Area-weighted impervious cover across the four Phase 3 sub-basins is 42%, matching the impervious assumption carried for Phase 3 in Table 3-1 of the master drainage study. |  |  |  |  | 
+• C-factors are runoff coefficients applied to the CCRFCD 100-year, 6-hour storm at the sub-basin scale, consistent with the master study loss-rate methodology. |  |  |  |  | 
+• Time of concentration (Tc) values are drawn from sub-basin longest flow paths computed on the Phase 3 grading and drainage sheets (C-4 through C-7). |  |  |  |  | 
+• Q100 values shown are 100-year, 6-hour peak discharges at the outlet of each sub-basin under fully developed conditions. |  |  |  |  | 
+• The four sub-basins above are the phase-area basins totalling 40.0 acres, being the gross Phase 3 parcel. The SB-1 through SB-12 series tabulated on Sheets C-4 through C-7 is the drainage tributary breakdown for storm drain sizing and totals 42.05 acres; the 2.05-acre difference is adjacent half-width right-of-way included in the tributary areas per CCRFCD methodology, and is not a boundary discrepancy. |  |  |  |  | 
+== sheet: Peak Flows
+Phase 3 Sub-Basin Peak Flows — 100-year, 6-hour Storm |  | 
+Sub-Basin Peak Discharge Table |  | 
+Sub-basin | Q100 (cfs) | Notes
+3A | 23.8 | Northwest quadrant of Phase 3; drains to Phase 3 storm drain trunk at station 9+46.
+3B | 29.6 | Central Phase 3, includes HOA common-area park; joins trunk at station 14+26.
+3C | 25.5 | East side; joins trunk at station 18+38.
+3D | 17.9 | Southern lots; joins trunk upstream of shared basin inflow.
+Combined Phase 3 Inflow at Shared Basin Inflow Point |  | 
+Item | Q100 (cfs) | 
+Sum of Phase 3 sub-basin peaks (arithmetic) | 96.8 | 
+Combined Phase 3 peak inflow at shared basin (after accounting for timing/attenuation along the Phase 3 trunk) | 88.4 | 
+Notes |  | 
+• The combined Phase 3 peak inflow is the value delivered by the Phase 3 storm drain trunk to the shared onsite detention basin(s) at the phase boundary. It is used for storm drain sizing on Phase 3 sheets C-8 and C-9. |  | 
+• Combined Phase 3 inflow at the shared basin does not govern the shared outfall release rate. The shared outfall release is capped at Q100 ≤ 78 cfs for the full 140-acre subdivision at build-out under the master drainage study, and is achieved by storage-indication routing through the shared onsite detention volume. |  | 
+• Phase 3 sub-basin peak flows shown are consistent with the fully developed peak inflows carried in Appendix C of the master drainage study for the Phase 3 tributary area. |  | 

@@ -1,0 +1,30 @@
+== sheet: Clearance Log
+Submittal Transmittal and Agency Clearance Log |  |  |  |  |  | 
+Project: | Desert Sage Ranch Phase 3 — Job No. 2201-03 |  |  |  |  | 
+Applicant: | Callaway Land Partners |  |  |  |  | 
+Prepared by: | Max Braddock, Project Manager — Sundial Engineering & Survey (NV COA #C-3874) |  |  |  |  | 
+Log opened: | 08/21/2026 (Phase 3 first submittal — IP-26-100288 / FM-26-100290) |  |  |  |  | 
+Log maintained by: | M. Braddock, mbraddock@sundialensv.com, (702) 555-0144 |  |  |  |  | 
+Submission ID | Circulation Stage | Reviewing Discipline | Reviewer / Agency | Review Date | Status | Comments
+DSR-Ph3-2026-08-21-01 | 1st Submittal | Storm Sewer | Clark County Public Works, Development Review — Dale Yeoman, PE | 08/21/2026 | CLEARED | Storm drain plan and profile (C-8) and detention basin details (C-9) transmitted for review. Basin sized to approved master drainage allocation. Package logged in by Development Review front counter.
+DSR-Ph3-2026-08-21-02 | 1st Submittal | Overland Drainage / Grading | Clark County Public Works, Development Review — Dale Yeoman, PE | 08/21/2026 | CLEARED | Grading and drainage sheets (C-4 through C-7) transmitted. Cross-references master drainage study; tributary areas match Phase 3 exhibit.
+DSR-Ph3-2026-08-21-03 | 1st Submittal | Mapping / Survey | Clark County Surveyor | 08/21/2026 | CLEARED | Final map sheets (FM-26-100290) transmitted with closure sheets and boundary calcs. Basis of bearings referenced to Phase 1-2 recorded map (Book 175, Page 60).
+DSR-Ph3-2026-08-21-04 | 1st Submittal | Landscape | Clark County Comprehensive Planning | 08/21/2026 | CLEARED | Landscape sheets L-1 through L-4 transmitted. Streetscape palette carried forward from approved Phase 1-2 palette. Plant schedule and irrigation demand worksheet included.
+DSR-Ph3-2026-08-21-05 | 1st Submittal | Fire Access | Clark County Fire Department — Capt. Emmett Roark | 08/21/2026 | CLEARED | Fire access geometry, hydrant locations, and turnaround details transmitted on C-2 / C-3. Access consistent with Phase 2 secondary access disposition.
+DSR-Ph3-2026-08-21-06 | 1st Submittal | Utilities | Public Works Utility Coord. + LVVWD/CCWRD | 08/21/2026 | CLEARED | Utility submittals released to reviewing agencies on 08/21/2026. Water will-serve on file (LVVWD, issued 07/22/2026). Cleared.
+== sheet: Legend
+Legend and Notes | 
+Status codes used in this log: | 
+Code | Meaning
+CLEARED | Discipline package assembled, internally QC-checked, and released to the agency of record. Where a row references multiple reviewing agencies, indicates release to at least one agency of record; individual agency validity, expiration, or confirmation status must be verified from the underlying commitment letter on file.
+IN REVIEW | Package with the reviewing agency; awaiting written comments or approval.
+COMMENTS | Written comments returned by reviewing agency; response and resubmittal pending.
+RESUB | Revised package returned to reviewing agency in response to prior comments.
+APPROVED | Written approval or signed acceptance on file from reviewing agency.
+HOLD | Item deferred by direction of applicant or project manager; not currently in circulation.
+Notes: | 
+1. | Submission ID convention: DSR-Ph3-YYYY-MM-DD-nn, where YYYY-MM-DD is the transmittal date and nn is the discipline row.
+2. | Circulation Stage tracks the submittal cycle (1st Submittal, 2nd Submittal, etc.) for the referenced application numbers IP-26-100288 (improvement plans) and FM-26-100290 (final map).
+3. | Review Date is the date entered by the log maintainer at the point of status change. For CLEARED rows, this is the date the package was released to the reviewing agency.
+4. | Reviewer / Agency lists the individual reviewer where a named contact is on file; otherwise the agency section.
+5. | All rows in this log are maintained by the Sundial project manager. Questions or corrections: Max Braddock, mbraddock@sundialensv.com, (702) 555-0144.

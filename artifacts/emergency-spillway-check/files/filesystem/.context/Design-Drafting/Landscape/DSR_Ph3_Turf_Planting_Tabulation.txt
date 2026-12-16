@@ -1,0 +1,84 @@
+== sheet: Cover
+DESERT SAGE RANCH — PHASE 3 | 
+Common Area Turf and Planting Tabulation — Landscape Plan Set L-1 through L-4 | 
+Field | Value
+Project | Desert Sage Ranch — Phase 3
+Job No. | 2201-03
+Client | Callaway Land Partners
+Location | Rainbow Blvd. & Windmill Ln., Enterprise, Unincorporated Clark County, Nevada
+County Applications | TM-22-500041 · IP-26-100288 · FM-26-100290
+Prepared by | Ocotillo Landscape Studio
+Landscape Architect | Bea Cortland, PLA — NV LA #742
+Firm Address | 2325 E. Charleston Blvd., Las Vegas, NV 89104
+Workbook Title | Phase 3 Common Area Turf and Planting Tabulation
+Date of Tabulation | 08/15/2026
+Drawing Set Reference | Sheets L-1 through L-4, dated 08/2026 (Issue for Plan Check, 08/21/2026)
+Sheet Set Format | 24" × 36" landscape, L-1 through L-4
+Purpose | Area tabulation supporting the Phase 3 landscape sheets — turf, shrub, groundcover and hardscape areas by common area parcel; street frontage summary; comparison to the Phase 1/2 approved landscape package.
+Basis of Areas | 
+Areas measured from the Phase 3 landscape sheets, L-1 through L-4, dated 08/2026, and referenced against the approved Phase 1/2 landscape package (Application TM-22-500041, approved 03/14/2022). Areas rounded to the nearest ten square feet. Street frontage measured continuously along each dedicated right-of-way from the tentative map exhibit and the Phase 3 improvement plan horizontal control (Sheets C-2 and C-3). | 
+Sheet Index (Phase 3 Landscape Package) | 
+Sheet | Title
+L-1 | Cover, General Notes, Symbol Legend, Plant Schedule, Irrigation Legend, Compliance Note
+L-2 | Typical Streetscape Sections and Streetscape Plan
+L-3 | Common-Area Park Plan (Parcel A)
+L-4 | Entry Monument Treatment
+Workbook Tabs:  Cover  ·  Common Area Areas  ·  Frontage & Trees | 
+== sheet: Common Area Areas
+COMMON AREA AREAS — PHASE 3 vs. PHASE 1/2 |  |  |  |  | 
+Areas by common-area parcel and landscape type. Turf areas are cool-season turf, spray-irrigated on a dedicated station; drip-irrigated planting and trees are on separate stations. Comparison column carries the corresponding figures from the approved Phase 1/2 landscape package. |  |  |  |  | 
+Parcel | Landscape Type | Category | Area (sf) — Phase 3 | Phase 1/2 Comparison (sf) | Notes / Callout
+Parcel A — Common-Area Park | Turf | Cool-season turf, spray-irrigated | 18400 | 4200 | Phase 3 turf located within a designated play area with playground amenities: 0 sf. Phase 1/2 callout: Turf located within designated play area with playground amenities (slides, swings, climbing structures).
+Parcel A — Common-Area Park | Shrub massing | Drip-irrigated desert planting | 3100 | 9600 | Palette carried forward from Phase 1/2; species per L-1 plant schedule. Perimeter shrub massing only.
+Parcel A — Common-Area Park | Groundcover / accent planting | Drip-irrigated desert planting | 1700 | 3200 | Yucca rostrata, Dasylirion wheeleri and low accent shrubs at park perimeter.
+Parcel A — Common-Area Park | Decomposed granite mulch | Non-irrigated | 12500 | 5900 | ¾-inch minus, tan; 3-inch depth over all planted areas outside turf.
+Parcel A — Common-Area Park | Hardscape — concrete walkway | Non-irrigated | 3640 | 1780 | 5-foot width, ADA-accessible loop.
+Parcel A — Common-Area Park | Hardscape — seat wall / plaza | Non-irrigated | 1120 | 640 | Native stone veneer at plaza; three concrete benches.
+Parcel A — Common-Area Park | Playground amenity surface | Non-irrigated | — | 2400 | Phase 1/2: engineered wood fiber safety surface under designated play area with playground amenities (slides, swings, climbing structures).
+Parcel A — Common-Area Park — Tabulated Landscape Subtotal | All categories | — | 40460 | 27720 | Sum of tabulated landscape and hardscape surfaces within the park. Not the gross parcel area — see the reconciliation row below.
+Streetscape Strips — Windmill Ln. (extended frontage) | Drip-irrigated planting | Drip-irrigated desert planting | 6850 | n/a | Not applicable — Phase 3 extension. Desert-adapted palette per L-2; no turf, no median turf.
+Streetscape Strips — Windmill Ln. (extended frontage) | Decomposed granite mulch | Non-irrigated | 6220 | n/a | Not applicable in Phase 1/2. ¾-inch minus, tan; 3-inch depth.
+Streetscape Strips — Interior Collector | Drip-irrigated planting | Drip-irrigated desert planting | 9120 | 6880 | Desert-adapted palette per L-2 (Phase 1/2 collector segment).
+Streetscape Strips — Interior Collector | Decomposed granite mulch | Non-irrigated | 4760 | 4410 | ¾-inch minus, tan; 3-inch depth.
+Entry Monument — Rainbow Blvd. & Interior Collector | Drip-irrigated planting | Drip-irrigated accent | 1430 | 580 | Boulder grouping, accent yuccas, low shrub massing per L-4 (Phase 1/2 entry).
+Entry Monument — Rainbow Blvd. & Interior Collector | Hardscape — stone / monument sign | Non-irrigated | 220 | 210 | Native stone monument, address block.
+Parcel A — reconciliation to gross parcel area | Balance of parcel not separately tabulated (open area, slopes, walk verges) | Non-irrigated | 40126 |  | Gross parcel area 80,586 sf (1.85 acres), identified as Common-Area Parcel "D" on the Phase 3 civil improvement plans (Sheet C-2, sub-basin SB-3); the two designations refer to the same physical parcel.
+CATEGORY TOTALS — PHASE 3 |  |  |  |  | 
+Category | Description |  |  |  | Total Area (sf)
+Turf (cool-season, spray-irrigated) — Parcel A only | Spray-irrigated on a dedicated station; Parcel A common-area park only. |  |  |  | 18400
+Drip-irrigated planting | Shrub massing + groundcover + streetscape drip planting + entry monument accent. |  |  |  | 22200
+Decomposed granite mulch (non-irrigated) | ¾-inch minus tan DG at Parcel A + Windmill Ln. + Interior Collector. |  |  |  | 23480
+Hardscape (walkway + plaza + monument) | Concrete walkway + seat wall / plaza + monument stone / sign. |  |  |  | 4980
+General Notes to This Sheet |  |  |  |  | 
+1.  Turf within Phase 3 is provided only at Parcel A (HOA common-area park); no turf is proposed in any streetscape, median, entry treatment, or lot, and no turf is placed within ten feet of a street or curb, per Clark County Code sec. 30.64.030(j). |  |  |  |  | 
+2.  Turf is spray-irrigated on a dedicated station; all other planted areas are drip-irrigated on separate stations, per General Note 6 on Sheet L-1. |  |  |  |  | 
+3.  The Phase 1/2 comparison column reproduces the corresponding areas from the approved Phase 1/2 landscape package (Application TM-22-500041, approved 03/14/2022); see the callout on the turf row. |  |  |  |  | 
+4.  Phase 3 tabulation values match Sheet L-3 (Common-Area Park Plan, Parcel A) and Sheet L-2 (streetscape plan) as issued 08/21/2026. |  |  |  |  | 
+== sheet: Frontage & Trees
+PHASE 3 STREET FRONTAGE & TREE COUNTS |  |  |  | 
+Street frontage measured continuously along each dedicated right-of-way. Tree counts as shown on the Phase 3 landscape sheets (L-1 plant schedule and L-2 streetscape plan). |  |  |  | 
+Phase 3 Street Frontage Summary |  |  |  | 
+Segment | Right-of-Way | Frontage (linear feet) | Trees Shown | Notes
+Windmill Ln. — Phase 3 south frontage, landscape strip side | Windmill Ln. | 2560 | 34 | Balance of the 2,640 ft south boundary abuts the detention parcel, where no landscape strip is provided. Per Sheet L-2 Streetscape Frontage Summary.
+Interior collector — both sides | Interior collector | 1180 | 16 | Streetscape per Sheet L-2 Streetscape Frontage Summary.
+Rainbow Blvd. — entry frontage, landscape strip side | Rainbow Blvd. | 420 | 8 | Streetscape per Sheet L-2 Streetscape Frontage Summary.
+Total — Phase 3 | — | 4160 | 58 | Phase 3 street frontage measured along the landscape strip side of each street, and street tree totals. Decomposition matches the Streetscape Frontage Summary on Sheet L-2.
+ |  |  |  | Frontage subject to the Title 30 street tree standard: arterial and collector frontages in HOA-maintained landscape strips. Interior local street frontage lies within lot frontage and is owner-planted at building permit, outside this submittal and its irrigation demand. The interior collector median is within the 1,180 lf line and its area is in the drip total.
+Tree Species Distribution — Phase 3 (as shown) |  |  |  | 
+Symbol | Botanical Name | Common Name | Size | Trees Shown
+CHL | Chilopsis linearis | Desert Willow | 24" box | 18
+PAR | Parkinsonia × 'Desert Museum' | Desert Museum Palo Verde | 24" box | 22
+PBR | Prosopis 'Phoenix' | Thornless Mesquite | 24" box | 18
+PIE | Pistacia lentiscus x atlantica 'Red Push' | Red Push Pistache (entry monument accent) | 24" box | 6
+ULP | Ulmus parvifolia | Evergreen Elm (park interior shade tree) | 36" box | 10
+Street frontage subtotal | Species fronting a dedicated right-of-way (CHL, PAR, PBR) |  |  | 58
+Total | All species — Phase 3 trees as shown (street, entry monument and park interior) |  |  | 74
+Cross-check — street frontage species subtotal should equal frontage tree total |  |  |  | 0
+Standard Referenced on Landscape Sheets |  |  |  | 
+Sheet L-1, General Note 6; Sheet L-2 tree spacing detail. Clark County canopy standard: one tree per twenty linear feet of dedicated street frontage, measured continuously along each dedicated right-of-way. Tree counts on this tab are counts as shown on the Phase 3 landscape sheets. |  |  |  | 
+Notes to This Sheet |  |  |  | 
+1.  Frontage lengths measured from the Phase 3 improvement plan horizontal control (Sheets C-2 and C-3) and reconciled against the tentative map exhibit for Application TM-22-500041. |  |  |  | 
+2.  Trees within any dedicated utility easement are not counted where the utility has not granted planting permission; see General Note 12 on Sheet L-1. |  |  |  | 
+3.  Trees within the Parcel A common-area park interior (park shade trees not fronting a right-of-way, 10 ULP per Sheet L-3) and the entry monument accent trees (6 PIE per Sheet L-4) are shown on their own sheets and are not included in the street frontage tree count on this tab. |  |  |  | 
+4.  This tab reports frontage totals and tree counts as shown; it does not evaluate the count against any external standard. |  |  |  | 
+Prepared by Ocotillo Landscape Studio · Bea Cortland, PLA — NV LA #742 · 2325 E. Charleston Blvd., Las Vegas, NV 89104 · Tabulation date 08/15/2026 · Supports Desert Sage Ranch Phase 3 landscape sheets L-1 through L-4, Issue for Plan Check 08/21/2026. |  |  |  | 
