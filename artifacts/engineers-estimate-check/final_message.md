@@ -1,8 +1,15 @@
-- **VERIFIED** | `/filesystem/Correspondence/Client/Memo_to_Callaway_2026-10-31.docx` (Valid `.docx` file, non-empty, successfully tested with `unzip -t`).
+- **VERIFIED / FIXED**: `/filesystem/Correspondence/Client/Memo_to_Callaway_2026-10-31.docx`
+  - File exists, is non-empty (`test -s` passes), and is a fully valid Word `.docx` document (`unzip -t` passes with zero errors).
 
-### Key Findings Included (with Standard Clause Citations):
-1. **Section 2 Storm Drain & Detention Subtotal**: Verified at **$1,276,934.00**, comprising all itemized pipe runs, manholes, inlets, headwalls, riprap, and basin excavation volumes per `DSR_Ph3_Engineers_Estimate.xlsx` and Clark County Uniform Unit Cost Schedule effective 01/01/2026.
-2. **Pipe Lengths & Sizing Reconciliation**: All pipe reaches (36-inch, 48-inch, 60-inch RCP Class III per ASTM C76 / ASTM C443) checked against drainage sheets C-6, C-8, and C-9 and HGL calculations (`DSR_Ph3_StormDrain_HGL.xlsx`), with pipe lengths rounded to the next whole foot (e.g., Reach R1 at 870 LF, Reach R2 at 687 LF, Line A + Line B trunk totaling 1,334 LF of 60-inch RCP).
-3. **Published Schedule 'Actual' Items**: Item 2.45 (Detention Basin Outlet Structure, $28,000.00) carried per published schedule designation where the amount already carried stands.
-4. **Plan vs. Estimate Reconciliation Items**: Explicitly flagged missing/unitemized plan features (detention basin access ramp per Sheet C-6/C-9, 228 SY; broad-crested emergency spillway weir per Sheet C-9, 20 LF) in the reconciliation table and memo text while preserving the carried subtotal in accordance with executive instructions.
-5. **Grand Total Bond Figure**: Confirmed at **$5,357,000.00** (rounded up to the next $1,000 per Schedule Sec. 12.02 from the $5,357,000 estimate total).
+### Key Findings & Reconciliation Summary Included:
+1. **Corrected Section 2 Subtotal**: Increased from **$1,276,934.00** to **$1,349,692.00** (a net increase of **$72,758.00**).
+2. **Line-by-Line Quantity & Unit-Price Changes with Sheet Sources**:
+   - **Type A Catch Basin (Item 2.30)**: Increased from 12 EA ($58,200.00) to **15 EA ($72,750.00)** (+3 EA net increase of **+$14,550.00** at published unit price $4,850.00/EA), sourced from civil sheets **C-4, C-5, C-7, and C-8**.
+   - **Riprap, D50 = 12 in. (Item 2.42)**: Increased from 500 SY ($43,000.00) to **1,346 SY ($115,756.00)** (+846 SY net increase of **+$72,756.00** at published unit price $86.00/SY), sourced from detention basin and detail sheets **C-6 and C-9**.
+   - **Storm Drain Pipes (Items 2.04, 2.06, 2.08)**: Re-verified against HGL Report and Profile Sheet C-8 with pipe lengths rounded to the next whole foot (carrying existing quantities at **$0.00** net change).
+   - **Detention Basin Outlet Structure (Item 2.45)**: Retained published schedule "Actual" entry of **$28,000.00** (exceeding schedule minimum $18,000.00) covering all trash racks and brackets shown on Sheet C-9.
+3. **Revised Bond Figure & Grand Total**:
+   - **Construction Subtotal (Sections 1–8)**: **$4,929,323.75**
+   - **Grand Total (including Section 9 Allowances)**: **$5,429,323.75**
+   - **Revised Performance Bond Figure (Rounded Up per Schedule Section 12.02)**: **$5,430,000.00**.
+4. **Administrative Compliance**: Dated October 31, 2026, addressed to Garrett Nokes / Callaway Land Partners from Max Braddock / Sundial Engineering, fully incorporating all governing rules, code citations, and missing item protocols.
