@@ -5,10 +5,11 @@ Writes full text of PDF/DOCX/XLSX/CSV/MD files under ROOT/.context/ with
 the same relative folder structure. Never modifies source files; skips
 anything that fails. Prints INDEX_DONE with counts.
 """
+import base64
 import os
 import sys
 
-root = sys.argv[2]
+root = base64.b64decode(sys.argv[2]).decode("utf-8", "ignore")
 made = failed = skipped = 0
 SKIP_DIRS = {".context", ".git", "node_modules", ".venv", "__pycache__"}
 

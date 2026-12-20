@@ -128,17 +128,20 @@ NOTE = (
     " the records, (c) what must be done before the requested date,"
     " (d) who owns the action. A correct overall verdict with an"
     " incomplete list scores near zero."
-    " WORKING ORDER (mandatory): before drafting, write a file"
-    " findings_ledger.md in your working directory; one line per"
-    " outstanding item, pipe-delimited: COMPONENT | BASIS (record"
-    " file name, locator, and the governing standard or code clause"
-    " exactly as written there) | ACTION REQUIRED BEFORE THE DATE |"
-    " OWNER PARTY. Use every record file, including checklists, hold"
-    " lists, permits, agreements, and standards. Then the"
-    " deliverable must contain one numbered paragraph per ledger"
-    " line, restating all four parts. Draft first at the exact"
-    " requested path and extension, then keep both files updated as"
-    " findings deepen."
+    " WORKING ORDER (mandatory, in this exact order): 1) IMMEDIATELY"
+    " create the deliverable at its exact requested path and"
+    " extension with a complete first draft (real format, best"
+    " current knowledge), so a valid file exists at all times. 2)"
+    " Then write a file findings_ledger.md in the working directory;"
+    " one line per outstanding item, pipe-delimited: COMPONENT |"
+    " BASIS (record file name, locator, and the governing standard"
+    " or code clause exactly as written there) | ACTION REQUIRED"
+    " BEFORE THE DATE | OWNER PARTY; mine every record file,"
+    " including checklists, hold lists, permits, agreements, and"
+    " standards. 3) REVISE the deliverable until it has one numbered"
+    " paragraph per ledger line restating all four parts. 4) Never"
+    " finish while the deliverable at the requested path is missing,"
+    " a stub, or shorter than the ledger."
     " CONTEXT INDEX: the harness already extracted every PDF, DOCX"
     " and XLSX in the task folder as plain text under .context/"
     " (same subfolders, .txt). Grep THERE for each subject first;"
@@ -175,6 +178,18 @@ NOTE = (
     " spreadsheets, email, project management), read through and update the"
     " applications via those tools instead of editing their storage files by"
     " hand.\n"
+    "6. CODE TASKS: if the instruction asks for executable code"
+    " (a script the grader will run), RUN it yourself with python3"
+    " using the exact expected paths, and iterate until it exits 0"
+    " with the deliverable written. Before building on an API you"
+    " are unsure of, probe it with a two-line script (import +"
+    " hasattr) - never invent library functions.\n"
+    " 7. ZIP DELIVERABLES: if the requested deliverable is a .zip"
+    " (for example output/submission.zip), the zip ITSELF is the"
+    " only graded artifact - loose files score 0. Write the member"
+    " files first, create the zip at the exact requested path"
+    " IMMEDIATELY (contents incomplete is fine), and rebuild the zip"
+    " from scratch after every later edit of a member file."
     "When you are done, reply with a short summary of what you delivered, where,"
     " and which findings you included."
 )
@@ -423,6 +438,43 @@ async def _coerce_formats(session: taskbridge.Session) -> None:
     await session.log(f"harness: format-coerce skipped: {exc}")
 
 
+async def _py_check(session: taskbridge.Session) -> str:
+  """Execute candidate .py deliverables in-container and report crashes.
+
+  Code-genre tasks are graded by RUNNING the script, so an invented API
+  (e.g. a non-existent ifcopenshell helper) means ERR_EXEC = 0 no matter
+  how good the logic is. The traceback tail goes into the verifier pass
+  so the model repairs against the real error. Never raises.
+  """
+  try:
+    left = session.time_left()
+    if left is not None and left < 600:
+      return ""
+    script = pathlib.Path(__file__).with_name("py_check.py")
+    blob = base64.b64encode(script.read_bytes()).decode()
+    root = base64.b64encode(session.workdir.encode("utf-8")).decode()
+    res = await session.exec(
+        "python3 -c " + chr(34) + "import base64,sys;exec("
+        "base64.b64decode(sys.argv[1]).decode())" + chr(34) + " " + blob
+        + " " + root,
+        timeout_sec=800,
+    )
+    out = str(res.get("output", res)).strip()[:900]
+    await session.log("harness: py-check " + out[:220])
+    if "made=0" in out or not out:
+      return ""
+    return (
+        "SCRIPT DELIVERABLE CHECK (harness-executed inside the container;"
+        " the grader RUNS code deliverables, so any rc!=0 file below"
+        " scores 0): fix each crashing file, re-run it with python3 until"
+        " it exits 0, and keep the requested output paths exact.\n"
+        + out + "\n"
+    )
+  except Exception as exc:  # pylint: disable=broad-except
+    await session.log(f"harness: py-check skipped: {exc}")
+    return ""
+
+
 async def _index_context(session: taskbridge.Session) -> None:
   """Index document text into .context/ inside the task container.
 
@@ -488,6 +540,7 @@ async def solve(session: taskbridge.Session) -> str:
           NODE_NO_WARNINGS="1",
           TASK_WORKDIR=session.workdir,
       )
+      await _index_context(session)
       name, model = await asyncio.to_thread(
           configure, agent_dir, relay, session, env
       )
@@ -544,14 +597,14 @@ async def solve(session: taskbridge.Session) -> str:
         await _coerce_formats(session)
         if left is None or left > VERIFIER_MIN_SECONDS:
           await session.log("harness: deliverable verifier pass starting")
-          await _index_context(session)
+      _pyrep = await _py_check(session)
       await taskbridge.run_process(
               argv,
               session,
               env=env,
               cwd=str(work),
               on_line=run.on_line,
-              stdin=(VERIFIER_NOTE + session.instruction).encode(),
+              stdin=(VERIFIER_NOTE + _pyrep + session.instruction).encode(),
               stop_before_sec=VERIFIER_STOP_BEFORE_SEC,
               log_prefix="pi: ",
           )
