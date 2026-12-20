@@ -1,7 +1,7 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-12-19T19:05:17Z",
+  "created": "2026-12-20T07:26:37Z",
   "harness": {
     "name": "ple-runner-g",
     "model_api": "openai-compatible/gemini-2.5-flash",
@@ -377,20 +377,6 @@
         "filesystem/final_batch4__mechanical_task3_ct_heat_lcc__blind/output/submission.zip": "851a0b60a93ac2eadb343616f7a27629bde99c4c"
       },
       "final_message": "7a40770bd4bcb1cfed4c982150484e9d6f8644fc",
-      "deleted": [],
-      "skipped": []
-    },
-    "foundation-strategy": {
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-      "run": "ple-runner-g-20261213-084849",
-      "trial": "foundation-strategy__V54ehft",
-      "ended": "ok",
-      "reward": 0.096875,
-      "tree": "f61838165f77cbfd23d0ad5b5351ec359199112fe23c9b82d17cc220473e3342",
-      "files": {
-        "filesystem/dc_structural__foundation_strategy__blind/output/submission.zip": "07db8f69cae0b8dc1bca24dda40a1ee0855b2a3a"
-      },
-      "final_message": "e563dde29d5ab545bfc3b6eebef151dba899baae",
       "deleted": [],
       "skipped": []
     },
@@ -1597,12 +1583,12 @@
       "skipped": []
     },
     "engineers-estimate-check": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-runner-g-20261219-181324",
       "trial": "engineers-estimate-check__oSu5rAo",
       "ended": "ok",
       "reward": 0.065217,
       "tree": "f61838165f77cbfd23d0ad5b5351ec359199112fe23c9b82d17cc220473e3342",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "filesystem/.context/Correspondence/Agency/CC-PW_1stReview_Comments_10092026.txt": "31a6d164cfc34366003580eeacc0938a971b215f",
         "filesystem/.context/Correspondence/Agency/CC-PW_Ph2_Acceptance_032025.txt": "95294d2695b05c469031525c362614ec4a73f49e",
@@ -1660,6 +1646,20 @@
         "filesystem/findings_ledger.md": "3b236e1ca60089c9dd44a1a50aea2483bed99735"
       },
       "final_message": "72fe824369489a27fb601792fd7be7f580278998",
+      "deleted": [],
+      "skipped": []
+    },
+    "foundation-strategy": {
+      "run": "ple-runner-g-20261220-071336",
+      "trial": "foundation-strategy__8fbWj38",
+      "ended": "ok",
+      "reward": 0.146875,
+      "tree": "f61838165f77cbfd23d0ad5b5351ec359199112fe23c9b82d17cc220473e3342",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/dc_structural__foundation_strategy__blind/output/submission.zip": "960bfdd55251d08eaf417c2e3bafd0fe6b704028"
+      },
+      "final_message": "8601f070d5c471edfa2a93394e8065f93fd7b897",
       "deleted": [],
       "skipped": []
     }
