@@ -1,7 +1,7 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-12-20T18:37:11Z",
+  "created": "2026-12-20T19:54:47Z",
   "harness": {
     "name": "ple-runner-g",
     "model_api": "openai-compatible/gemini-2.5-flash",
@@ -26,18 +26,6 @@
     "dirty": false
   },
   "tasks": {
-    "data-hall-mep-routing": {
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-      "run": "ple-runner-g-20261124-074358",
-      "trial": "data-hall-mep-routing__HSwLCAg",
-      "ended": "ok",
-      "reward": 0.0,
-      "tree": "b386dc4e17e2c2b5140ee2aeae830325f382270ac4c22d0ea568bccf3f5b32a0",
-      "files": {},
-      "final_message": "beab4abc24fe98051697254c3c3a7bb5df667ea6",
-      "deleted": [],
-      "skipped": []
-    },
     "roof-deck-design": {
       "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-runner-g-20261124-095510",
@@ -1714,12 +1702,12 @@
       "skipped": []
     },
     "landscape-sheet-revision": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-runner-g-20261220-182804",
       "trial": "landscape-sheet-revision__o7KuqBL",
       "ended": "ok",
       "reward": 1.0,
       "tree": "f61838165f77cbfd23d0ad5b5351ec359199112fe23c9b82d17cc220473e3342",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "app/files/.context/Correspondence/Agency/DSR_Ph2_Comment_Response_Matrix.txt": "b2608cea7f0913a0e2d6b15fd5345be754af353c",
         "app/files/.context/Correspondence/Agency/DSR_Ph3_Transmittal_Clearance_Log.txt": "440f271389605a45ba8e8f686398ce307ea1393b",
@@ -1754,6 +1742,20 @@
         "app/files/output/memo_to_callaway_10312026.md": "ae79aa5dc5f5e2343e0c3db1e5d3ee41048a1cb3"
       },
       "final_message": "914b84ea241b06e239df8a4b4814edf6d3a828d6",
+      "deleted": [],
+      "skipped": []
+    },
+    "data-hall-mep-routing": {
+      "run": "ple-runner-g-20261220-193851",
+      "trial": "data-hall-mep-routing__rdUUeAY",
+      "ended": "ok",
+      "reward": 0.0,
+      "tree": "f61838165f77cbfd23d0ad5b5351ec359199112fe23c9b82d17cc220473e3342",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "app/files/dc_model__hall_seed000_d000__mep_routing/output/solution.py": "601b064ff170bd6413f5e5acfb807ddebb266b44"
+      },
+      "final_message": "f9c6e1f047f0a830a7ceb02f6a235de1d5765dd5",
       "deleted": [],
       "skipped": []
     }
