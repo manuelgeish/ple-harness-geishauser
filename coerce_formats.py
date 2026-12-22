@@ -15,8 +15,8 @@ from xml.sax.saxutils import escape
 
 QU = chr(34)
 instr = base64.b64decode(sys.argv[2]).decode("utf-8", "ignore")
-pattern = ("(?:as|to)[ ]+(/[A-Za-z0-9_./-]+"
-             "[.](?:docx|pdf|xlsx|txt|md|zip))")
+pattern = ("(?:as|to|at)[ ]+[`\x27\x22]?(/[A-Za-z0-9_./-]+"
+             "[.](?:docx|pdf|xlsx|txt|md|zip))[`\x27\x22]?")
 targets = re.findall(pattern, instr, re.IGNORECASE)
 made = []
 
@@ -62,7 +62,7 @@ def zip_target(tgt):
 
 
 for tgt in targets:
-    tgt = tgt.rstrip(".,;")
+    tgt = tgt.rstrip(".,;:`\x27\x22")
     if os.path.isfile(tgt):
         continue
     if tgt.lower().endswith(".zip"):

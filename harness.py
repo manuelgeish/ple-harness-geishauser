@@ -48,7 +48,10 @@ HERE = pathlib.Path(__file__).resolve().parent
 # npm ci, from package-lock.json
 PI = shutil.which("pi") or str(HERE / "node_modules" / ".bin" / "pi")
 # pi's --thinking level: off, minimal, low, medium, high, xhigh or max
+# Gemini 4 models reason less at MAX than at high (see ple-kit docs/models.md).
 THINKING = "max"
+GEMINI_THINKING = "high"
+VERIFIER_THINKING = "medium"
 # stop pi this long before the deadline (less on short tasks) so its answer
 # arrives
 STOP_BEFORE_SEC = 90
@@ -75,6 +78,27 @@ COMPAT = {
 }
 # A model pi's catalog does not know gets these limits; tune them for yours.
 UNKNOWN_MODEL = {"input": ["text"], "contextWindow": 128000, "maxTokens": 16384}
+GEMINI_MODEL_SPEC = {
+    "input": ["text", "image"],
+    "contextWindow": 1_048_576,
+    "maxTokens": 65_536,
+}
+
+
+def thinking_level(model: str, *, verifier: bool = False) -> str:
+  """Returns the optimal Pi --thinking level for `model`."""
+  ml = model.lower()
+  if "gemini" in ml:
+    return VERIFIER_THINKING if verifier else GEMINI_THINKING
+  return VERIFIER_THINKING if verifier else THINKING
+
+
+def unknown_model_spec(model: str) -> dict[str, Any]:
+  """Returns fallback limits when `model` is absent from Pi's catalog."""
+  ml = model.lower()
+  if "gemini-4" in ml or "gemini-3" in ml or "gemini-2.5" in ml:
+    return dict(GEMINI_MODEL_SPEC)
+  return dict(UNKNOWN_MODEL)
 NOTE = (
     "You are working on a professional engineering task. Your tools act on the"
     " task's Linux container, whose working directory is {workdir}; it has no"
@@ -173,8 +197,8 @@ NOTE = (
     "5. NEVER STOP MID-PLAN. Never end a turn with only a statement of what"
     " you will do next: every interim turn must contain a tool call. If an"
     " application tool or namespace is not found, search for it in the SAME"
-    " turn. Your reply is only complete when all deliverables exist under"
-    " /app/output/ and were verified there. When the task exposes MCP application tools (documents,"
+    " turn. Your reply is only complete when all deliverables exist at every"
+    " exact path the instruction specifies and were verified there. When the task exposes MCP application tools (documents,"
     " spreadsheets, email, project management), read through and update the"
     " applications via those tools instead of editing their storage files by"
     " hand.\n"
@@ -184,12 +208,16 @@ NOTE = (
     " with the deliverable written. Before building on an API you"
     " are unsure of, probe it with a two-line script (import +"
     " hasattr) - never invent library functions.\n"
-    " 7. ZIP DELIVERABLES: if the requested deliverable is a .zip"
+    "\n7. ZIP DELIVERABLES: if the requested deliverable is a .zip"
     " (for example output/submission.zip), the zip ITSELF is the"
     " only graded artifact - loose files score 0. Write the member"
     " files first, create the zip at the exact requested path"
     " IMMEDIATELY (contents incomplete is fine), and rebuild the zip"
-    " from scratch after every later edit of a member file."
+    " from scratch after every later edit of a member file.\n"
+    "8. VALIDATE IN-CONTAINER BEFORE FINISHING: run real checks on every"
+    " deliverable (.docx: unzip -t + python-docx; .xlsx: openpyxl.load_workbook;"
+    " .zip: zipfile.testzip(); .ifc: ifcopenshell.open(); .py: python3 script)"
+    " and never replace a working deliverable with a stub.\n"
     "When you are done, reply with a short summary of what you delivered, where,"
     " and which findings you included."
 )
@@ -224,7 +252,7 @@ VERIFIER_NOTE = (
     " the exact required path using the container state, findings ledgers"
     " and application data as source of truth; keep content consistent"
     " with what the records support; do not redesign correct content."
-    " 4) Finish with a coverage summary: one line per required"
+    " 5) Finish with a coverage summary: one line per required"
     " deliverable, VERIFIED/FIXED/MISSING plus its path, then the key"
     " findings included (each with its standard clause citation) - the"
     " grader reads this final message alongside the files.\nTASK"
@@ -276,8 +304,11 @@ def provider() -> tuple[str, dict[str, Any]]:
         "compat": COMPAT,
     }
   if os.environ.get("GOOGLE_GEMINI_BASE_URL"):
+    base = os.environ["GOOGLE_GEMINI_BASE_URL"].rstrip("/")
+    if not base.endswith("/v1beta"):
+      base += "/v1beta"
     return "google", {
-        "baseUrl": os.environ["GOOGLE_GEMINI_BASE_URL"] + "/v1beta",
+        "baseUrl": base,
         "api": "google-generative-ai",
         "apiKey": "$GEMINI_API_KEY",
     }
@@ -339,7 +370,7 @@ def configure(
   # `pi --list-models` reads the provider here
   models.write_text(json.dumps({"providers": {name: config}}))
   if not in_catalog(name, model, env):
-    config["models"] = [{"id": model, "name": model, **UNKNOWN_MODEL}]
+    config["models"] = [{"id": model, "name": model, **unknown_model_spec(model)}]
     models.write_text(json.dumps({"providers": {name: config}}))
   (agent_dir / "settings.json").write_text(json.dumps(SETTINGS))
   servers = {
@@ -561,7 +592,7 @@ async def solve(session: taskbridge.Session) -> str:
           "--model",
           model,
           "--thinking",
-          THINKING,
+          thinking_level(model),
           "--append-system-prompt",
           note(session),
       ]
@@ -597,9 +628,14 @@ async def solve(session: taskbridge.Session) -> str:
         await _coerce_formats(session)
         if left is None or left > VERIFIER_MIN_SECONDS:
           await session.log("harness: deliverable verifier pass starting")
-      _pyrep = await _py_check(session)
-      await taskbridge.run_process(
-              argv,
+          _pyrep = await _py_check(session)
+          v_argv = list(argv)
+          if "--thinking" in v_argv:
+            ti = v_argv.index("--thinking")
+            if ti + 1 < len(v_argv):
+              v_argv[ti + 1] = thinking_level(model, verifier=True)
+          await taskbridge.run_process(
+              v_argv,
               session,
               env=env,
               cwd=str(work),
