@@ -96,7 +96,7 @@ def thinking_level(model: str, *, verifier: bool = False) -> str:
 def unknown_model_spec(model: str) -> dict[str, Any]:
   """Returns fallback limits when `model` is absent from Pi's catalog."""
   ml = model.lower()
-  if "gemini-4" in ml or "gemini-3" in ml or "gemini-2.5" in ml:
+  if "gemini-4" in ml or "gemini-3" in ml or "gemini-2.5" in ml or "gemini-helium" in ml:
     return dict(GEMINI_MODEL_SPEC)
   return dict(UNKNOWN_MODEL)
 NOTE = (
