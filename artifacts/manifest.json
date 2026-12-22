@@ -1,7 +1,7 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-12-21T14:07:48Z",
+  "created": "2026-12-22T08:19:18Z",
   "harness": {
     "name": "ple-runner-g",
     "model_api": "openai-compatible/gemini-2.5-flash",
@@ -26,18 +26,6 @@
     "dirty": false
   },
   "tasks": {
-    "data-center-site-model": {
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-      "run": "ple-runner-g-20261203-082945",
-      "trial": "data-center-site-model__SQZ4hf2",
-      "ended": "ok",
-      "reward": 0.0,
-      "tree": "b386dc4e17e2c2b5140ee2aeae830325f382270ac4c22d0ea568bccf3f5b32a0",
-      "files": {},
-      "final_message": "beab4abc24fe98051697254c3c3a7bb5df667ea6",
-      "deleted": [],
-      "skipped": []
-    },
     "frame-extension-method": {
       "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-runner-g-20261203-104304",
@@ -1756,16 +1744,30 @@
       "skipped": []
     },
     "division-26-specifications": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-runner-g-20261221-134253",
       "trial": "division-26-specifications__6ixGWCN",
       "ended": "ok",
       "reward": 0.0,
       "tree": "f61838165f77cbfd23d0ad5b5351ec359199112fe23c9b82d17cc220473e3342",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "filesystem/final_batch4__electrical_task8_electrical_specs__blind/output/submission.zip": "c87cb17115e51656f3c774ea1cf5f22e11bcd0d0"
       },
       "final_message": "0713b1be1c3214ebde3fc2e0e18a8a71b7c3e8ed",
+      "deleted": [],
+      "skipped": []
+    },
+    "data-center-site-model": {
+      "run": "ple-runner-g-20261222-080951",
+      "trial": "data-center-site-model__NRJYzXw",
+      "ended": "ok",
+      "reward": 0.0,
+      "tree": "f61838165f77cbfd23d0ad5b5351ec359199112fe23c9b82d17cc220473e3342",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "app/files/frontier__DCBim__p6_002/submission/model.ifc": "50c7021def0e465f092fbe7980e1209e1e685fff"
+      },
+      "final_message": "7c923bc8e11aa108c2272f68beca21aa40ec55c6",
       "deleted": [],
       "skipped": []
     }
