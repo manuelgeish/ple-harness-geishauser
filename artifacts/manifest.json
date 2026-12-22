@@ -1,7 +1,7 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-12-22T08:19:18Z",
+  "created": "2026-12-22T09:45:28Z",
   "harness": {
     "name": "ple-runner-g",
     "model_api": "openai-compatible/gemini-2.5-flash",
@@ -26,18 +26,6 @@
     "dirty": false
   },
   "tasks": {
-    "frame-extension-method": {
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-      "run": "ple-runner-g-20261203-104304",
-      "trial": "frame-extension-method__6VseHHa",
-      "ended": "ok",
-      "reward": 0.0,
-      "tree": "b386dc4e17e2c2b5140ee2aeae830325f382270ac4c22d0ea568bccf3f5b32a0",
-      "files": {},
-      "final_message": "beab4abc24fe98051697254c3c3a7bb5df667ea6",
-      "deleted": [],
-      "skipped": []
-    },
     "cooling-water-flush-plan": {
       "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-runner-g-20261212-071157",
@@ -1758,16 +1746,30 @@
       "skipped": []
     },
     "data-center-site-model": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-runner-g-20261222-080951",
       "trial": "data-center-site-model__NRJYzXw",
       "ended": "ok",
       "reward": 0.0,
       "tree": "f61838165f77cbfd23d0ad5b5351ec359199112fe23c9b82d17cc220473e3342",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "app/files/frontier__DCBim__p6_002/submission/model.ifc": "50c7021def0e465f092fbe7980e1209e1e685fff"
       },
       "final_message": "7c923bc8e11aa108c2272f68beca21aa40ec55c6",
+      "deleted": [],
+      "skipped": []
+    },
+    "frame-extension-method": {
+      "run": "ple-runner-g-20261222-092102",
+      "trial": "frame-extension-method__MeGsKBs",
+      "ended": "ok",
+      "reward": 0.2185,
+      "tree": "f61838165f77cbfd23d0ad5b5351ec359199112fe23c9b82d17cc220473e3342",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/field_eng__constructability_4d__blind/output/submission.zip": "5c53e4017ded7ca328ae59b78e788b5e615a8839"
+      },
+      "final_message": "207b93e93a51154ef5e5327c16be502f43bdcc73",
       "deleted": [],
       "skipped": []
     }
