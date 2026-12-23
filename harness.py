@@ -502,7 +502,7 @@ async def _prepare(session):
     if left is not None and left < 360:
       return None
     contract = engineering.infer(session.instruction)
-    files = {f: (HERE/f).read_text() for f in ("engineering.py", "py_check.py")}
+    files = {f: (HERE/f).read_text() for f in ("engineering.py", "py_check.py", "routing.py")}
     files["contract.json"] = json.dumps(contract, indent=2)
     blob = base64.b64encode(zlib.compress(json.dumps(files).encode())).decode()
     cmd = ("python3 -c 'import tempfile,json,zlib,sys,base64,pathlib;"
@@ -523,6 +523,21 @@ def _guidance(session, path):
   text = "\n" + "\n".join(ROUTES[m] for m in engineering.workflows(session.instruction))
   if not path:
     return text
+  if "geometry" in engineering.workflows(session.instruction):
+    text += """
+For service routing use the temporary routing.py at design time. Derive feeds, rows
+and consumer_counts (service to count) from sheets before planning. For rows set
+require_rows=true, rows=[{"name":"R","span":[0,1000],"across":200,"reach":100,
+"minimum":0.9,"source":"plan"}] using actual limits, axis 0 for X or 1 for Y.
+Use clearances=[{"services":["a","b"],"stack":100,"separation":50}] where specified.
+Compare routing.plan(rows,feed_xy,spines,levels,width,height=depth,shifts=offsets,
+obstacles=boxes,consumers=[(point,reach)],bounds=box) for each service, with X rows,
+alternative trunks near entry, center and far side, approved tiers and small repairs.
+Use routing.coordinate(service_to_plan_kwargs,clearances) to combine allowed tiers.
+Use routing.jacket, segment, branch and repair_joint for flush outer cutbacks.
+Check fittings, supports and all required outlets separately. Resolve every mesh hit
+and verify connected coverage on reopened IFC. Keep deliverables self-contained.
+"""
   return text + f"""
 Offline helper directory {path}. Read and correct {path}/contract.json BEFORE verification.
 The seed is heuristic. Keep only requested outputs, expand placeholders, add omissions,
@@ -542,7 +557,7 @@ jacket, even if the IFC models only the bare cylinder. Model fittings explicitly
 Do not add radial padding to an already insulated diameter. Use padding (extra mm per GlobalId),
 tolerance and gap in mm, allowed (intentional contact pairs), networks (GlobalId to
 service). joint_gap is a separate connection distance in mm, default zero. Set from
-the brief if specified. Map ALL flow segments. Never force connectivity by adding a
+the brief if specified. Map ALL flow segments and flow fittings. Never force connectivity by adding a
 positive overlap. Use flush connections or explicit fittings. Check nominal outside
 radii, then independently verify solids, continuity and reach to each required endpoint.
 Run python3 {path}/py_check.py 360 after final changes to script-generated IFC.

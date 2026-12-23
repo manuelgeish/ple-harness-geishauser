@@ -219,7 +219,7 @@ def check_terminals(boxes, networks, terminals, errors, warnings):
             feeds.add(service)
             locations.setdefault(point, set()).add(service)
 
-        def distance(box):
+        def distance(box, point=point):
             return math.sqrt(
                 sum(
                     max(box[i] - v, 0, v - box[i + 3]) ** 2 for i, v in enumerate(point)
@@ -306,11 +306,20 @@ def outer_pipes(model, pipes, spec, errors, warnings):
 
 
 def mesh_pairs(model, tolerance):
-    """Second, triangulated check for pipe joints. Report findings for review."""
+    """Check represented routes against all solids, including proxies and supports."""
     from ifcopenshell import geom
 
-    elements = [obj for obj in model.by_type("IfcPipeSegment") if obj.Representation]
-    if len(elements) < 2:
+    elements = [
+        obj
+        for obj in model.by_type("IfcElement")
+        if obj.Representation and not obj.is_a("IfcOpeningElement")
+    ]
+    routes = [
+        obj
+        for obj in elements
+        if obj.is_a("IfcFlowSegment") or obj.is_a("IfcFlowFitting")
+    ]
+    if not routes or len(elements) < 2:
         return []
     settings = geom.settings()
     settings.set(settings.USE_WORLD_COORDS, True)
@@ -322,12 +331,24 @@ def mesh_pairs(model, tolerance):
         tree.add_element(iterator.get())
         if not iterator.next():
             break
-    return [
-        (model.by_id(c.a.id()).GlobalId, model.by_id(c.b.id()).GlobalId)
-        for c in tree.clash_intersection_many(
-            elements, elements, tolerance=tolerance / 1000
-        )
-    ]
+    hits = set()
+    for mode, results in (
+        (
+            "intersection",
+            tree.clash_intersection_many(
+                routes, elements, tolerance=tolerance / 1000, check_all=True
+            ),
+        ),
+        (
+            "collision",
+            tree.clash_collision_many(routes, elements, allow_touching=False),
+        ),
+    ):
+        for c in results:
+            if c.a.id() != c.b.id():
+                a, b = sorted(model.by_id(o.id()).GlobalId for o in (c.a, c.b))
+                hits.add((a, b, mode))
+    return sorted(hits)
 
 
 def check_prose(name, text, warnings):
@@ -453,7 +474,15 @@ def pipe_joints(pipes, networks, joint_gap=0):
 
 
 def geometry(
-    boxes, networks=None, allowed=(), tolerance=0, gap=0, *, joint_gap=0, pipes=None
+    boxes,
+    networks=None,
+    allowed=(),
+    tolerance=0,
+    gap=0,
+    *,
+    joint_gap=0,
+    pipes=None,
+    components=None,
 ):
     """Sweep axis-aligned outer boxes in mm. Return candidates, not solid intersections."""
     if min(tolerance, gap) < 0 or not all(map(math.isfinite, (tolerance, gap))):
@@ -485,7 +514,9 @@ def geometry(
         ):
             raise ValueError("invalid bounding box " + k)
         active = [
-            j for j in active if boxes[j][3] + max(tolerance, gap, joint_gap) >= b[0]
+            j
+            for j in active
+            if boxes[j][3] + max(tolerance, gap, joint_gap) + 1e-5 >= b[0]
         ]
         for j in active:
             a = boxes[j]
@@ -494,7 +525,11 @@ def geometry(
                 k in networks
                 and networks[k] == networks.get(j)
                 and not (k in pipes and j in pipes)
-                and overlap >= -joint_gap
+                and overlap >= -joint_gap - 1e-5
+                and sum(
+                    min(b[i + 3], a[i + 3]) - max(b[i], a[i]) > 1e-5 for i in range(3)
+                )
+                >= 2
             ):
                 parent[root(k)] = root(j)
             if (overlap > tolerance or (gap > 0 and overlap > -gap)) and frozenset(
@@ -506,6 +541,8 @@ def geometry(
         groups = {root(k) for k, v in networks.items() if v == service}
         if len(groups) > 1:
             disconnected.append((service, len(groups)))
+    if components is not None:
+        components.update({k: root(k) for k in networks})
     return clashes, disconnected
 
 
@@ -516,6 +553,8 @@ def ifc_boxes(path, padding=None, *, routing_info=None):
 
     model = ifcopenshell.open(str(path))
     if routing_info is not None:
+        routing_info["blocks"] = {}
+        routing_info["proxies"] = set()
         routing_info["pipes"] = pipe_axes(model, {}, routing_info["warnings"])
         spec = routing_info.get("spec", {"padding": padding or {}})
         routing_info["outer"] = outer_pipes(
@@ -528,13 +567,17 @@ def ifc_boxes(path, padding=None, *, routing_info=None):
         try:
             hits = mesh_pairs(model, spec.get("tolerance", 0))
             if hits:
-                routing_info["warnings"].append(
-                    f"mesh intersections {len(hits)} {hits[:4]}: inspect joints independently"
+                routing_info.setdefault("errors", []).append(
+                    f"mesh findings {len(hits)} {hits[:4]}: inspect joints independently"
                 )
         except (RuntimeError, ValueError, TypeError, AttributeError) as exc:
-            routing_info["warnings"].append(f"unchecked mesh intersections: {exc}")
+            routing_info.setdefault("errors", []).append(
+                f"unchecked mesh intersections: {exc}"
+            )
         routing_info["routes"] = {
-            obj.GlobalId for obj in model.by_type("IfcFlowSegment")
+            obj.GlobalId
+            for kind in ("IfcFlowSegment", "IfcFlowFitting")
+            for obj in model.by_type(kind)
         }
     settings = geom.settings()
     settings.set(settings.USE_WORLD_COORDS, True)
@@ -562,6 +605,21 @@ def ifc_boxes(path, padding=None, *, routing_info=None):
                 for fn, sign in ((min, -1), (max, 1))
                 for i in range(3)
             ]
+            if routing_info is not None and len(verts) == 24:
+                # The two mesh algorithms can miss coincident side faces.
+                # Require all eight distinct corners and a closed full box volume.
+                from ifcopenshell.util.shape import get_volume
+
+                points = set(zip(verts[::3], verts[1::3], verts[2::3]))
+                axes = [set(verts[i::3]) for i in range(3)]
+                if len(points) == 8 and all(len(axis) == 2 for axis in axes):
+                    volume = math.prod(max(axis) - min(axis) for axis in axes)
+                    if math.isclose(get_volume(shape.geometry), volume, rel_tol=1e-7):
+                        routing_info["blocks"][key] = [
+                            fn(axis) * 1000 for fn in (min, max) for axis in axes
+                        ]
+                        if obj.is_a("IfcBuildingElementProxy"):
+                            routing_info["proxies"].add(key)
         except (RuntimeError, ValueError):
             skipped.append(key)
     return boxes, skipped
@@ -904,9 +962,14 @@ def inspect_file(name, data, spec, errors, warnings, depth=0):
         if not boxes or skipped:
             warnings.append(f"{name} {len(boxes)} boxes, skipped {skipped[:5]}")
         if spec.get("routing"):
+            if skipped:
+                errors.append(f"{name} incomplete routing geometry {skipped[:5]}")
             networks = spec.get("networks") or {}
             joint_gap = spec.get("joint_gap", 0)
             pipes = {k: v for k, v in info["pipes"].items() if k in boxes}
+            unknown = set(networks) - info["routes"]
+            if unknown:
+                errors.append(f"{name} non-route network members {sorted(unknown)[:5]}")
             check_terminals(
                 {k: v for k, v in boxes.items() if k in info["routes"]},
                 networks,
@@ -919,6 +982,25 @@ def inspect_file(name, data, spec, errors, warnings, depth=0):
                 errors.append(
                     f"{name} {len(intrusions)} outer pipe intrusions (mm) {intrusions[:5]}. Rebuild flush joints or use fittings."
                 )
+            blocks = info["blocks"]
+            block_hits, _ = geometry(blocks, gap=1e-5)
+            overlaps, contacts = [], []
+            for a, b, depth in block_hits:
+                if a not in info["routes"] and b not in info["routes"]:
+                    continue
+                if depth > 0:
+                    overlaps.append((a, b, depth))
+                elif a in info["proxies"] or b in info["proxies"]:
+                    contacts.append((a, b))
+            if overlaps:
+                errors.append(
+                    f"{name} solid box intrusions (mm) {len(overlaps)} {overlaps[:5]}"
+                )
+            if contacts:
+                warnings.append(
+                    f"{name} flush proxy contacts for review {len(contacts)} {contacts[:5]}"
+                )
+            components = {}
             pairs, groups = geometry(
                 boxes,
                 spec.get("networks"),
@@ -927,14 +1009,36 @@ def inspect_file(name, data, spec, errors, warnings, depth=0):
                 spec.get("gap", 0),
                 joint_gap=joint_gap,
                 pipes=pipes,
+                components=components,
             )
+            import routing
+
+            routing.audit(
+                {k: boxes[k] for k in networks if k in info["routes"]},
+                networks,
+                components,
+                spec,
+                errors,
+            )
+            for service, count in spec.get("consumer_counts", {}).items():
+                found = [
+                    tuple(t["point"])
+                    for t in spec.get("terminals", [])
+                    if t["service"] == service and t["role"] == "consumer"
+                ]
+                if len(set(found)) != count:
+                    errors.append(
+                        f"{service}: expected {count} distinct consumers, got {len(set(found))}"
+                    )
+            if spec.get("require_rows") and not spec.get("rows"):
+                errors.append("row coverage unchecked. Supply rows where required.")
             if pairs:
                 warnings.append(
                     f"{name} {len(pairs)} AABB candidates incl. {pairs[:6]}"
                 )
             missing = [k for k in info["routes"] if not networks.get(k)]
             if missing or not networks:
-                warnings.append(
+                errors.append(
                     f"{name} incomplete network coverage ({len(missing)} unlabeled flow segments), verify service IDs and endpoints"
                 )
             if groups:

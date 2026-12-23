@@ -175,7 +175,13 @@ class Tests(unittest.TestCase):
             parent=ctx,
         )
         for offset in (2, 2.9):
-            wall = api.run("root.create_entity", model, ifc_class="IfcWall")
+            wall = api.run(
+                "root.create_entity",
+                model,
+                ifc_class="IfcCableCarrierSegment"
+                if offset == 2
+                else "IfcBuildingElementProxy",
+            )
             rep = api.run(
                 "geometry.add_wall_representation",
                 model,
@@ -192,16 +198,33 @@ class Tests(unittest.TestCase):
             )
             mat = np.eye(4)
             mat[0, 3] = offset
+            if offset > 2:
+                mat[1:3, 3] = [0.05, 0.1]
             api.run("geometry.edit_object_placement", model, product=wall, matrix=mat)
         with tempfile.TemporaryDirectory() as d:
             f = Path(d) / "walls.ifc"
             model.write(str(f))
             boxes, skipped = e.ifc_boxes(f)
+            self.assertTrue(any("collision" in hit for hit in e.mesh_pairs(model, 2)))
             self.assertFalse(skipped)
             self.assertAlmostEqual(min(b[0] for b in boxes.values()), 2000)
             self.assertAlmostEqual(e.geometry(boxes)[0][0][2], 100)
             self.assertIn(
                 "AABB", self.inspect("a.ifc", f.read_bytes(), {"routing": True})[1][0]
+            )
+
+        for x, finding in [
+            (2.9, "solid box intrusions"),
+            (3.0, "flush proxy contacts"),
+        ]:
+            mat[:3, 3] = [x, 0, 0]
+            api.run("geometry.edit_object_placement", model, product=wall, matrix=mat)
+            errors, warnings = self.inspect(
+                "route.ifc", model.to_string().encode(), {"routing": True}
+            )
+            self.assertTrue(
+                any(finding in item for item in (errors if x < 3 else warnings)),
+                (errors, warnings),
             )
 
     def test_pipe_contact_and_intrusion(self):
@@ -359,7 +382,8 @@ class Tests(unittest.TestCase):
         def verify():
             return self.inspect("test.ifc", model.to_string().encode(), spec)
 
-        self.assertIn("0.8", verify()[0][0])
+        self.assertTrue(any("0.8" in err for err in verify()[0]))
+        self.assertTrue(any("collision" in err for err in verify()[0]))
         mat[0, 3] = 0.05
         api.run("geometry.edit_object_placement", model, product=obj, matrix=mat)
         self.assertEqual(verify(), ([], []))
@@ -388,7 +412,7 @@ class Tests(unittest.TestCase):
         self.assertFalse(any("intrusions" in err for err in errors))
         self.assertTrue(any("disconnected" in err for err in errors))
         networks.pop(obj.GlobalId)
-        self.assertTrue(verify()[1])
+        self.assertTrue(any("unlabeled" in err for err in verify()[0]))
 
     def test_script_receipt_roundtrip(self):
         import shutil
@@ -530,6 +554,9 @@ class Tests(unittest.TestCase):
         self.assertIsNotNone(p)
         try:
             self.assertIn("contract.json", harness._guidance(s, p))
+            self.assertTrue((Path(p) / "routing.py").is_file())
+            s.instruction = "IFC4 routing"
+            self.assertIn("routing.plan", harness._guidance(s, p))
             self.assertIn("errors", asyncio.run(harness._audit(s, p, "save")))
             s.time_left = lambda: 20
             self.assertIsNone(asyncio.run(harness._prepare(s)))

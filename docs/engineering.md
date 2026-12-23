@@ -4,9 +4,33 @@ The task worker reconciles the inferred contract with the public brief. The supe
 
 ## Routing
 
-For an IFC output (or a Python output's nested `ifc` object), set `routing` to true. Map every flow segment GlobalId to its service in `networks`. Extract `terminals` independently from plan views and schedules before designing routes. Each terminal has `service`, `role` (feed or consumer), `point` (world XY or XYZ in mm), `reach` (mm), and `source` (drawing and locator). Feed proximity uses the nearest envelope of that service only. Every service needs a feed. Repeated coordinates across services require review. The proximity test uses axis-aligned bounding boxes and cannot prove port connectivity or the correctness of a drawing transcription.
+For an IFC output (or a Python output's nested `ifc` object), set `routing` to true. Map every flow segment and flow fitting GlobalId to its service in `networks`. Extract `terminals` independently from plan views and schedules before designing routes. Each terminal has `service`, `role` (feed or consumer), `point` (world XY or XYZ in mm), `reach` (mm), and `source` (drawing and locator). Feed proximity uses the nearest envelope of that service only. Every service needs a feed. Repeated coordinates across services require review. The proximity test uses axis-aligned bounding boxes and cannot prove port connectivity or the correctness of a drawing transcription.
 
-For supported circular extrusions, use `outer_diameter_mm` keyed by GlobalId. The audit takes the largest applicable diameter from the actual solid, declared outside dimensions and explicit millimetre IFC properties. Recognized properties include BareOD_mm, InsulationThickness_mm, InsulatedOD_mm and JacketOD_mm. Use `padding` only for missing radial thickness. The connectivity screen uses actual solid axes and `joint_gap` independently of jacket clash checks. Nominal intrusions are flagged even below the tessellated screen tolerance. The additional mesh check is advisory and uses the exported solids. Inspect actual fittings and non-axis-aligned geometry separately.
+For supported circular extrusions, use `outer_diameter_mm` keyed by GlobalId. The audit takes the largest applicable diameter from the actual solid, declared outside dimensions and explicit millimetre IFC properties. Recognized properties include BareOD_mm, InsulationThickness_mm, InsulatedOD_mm and JacketOD_mm. Use `padding` only for missing radial thickness. The connectivity screen uses actual solid axes and `joint_gap` independently of jacket clash checks. Nominal intrusions are flagged even below the tessellated screen tolerance. Reopened flow segments and fittings are screened against represented elements with both mesh intersection and collision queries. Unresolved hits, skipped solids and missing service labels fail the local audit. Full eight-corner blocks with matching volume have an independent overlap test. Flush proxy contacts are reported for review. An allowed AABB pair does not suppress these checks. Inspect actual fittings and non-axis-aligned geometry separately.
+
+### Orthogonal layout search
+
+Import routing from the temporary helper directory at design time. Keep final generators self-contained. All distances use mm. Derive levels, entry sides, clearance values and independent consumer inventories from the current drawings. Never infer them from scores.
+
+```python
+import routing
+rows = [dict(name=str(y), span=[200, 3200], across=y, reach=550,
+             minimum=.85, source="example plan") for y in (500, 1400)]
+shared = dict(rows=rows, feed=(0, 950), spines=[100, 1600, 3400],
+              levels=[-400, 3100], shifts=[0, 75, -75], obstacles=[],
+              bounds=(-100, 0, -600, 3600, 2000, 3400))
+services = {"tray": dict(shared, width=200, height=70),
+            "supply": dict(shared, width=routing.jacket(80, 20, 125),
+                           consumers=[((3000, 950), 100)])}
+rules = [{"services":["tray","supply"], "stack":200}]
+layout = routing.coordinate(services, rules)
+```
+
+Each service takes routing.plan arguments. Compare individual rows and alternative adjacent pairs using the common reach interval. Try different trunk X positions, elevations and lateral shifts. Each candidate occupies one approved tier per network. The joint search combines tiers across networks and rejects cross-service conflicts. The budget limits options per service and partial combinations. None means no complete layout found within these choices. It does not prove infeasibility. Use engineering.route for local 3D detours and recheck all modified layouts. Explicitly model perimeter runs, supports, risers and fittings. The comb planner uses X rows and full outer sizes. Transpose XY for Y rows. AABB obstacles are conservative.
+
+Use segment(a,b,width,height) for a straight run, branch(main,tip,width,height) for a perpendicular takeoff and repair_joint(main,run,width,height) for a declared joint. Use the far end of each arm as the tip, two branches for a cross and the main end for an elbow. These return cutback geometry for coordination. Provide physical connections separately. Outer tangency alone cannot establish flow through a bare pipe or validate a fitting.
+
+For the reopened IFC supply rows as above, require_rows=true, consumer_counts by service, and clearances as in rules. Row axis defaults to X (0), Y is 1. Optional services scopes each row. Clearances accept stack for vertically stacked runs and separation for a gap on any axis. Only the component nearest the first feed contributes to reach and clipped interval union. Other feeds must reach the same component. The row check infers longitudinal runs from the longer horizontal box extent. Inspect short pieces, nonrectangular obstacles and vertical runs separately. The contract still depends on the worker extracting every required row and terminal.
 
 ## Numeric review
 
@@ -18,4 +42,4 @@ Avoid multiple percentiles immediately before one temperature in a memo. Put the
 
 ## Verification
 
-Run the offline suite from the repository root with `python -B -m unittest discover -s tests -p test_engineering.py`. The bridge test uses the harness WebSocket dependency. Full fixture coverage uses NumPy, IfcOpenShell, ezdxf and openpyxl. The suite needs no model access.
+Run the offline suite from the repository root with `python -B -m unittest discover -s tests`. The bridge test uses the harness WebSocket dependency. Full fixture coverage uses NumPy, IfcOpenShell, ezdxf and openpyxl. The suite needs no model access.
