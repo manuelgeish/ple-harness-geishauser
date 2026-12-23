@@ -1,72 +1,70 @@
-# Deterministic script-deliverable smoke runner (in task container).
-# The grading pipeline EXECUTES code deliverables, so a script that
-# crashes on import/API misuse scores 0 even when its logic is fine.
-# Pre-checks syntax with py_compile, then runs candidate .py files,
-# reporting rc + traceback tail so the model repairs against real errors.
-import base64
-import os
-import py_compile
+"""Smoke-test only an explicitly declared generated Python deliverable."""
+
+import json
 import subprocess
 import sys
+import tempfile
+import time
+from pathlib import Path
 
-SKIP_DIRS = {".context", ".git", "node_modules", ".venv", "__pycache__"}
 
-root = (
-    base64.b64decode(sys.argv[2]).decode("utf-8", "ignore")
-    if len(sys.argv) > 2
-    else "."
-)
+def check(contract, budget):
+    end = time.monotonic() + budget
+    for name, spec in contract["files"].items():
+        if not name.endswith(".py") or not Path(name).is_file() or "argv" not in spec:
+            continue
+        receipt = None
+        if "{ifc}" in spec["argv"]:
+            from engineering import script_digest
 
-cands = []
-for dirpath, dirnames, filenames in os.walk(root):
-    dirnames[:] = [
-        d for d in dirnames if not d.startswith(".") and d not in SKIP_DIRS
-    ]
-    for f in filenames:
-        if f.endswith(".py"):
-            p = os.path.join(dirpath, f)
+            digest = script_digest(Path(name).read_bytes(), spec)
+            receipt = Path(__file__).with_name("ifc-" + digest + ".json")
+        timeout = min(300, max(1, int(spec.get("seconds", 120))))
+        if end - time.monotonic() < timeout:
+            print("SKIP insufficient time", name)
+            continue
+        if receipt is not None:
+            receipt.unlink(missing_ok=True)
+        # An empty argument list is explicit. Never discover/execute other scripts.
+        with tempfile.TemporaryDirectory() as d, tempfile.TemporaryFile() as err:
+            output = Path(d) / "result.ifc"
+            args = [s.replace("{ifc}", str(output)) for s in spec["argv"]]
             try:
-                if os.path.getsize(p) > 200:
-                    cands.append(p)
-            except OSError:
-                pass
+                result = subprocess.run(
+                    [sys.executable, name, *args],
+                    stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL,
+                    stderr=err,
+                    timeout=timeout,
+                )
+                err.seek(max(0, err.tell() - 400))
+                print(
+                    name, "rc", result.returncode, err.read().decode(errors="replace")
+                )
+                if result.returncode == 0 and "{ifc}" in spec["argv"]:
+                    from engineering import inspect_file, LIMIT
+
+                    if output.stat().st_size > LIMIT:
+                        raise ValueError("IFC exceeds audit limit")
+
+                    errors, warnings = [], []
+                    inspect_file(
+                        output.name,
+                        output.read_bytes(),
+                        spec.get("ifc", {}),
+                        errors,
+                        warnings,
+                    )
+                    receipt.write_text(
+                        json.dumps({"errors": errors, "warnings": warnings})
+                    )
+                    print("IFC", errors[:5], warnings[:5])
+            except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
+                print("FAILED", name, str(exc)[:300])
 
 
-def is_deliverable(p):
-    pl = p.replace(os.sep, "/").lower()
-    b = os.path.basename(pl)
-    return (
-        "/output/" in pl
-        or "/submission/" in pl
-        or b.startswith("solution")
+if __name__ == "__main__":
+    check(
+        json.loads(Path(__file__).with_name("contract.json").read_text()),
+        int(sys.argv[1]),
     )
-
-
-preferred = [p for p in cands if is_deliverable(p)]
-pool = preferred if preferred else cands
-pool = sorted(pool, key=lambda p: (len(p), p))[:3]
-
-lines = []
-for p in pool:
-    rel = os.path.relpath(p, root)
-    try:
-        py_compile.compile(p, doraise=True)
-    except py_compile.PyCompileError as exc:
-        tail = " | ".join(str(exc).strip().splitlines()[-3:])[:260]
-        lines.append("file=%s rc=SYNTAX tail=%s" % (rel, tail))
-        continue
-    try:
-        r = subprocess.run(
-            [sys.executable, p],
-            capture_output=True,
-            text=True,
-            timeout=120,
-            cwd=os.path.dirname(p),
-        )
-        rc, err = r.returncode, (r.stderr or "")
-    except subprocess.TimeoutExpired:
-        rc, err = -9, "TIMEOUT after 120s"
-    tail = " | ".join(err.strip().splitlines()[-3:])[:260]
-    lines.append("file=%s rc=%d%s" % (rel, rc, "" if rc == 0 else " tail=" + tail))
-
-print("PYCHECK made=%d;" % len(pool), *lines, sep=" ")

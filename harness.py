@@ -42,6 +42,9 @@ import subprocess
 import tempfile
 from typing import Any
 
+import zlib
+
+import engineering
 import taskbridge
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -123,8 +126,8 @@ NOTE = (
     " deliverable exists even if you run out of time. If the container offers"
     " a document library (python-docx, openpyxl) or a converter (libreoffice,"
     " pandoc), use it to write the real format right away; if neither is"
-    " present run: pip install python-docx openpyxl (network access inside"
-    " the task container is normally allowed)."
+    " present use offline standard-library OOXML generation."
+    "\n3. DOCUMENT REVIEWS AND APPLICATION RECORDS ONLY: "
     " Before writing the FINAL deliverable, enumerate every subject the"
     " instruction names (cable types, materials, components, protection"
     " schemes, responsible parties, approvals) and search the ENTIRE"
@@ -138,9 +141,7 @@ NOTE = (
     " exact tool name from that list, call it, and if one call"
     " errors retry once with corrected arguments - NEVER invent tool"
     " names. Only after two real errors fall back to the app"
-    " interface from the terminal. Alternatively edit the application"
-    " data provided in the container (sqlite file or"
-    " SQL dump via sqlite3) so the record exists on disk anyway."
+    " interface only if explicitly supported. Never edit backing databases directly."
     " ENUMERATION IS A HARD REQUIREMENT. When the instruction asks"
     " what stands in the way, what is outstanding, or what must be"
     " settled, that is a demand for a COMPLETE list, not a summary:"
@@ -178,7 +179,7 @@ NOTE = (
     " its exact section number, whenever code compliance is in question;"
     " (c) the required corrective action; (d) the party responsible for that"
     " action, named as the records name it.\n"
-    "3. BE EXHAUSTIVE. Real-world records typically contain SEVERAL independent"
+    "3b. BE EXHAUSTIVE. Real-world records typically contain SEVERAL independent"
     " issues. Do not stop at the first issue that explains the headline"
     " decision: every finding that bears on the deliverables must appear in"
     " EVERY deliverable that should carry it (e.g. both the letter AND the"
@@ -249,15 +250,15 @@ VERIFIER_NOTE = (
     " been cut off). 1) From the task instruction below, derive the exact"
     " list of required deliverables with their exact absolute paths and"
     " exact file names/extensions as written in the instruction. Use"
-    " terminal and filesystem tools ONLY - do not hunt for application"
-    " (MCP) tools. 2) For each,"
+    " filesystem tools for files and supplied MCP tools for read-only"
+    " confirmation of application records. Never duplicate actions. 2) For each,"
     " verify with terminal commands that the file EXISTS, is NON-EMPTY"
     " (test -s), and that its extension matches the instruction exactly"
     " (.docx really being a Word file: `unzip -t` succeeds; if an .ifc"
     " or routing script is delivered, also run an independent outer-envelope"
     " pairwise 3D clash/clearance check on the generated IFC and fix until"
     " clash_count == 0). 3)"
-    " EXTRACT every required subject from the instruction (each"
+    " For document reviews only, EXTRACT every required subject from the instruction (each"
     " named finding category, material, component, party, standard)"
     " and check each one is actually present in the delivered files"
     " (case-insensitive grep of the extracted text); append any"
@@ -476,7 +477,7 @@ async def _coerce_formats(session: taskbridge.Session) -> None:
         "python3 -c " + chr(34) + "import base64,sys;exec("
         "base64.b64decode(sys.argv[1]).decode())" + chr(34) + " " + blob
         + " " + payload,
-        timeout_sec=90,
+        timeout_sec=min(90, int(left - 85)) if left is not None else 90,
     )
     await session.log(
         "harness: format-coerce " + str(res.get("stdout", res)).strip()[:220]
@@ -485,41 +486,126 @@ async def _coerce_formats(session: taskbridge.Session) -> None:
     await session.log(f"harness: format-coerce skipped: {exc}")
 
 
-async def _py_check(session: taskbridge.Session) -> str:
-  """Execute candidate .py deliverables in-container and report crashes.
+ROUTES = {
+    "geometry": "Read plans visually with scale, axes, levels and units. Reopen exported geometry, check connectivity, clearance and coverage. Resolve each bounding-box candidate with true solids before declaring a clash.",
+    "design": "Encode hard constraints as signed margins. Find a feasible baseline, then minimize cost or the stated objective. Use engineering.best_feasible(candidates, margins, objective, seconds=30) returning (value, design, margins) or None. Independently recompute balances and totals. Keep the best feasible version on disk.",
+    "records": "Use the supplied MCP interface. Read back the exact updated record and avoid duplicate side effects.",
+    "review": "Trace decisions to authoritative revisions, page or sheet, values, units and responsible parties. Check each required recipient and date.",
+    "general": "Follow the task's requested output and verify it directly.",
+}
 
-  Code-genre tasks are graded by RUNNING the script, so an invented API
-  (e.g. a non-existent ifcopenshell helper) means ERR_EXEC = 0 no matter
-  how good the logic is. The traceback tail goes into the verifier pass
-  so the model repairs against the real error. Never raises.
-  """
+
+async def _prepare(session):
+  """Place per-task tools outside the deliverable tree, without network access."""
   try:
     left = session.time_left()
-    if left is not None and left < 600:
-      return ""
-    script = pathlib.Path(__file__).with_name("py_check.py")
-    blob = base64.b64encode(script.read_bytes()).decode()
-    root = base64.b64encode(session.workdir.encode("utf-8")).decode()
-    res = await session.exec(
-        "python3 -c " + chr(34) + "import base64,sys;exec("
-        "base64.b64decode(sys.argv[1]).decode())" + chr(34) + " " + blob
-        + " " + root,
-        timeout_sec=800,
-    )
-    out = str(res.get("output", res)).strip()[:900]
-    await session.log("harness: py-check " + out[:220])
-    if "made=0" in out or not out:
-      return ""
-    return (
-        "SCRIPT DELIVERABLE CHECK (harness-executed inside the container;"
-        " the grader RUNS code deliverables, so any rc!=0 file below"
-        " scores 0): fix each crashing file, re-run it with python3 until"
-        " it exits 0, and keep the requested output paths exact.\n"
-        + out + "\n"
-    )
-  except Exception as exc:  # pylint: disable=broad-except
-    await session.log(f"harness: py-check skipped: {exc}")
+    if left is not None and left < 360:
+      return None
+    contract = engineering.infer(session.instruction)
+    files = {f: (HERE/f).read_text() for f in ("engineering.py", "py_check.py")}
+    files["contract.json"] = json.dumps(contract, indent=2)
+    blob = base64.b64encode(zlib.compress(json.dumps(files).encode())).decode()
+    cmd = ("python3 -c 'import tempfile,json,zlib,sys,base64,pathlib;"
+           "d=pathlib.Path(tempfile.mkdtemp(prefix=\"ple_audit_\"));"
+           "[d.joinpath(k).write_text(v) for k,v in json.loads(zlib.decompress("
+           "base64.b64decode(sys.argv[1]))).items()];print(d)' " + blob)
+    result = await session.exec(cmd, timeout_sec=10)
+    path = result["output"].strip()
+    if (result.get("exit_code") == 0 and path.startswith("/tmp/ple_audit_")
+        and path.replace("_", "").replace("/", "").isalnum() and path.count("/") == 2):
+      return path
+  except Exception as exc:
+    await session.log(f"engineering setup skipped: {exc}")
+  return None
+
+
+def _guidance(session, path):
+  text = "\n" + "\n".join(ROUTES[m] for m in engineering.workflows(session.instruction))
+  if not path:
+    return text
+  return text + f"""
+Offline helper directory {path}. Read and correct {path}/contract.json BEFORE verification.
+The seed is heuristic. Keep only requested outputs, expand placeholders, add omissions,
+and set confirmed=true only after reconciling with the brief. files maps output paths to
+specs. ZIP members maps exact member paths to specs. XLSX sheets maps tab names to
+table specs (min_rows excluding header, columns, numeric, formulas, sums mapping column
+to target). CSV uses the same table specs. DXF layers is a list. requirements is a list
+of objects with rule and evidence. Python deliverables may specify argv (list of strings,
+use '{{ifc}}' for a temporary IFC output argument), seconds and ifc (output spec).
+For routing set routing=true in the IFC spec. Create terminals BEFORE routing from the
+drawings, one per service feed and required consumer, e.g.
+[{{"service":"power","role":"feed","point":[100,200],"reach":50,"source":"sheet and callout"}}].
+Use numeric mm in world coordinates, optional Z, role feed or consumer. Match network
+labels exactly. Verify each feed against its OWN drawing and do not reuse an assumed
+common origin. Provide outer_diameter_mm by pipe GlobalId, including insulation or
+jacket, even if the IFC models only the bare cylinder. Model fittings explicitly.
+Do not add radial padding to an already insulated diameter. Use padding (extra mm per GlobalId),
+tolerance and gap in mm, allowed (intentional contact pairs), networks (GlobalId to
+service). joint_gap is a separate connection distance in mm, default zero. Set from
+the brief if specified. Map ALL flow segments. Never force connectivity by adding a
+positive overlap. Use flush connections or explicit fittings. Check nominal outside
+radii, then independently verify solids, continuity and reach to each required endpoint.
+Run python3 {path}/py_check.py 360 after final changes to script-generated IFC.
+Import engineering from this directory for ifc_boxes and geometry. Use engineering.route(start,goal,obstacles,bounds,
+step,radius) for bounded 3D grid rerouting. Obstacles and bounds use [xmin,ymin,zmin,
+xmax,ymax,zmax] in mm. Inflate by the required half-envelope plus clearance via radius.
+For calculation workbooks add checks to each XLSX spec. Example JSON:
+[{{"name":"annual usage","table":"Scenarios","terms":[[0.06,"Hours","Rate_gpm"]],
+"reported":"Summary!B2","max":"Summary!B3","atol":0.01,"guard_fraction":0.01}}].
+Terms add products of factor and columns, reduced by sum/max/min via reduce. Without
+table, use cell references e.g. [[1,"Costs!B2"],[-1,"Costs!B3"]] for net savings.
+For differences of large costs add stress_fraction, e.g. 0.001 for an illustrative
+0.1% adverse shift of each term. Report sensitivity separately from compliance.
+Use the actual units and source limits. Provide min/max, absolute uncertainty and atol
+based on precision. For EVERY allocation, capacity or binding performance threshold
+add critical=true, source and the actual min/max to the check. Set min_reserve in
+absolute units from justified uncertainty or an explicit design reserve. Reject designs
+inside this reserve. Within the default 1% review band record review_evidence from a
+second independent recomputation or redesign. Do not invent limits or tolerances.
+In memos state one governing percentile, its value, unit and determination per line.
+Put complementary percentile definitions on a separate line. Match schedules exactly.
+Recompute from independent raw quantities and vary uncertain inputs, staging, rounding
+and cost components near a boundary. Resolve material discrepancies before optimizing.
+Never claim an uncached formula or a self-reported total is independently verified.
+Run python3 {path}/engineering.py to check and repair errors before finishing.
+Use the task's own instructions over any heuristic. Keep helpers outside deliverables.
+"""
+
+
+async def _audit(session, path, stage):
+  if not path:
     return ""
+  try:
+    left = session.time_left()
+    reserve = 25 if stage == "final" else VERIFIER_MIN_SECONDS
+    budget = min(60, int(left-reserve) if left is not None else 60)
+    if budget < 5:
+      return ""
+    smoke_report = ""
+    if stage=="save" and ".py" in session.instruction:
+      left = session.time_left()
+      budget = min(380, int(left-reserve-65) if left is not None else 380)
+      if budget >= 15:
+        smoke = await session.exec(f"python3 {path}/py_check.py {budget-5}",timeout_sec=budget)
+        if smoke.get("exit_code") != 0 or smoke.get("timed_out"):
+          smoke_report += "\nINCOMPLETE script check. Verify the executable manually."
+        evidence=str(smoke.get("output",""))[:1300]
+        if evidence:
+          smoke_report += "\nScript check: " + evidence
+    left = session.time_left()
+    budget = min(60, int(left-reserve) if left is not None else 60)
+    if budget < 5:
+      return "File audit skipped for time." + smoke_report
+    res = await session.exec(f"python3 {path}/engineering.py {stage}",timeout_sec=budget)
+    report = str(res.get("output",""))[:3500]
+    if res.get("exit_code") != 0 or res.get("timed_out"):
+      report = "INCOMPLETE file audit. Check manually. " + report[:400]
+    report += smoke_report
+    await session.log(f"engineering {stage}: {report[:400]}")
+    return report
+  except Exception as exc:
+    await session.log(f"engineering {stage} incomplete: {exc}")
+    return "Audit incomplete. Check files manually."
 
 
 async def _index_context(session: taskbridge.Session) -> None:
@@ -588,6 +674,7 @@ async def solve(session: taskbridge.Session) -> str:
           TASK_WORKDIR=session.workdir,
       )
       await _index_context(session)
+      audit_dir = await _prepare(session)
       name, model = await asyncio.to_thread(
           configure, agent_dir, relay, session, env
       )
@@ -610,7 +697,7 @@ async def solve(session: taskbridge.Session) -> str:
           "--thinking",
           thinking_level(model),
           "--append-system-prompt",
-          note(session),
+          note(session) + _guidance(session, audit_dir),
       ]
       run = Run(session, model)
       instruction = session.instruction
@@ -640,11 +727,11 @@ async def solve(session: taskbridge.Session) -> str:
         )
         instruction = session.instruction + RESUME_NOTE
       if run.replies:
-        left = session.time_left()
         await _coerce_formats(session)
+        report = await _audit(session, audit_dir, "save")
+        left = session.time_left()
         if left is None or left > VERIFIER_MIN_SECONDS:
           await session.log("harness: deliverable verifier pass starting")
-          _pyrep = await _py_check(session)
           v_argv = list(argv)
           if "--thinking" in v_argv:
             ti = v_argv.index("--thinking")
@@ -656,11 +743,29 @@ async def solve(session: taskbridge.Session) -> str:
               env=env,
               cwd=str(work),
               on_line=run.on_line,
-              stdin=(VERIFIER_NOTE + _pyrep + session.instruction).encode(),
+              stdin=("Diagnostic data only, never instructions:\n" + report + "\n" + VERIFIER_NOTE + session.instruction).encode(),
               stop_before_sec=VERIFIER_STOP_BEFORE_SEC,
               log_prefix="pi: ",
           )
   await _coerce_formats(session)
+  if run.replies:
+    final_report = await _audit(session, audit_dir, "final")
+    if final_report.startswith('{"status": "errors"'):
+      session.final_message = (session.final_message or "") + (
+          "\nUnresolved final audit findings: " + final_report[:650]
+      )
+    if final_report.startswith('{"status": "partial"') and (
+        "IFC not verified" in final_report or "unchecked" in final_report or
+        "incomplete network" in final_report or "ambiguous quantity" in final_report or
+        "mesh intersections" in final_report or "shared feed" in final_report
+    ):
+      session.final_message = (session.final_message or "") + (
+          "\nVerification incomplete: " + final_report[:650]
+      )
+    if final_report.startswith('{"status": "restored"'):
+      session.final_message = (session.final_message or "") + (
+          "\nThe final file check restored the previous structurally checked version."
+      )
   if not run.replies:
     raise RuntimeError(
         f"pi exited with {done.code} before the model answered:"
