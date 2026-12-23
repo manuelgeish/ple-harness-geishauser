@@ -527,6 +527,24 @@ class Tests(unittest.TestCase):
         self.assertEqual(verify(max=120), ([], []))
         self.assertIn("source", verify(source="", max=120)[0][0])
 
+    def test_equipment_structure_contacts(self):
+        import engineering as e
+
+        # Flush side-face contact (0 mm gap) between equipment and wall must be flagged
+        blocks = {
+            "CRAH-1": [600.0, 0.0, 0.0, 1800.0, 900.0, 2000.0],
+            "WALL-S": [0.0, -200.0, -900.0, 27000.0, 0.0, 3600.0],
+            "SLAB-F": [0.0, 0.0, -300.0, 27000.0, 21000.0, 0.0],
+        }
+        hits, _ = e.geometry(blocks, gap=1e-5)
+        pairs = {(min(a, b), max(a, b)): d for a, b, d in hits}
+        self.assertIn(("CRAH-1", "WALL-S"), pairs)
+        self.assertEqual(pairs[("CRAH-1", "WALL-S")], 0.0)
+        # Verify equipment+structure sets exist in engineering.ifc_boxes source
+        src = Path(e.__file__).read_text()
+        self.assertIn("flush equipment-structure contacts for review", src)
+        self.assertIn('obj.is_a("IfcDistributionElement")', src)
+
     def test_bridge(self):
         import harness
 

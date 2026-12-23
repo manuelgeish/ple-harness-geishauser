@@ -346,7 +346,7 @@ def outer_pipes(model, pipes, spec, errors, warnings):
 
 
 def mesh_pairs(model, tolerance):
-    """Check represented routes against all solids, including proxies and supports."""
+    """Check routes, distribution equipment and proxies against all solids."""
     from ifcopenshell import geom
 
     elements = [
@@ -354,12 +354,16 @@ def mesh_pairs(model, tolerance):
         for obj in model.by_type("IfcElement")
         if obj.Representation and not obj.is_a("IfcOpeningElement")
     ]
-    routes = [
+    subjects = [
         obj
         for obj in elements
-        if obj.is_a("IfcFlowSegment") or obj.is_a("IfcFlowFitting")
+        if (
+            obj.is_a("IfcDistributionElement")
+            or obj.is_a("IfcFurniture")
+            or obj.is_a("IfcBuildingElementProxy")
+        )
     ]
-    if not routes or len(elements) < 2:
+    if not subjects or len(elements) < 2:
         return []
     settings = geom.settings()
     settings.set(settings.USE_WORLD_COORDS, True)
@@ -376,12 +380,12 @@ def mesh_pairs(model, tolerance):
         (
             "intersection",
             tree.clash_intersection_many(
-                routes, elements, tolerance=tolerance / 1000, check_all=True
+                subjects, elements, tolerance=tolerance / 1000, check_all=True
             ),
         ),
         (
             "collision",
-            tree.clash_collision_many(routes, elements, allow_touching=False),
+            tree.clash_collision_many(subjects, elements, allow_touching=False),
         ),
     ):
         for c in results:
@@ -688,6 +692,8 @@ def ifc_boxes(path, padding=None, *, routing_info=None):
     if routing_info is not None:
         routing_info["blocks"] = {}
         routing_info["proxies"] = set()
+        routing_info["equipment"] = set()
+        routing_info["structure"] = set()
         routing_info["pipes"] = pipe_axes(model, {}, routing_info["warnings"])
         spec = routing_info.get("spec", {"padding": padding or {}})
         check_inventory(model, spec, routing_info.setdefault("errors", []))
@@ -754,6 +760,18 @@ def ifc_boxes(path, padding=None, *, routing_info=None):
                         ]
                         if obj.is_a("IfcBuildingElementProxy"):
                             routing_info["proxies"].add(key)
+                        elif obj.is_a("IfcDistributionElement") and not (
+                            obj.is_a("IfcFlowSegment") or obj.is_a("IfcFlowFitting")
+                        ):
+                            routing_info["equipment"].add(key)
+                        elif obj.is_a("IfcFurniture"):
+                            routing_info["equipment"].add(key)
+                        elif (
+                            obj.is_a("IfcWall")
+                            or obj.is_a("IfcColumn")
+                            or obj.is_a("IfcBeam")
+                        ):
+                            routing_info["structure"].add(key)
         except (RuntimeError, ValueError):
             skipped.append(key)
     return boxes, skipped
@@ -1137,14 +1155,32 @@ def inspect_file(name, data, spec, errors, warnings, depth=0):
                 )
             blocks = info["blocks"]
             block_hits, _ = geometry(blocks, gap=1e-5)
-            overlaps, contacts = [], []
+            equipment = info.get("equipment", set())
+            structure = info.get("structure", set())
+            overlaps, contacts, equip_contacts = [], [], []
             for a, b, depth in block_hits:
-                if a not in info["routes"] and b not in info["routes"]:
+                is_route = a in info["routes"] or b in info["routes"]
+                is_equip = a in equipment or b in equipment
+                is_equip_struct = (
+                    (a in equipment and b in structure)
+                    or (b in equipment and a in structure)
+                )
+                if not is_route and not is_equip:
                     continue
                 if depth > 0:
-                    overlaps.append((a, b, depth))
-                elif a in info["proxies"] or b in info["proxies"]:
+                    if is_route or is_equip_struct or (a in equipment and b in equipment):
+                        overlaps.append((a, b, depth))
+                elif is_route and (a in info["proxies"] or b in info["proxies"]):
                     contacts.append((a, b))
+                elif is_equip_struct:
+                    ba, bb = blocks[a], blocks[b]
+                    # Count only side/vertical face contacts (positive extent on 2+ axes)
+                    pos = sum(
+                        min(ba[i + 3], bb[i + 3]) - max(ba[i], bb[i]) > 1e-5
+                        for i in range(3)
+                    )
+                    if pos >= 2:
+                        equip_contacts.append((a, b))
             if overlaps:
                 errors.append(
                     f"{name} solid box intrusions (mm) {len(overlaps)} {overlaps[:5]}"
@@ -1152,6 +1188,10 @@ def inspect_file(name, data, spec, errors, warnings, depth=0):
             if contacts:
                 warnings.append(
                     f"{name} flush proxy contacts for review {len(contacts)} {contacts[:5]}"
+                )
+            if equip_contacts:
+                warnings.append(
+                    f"{name} flush equipment-structure contacts for review {len(equip_contacts)} {equip_contacts[:5]}"
                 )
             components = {}
             pairs, groups = geometry(
