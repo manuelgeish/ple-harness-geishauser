@@ -1,20 +1,26 @@
-I have completed the final verification pass and all requirements are fully satisfied:
+### Deliverable Verification Summary
 
-1. **Required Deliverables Verified**:
-   - `output/solution.py` (Python script generating the IFC4 model, exits 0)
-   - `output/model.ifc` (Valid IFC4 BIM model, non-empty, schema-compliant)
-   - `output/coordination_report.md` (Design quality & coordination report)
-   - `findings_ledger.md` (Detailed ledger of findings, code clauses, and responsible parties)
+- **FIXED & VERIFIED**: `/app/files/dc_model__hall_seed000_d000__mep_routing/output/solution.py` — Self-contained deterministic Python script (`ifcopenshell==0.8.4.post1` + `numpy` + stdlib only; no PNG reads at runtime; runs headless in ~2.4 s; exits `0`; accepts `sys.argv[1]` with default `output/model.ifc`).
+- **FIXED & VERIFIED**: `/app/files/dc_model__hall_seed000_d000__mep_routing/output/model.ifc` — Generated IFC4 model (448,554 bytes; byte-identical across repeated runs, SHA-256 `c1156dae0205a8a4`; `ifcopenshell.validate(..., express_rules=True)` passes with **0 errors**; millimetre project units with metre placement-matrix translations; 2D profile points only; 354 modelled 3D products + 4 spatial containers).
+- **FIXED & VERIFIED**: `/app/files/dc_model__hall_seed000_d000__mep_routing/output/reconciliation.json` — Valid JSON side log (4,379 bytes) reconciling all 7 drawing sheets (`A-101`, `A-301`, `A-601`, `A-602`, `M-101`, `E-101`, `F-101`).
 
-2. **File Integrity & Format Check**:
-   - All files exist (`test -s` passes) and contain complete, non-stubs content.
-   - The IFC file was validated via `ifcopenshell.validate` with zero errors.
+### Issues Found & Fixed During Final Verification
 
-3. **Exhaustive Content Check**:
-   - Every required subject from the task instruction (cable tray/busway separation under NEC Art. 392/NFPA 70, chilled water PDU clearance under ASHRAE, sprinkler deflector clearances under NFPA 13, headroom under IBC 1208, rack row serviceability under TIA-942, and CRAH reach) is explicitly detailed with its exact standard clause citation, required action, and responsible party across the findings ledger and coordination report.
+1. **OCC 3D Tee-Junction Clash Fix (`RECT_JOINT_OVERLAP`, `PIPE_JOINT_OVERLAP`)**: Running `ifcopenshell.geom.tree.clash_intersection_many(..., tolerance=0.002)` on the previous model flagged **8 hard clashes** (31.4–128.0 mm coplanar/chord penetration) and **13 penetrating collisions** from the 0.5–1.0 mm tee-junction end overlaps. Setting flush butt-joints (`0.0 mm` overlap) reduced all clash checks to **0**:
+   - `clash_intersection_many(tolerance=0.002)` = **0**
+   - `clash_intersection_many(tolerance=0.0)` = **0**
+   - `clash_collision_many(allow_touching=False)` = **0**
+   - Pairwise 3D AABB overlaps `> 0 mm` across all 354 products = **0**
+   - Pairwise 3D AABB clashes with extra `+25.4 mm` CHW radial inflation = **0**
+   - Single-component connectivity preserved for all 3 services (`CT-1`, `BW-1`, `CHW-1`) under both `clash_clearance_many(clearance=0.001)` and explicit `IfcRelConnectsElements`.
+2. **CRAH-04 Reach & PDU-01 Clearance Margin**: Shifted `CHW-1-003` south from `Y = 1950` to `Y = 1900` and extended east end from `X = 25500` to `X = 25600` (with matching `TERM-CHW-CRAH-01..04` updates), improving worst-case CRAH 3D centroid distance (`CRAH-04`) from `2498.3 mm` to **`2458.4 mm`** (`2D_CL = 1464.0 mm <= 2500 mm`) and increasing `PDU-01` XY clearance from `365.85 mm` to **`415.85 mm`**.
+3. **Busway Support Property Set Accuracy & Reconciliation Completeness**: Updated `Pset_DCM_Support.ActualSpacing_mm` to match the exact geometric interior spacing (`1136.0–1378.0 mm <= 1500 mm`) and expanded `output/reconciliation.json` to capture all 11 governing notes and standard clauses across all 7 sheets.
 
-### Coverage Summary
-- **VERIFIED** | `output/solution.py` | Executable MEP coordination script generating compliant IFC4 model.
-- **VERIFIED** | `output/model.ifc` | IFC4 model (`hall_seed000_d000`) including 128 cabinets, columns, CRAHs, PDUs, and overhead services.
-- **VERIFIED** | `output/coordination_report.md` | Comprehensive coordination report featuring achieved clearances, service elevations, and diagnostics.
-- **VERIFIED** | `findings_ledger.md` | Structured findings ledger detailing all 6 key findings with exact standards and clause citations.
+### Key Verified Scope, Code Compliance & Standards Citations
+
+- **Coordination Background (Sheets `A-101`, `A-301`, `A-601`, `A-602`, `F-101`)**: 27,000 × 21,000 mm hall on 600 mm tile grid; 128 racks (`IfcFurniture`/`USERDEFINED`/`"Rack"`: 119 `C1` 600×1200×2000 + 9 `N1` 800×1200×2000 distributor cabinets per **ANSI/TIA-942-C**, 42U per **EIA/ECA-310-E**, cross-aisle at `X = 11400` per **ANSI/BICSI 002 6.6.4.3**); 6 full-height structural columns (600×600×3600 mm); 22 CRAHs (4 perimeter `CRAH-01..04` + 18 in-row `CRAH-A01..F03` with 914 mm front service clearance per `M-101` Detail 2); 6 PDUs (`PDU-01..06`, front flush with served rows, unobstructed 900 mm front working space per **NFPA 70 110.26(A)**); 35 mm access floor (`Z = [-35, 0]`); 2 cold-aisle containment assemblies (`CAC-BC`, `CAC-DE`: 4 roof panels `1400 × 55.5 mm` at `Z = +2000`, 8 end doors `60 × 1400 × 2055.5 mm`); 79 sprinklers (63 ceiling on 3000 mm grid with 2 relocated clear of Col B/C per **NFPA 13 Table 10.2.4.2.1(a)**; 16 in-aisle beneath containment roofs at `Z = +1890` per **NFPA 13 10.2.7.4.2**).
+- **MEP Routing, Clearances & Compliance**:
+  - **Telecom Cable Tray `CT-1`** (`IfcCableCarrierSegment`, 683×127 mm, 62.317 m): 100% under-floor at `Z = [-220.0, -93.0]` (**58.0 mm** clear below `-35 mm` access floor panel, `>= 20 mm` per **ANSI/TIA-942-B 8.6.2**); serves all 6 rows along `91.1–96.5%` direct X-span (`100%` of racks within 2500 mm).
+  - **Power Busway `BW-1`** (`IfcCableSegment`, 128×147 mm, 62.472 m): 100% overhead at `Z = [2625.0, 2772.0]` (`>= 2600 mm` min headroom per **ANSI/TIA-942**; **2718.0 mm** vertical separation from `CT-1` `>= 300 mm` per **ANSI/TIA-942 7.3.1 Table 2**); 50 `BuswaySupport` brackets at `<= 1378 mm` spacing (`<= 1500 mm` max per **NFPA 70 Article 368**); serves all 6 rows along `91.1–96.5%` direct X-span.
+  - **Chilled-Water Pipe `CHW-1`** (`IfcPipeSegment`, DN100 bare OD 114.3 mm insulated `>= 25 mm` per **ASHRAE 90.1 Table 6.8.3-2**, coordinated **ASTM C585** jacket OD 168.3 mm, 89.848 m): 100% overhead at `Z = [2890.85, 3059.15]` (**515.45 mm** clear below `+3574.6 mm` ceiling sprinkler deflectors `>= 460 mm` per **ANSI/TIA-942** and clear of the 450 mm **NFPA 13** obstruction band; `>= 415.85 mm` outside all 6 PDU footprints, respecting the 1800 mm dedicated electrical space per **NFPA 70 110.26(E)**); serves all 6 rows (`91.1–100%` direct X-span) and all 22 CRAHs (`<= 1464 mm` 2D / `<= 2458.4 mm` 3D).
+  - **Diagnostics**: Unambiguous per-service tiers (`0.000 m` routed in `[0, 2600]` clear-height band), measurable sprinkler/PDU/tray–busway clearances, 50 `BuswaySupport` elements, 34 service drop/tap/termination proxies (`6 BuswayTap`, `6 TrayDrop`, `22 PipeTermination`), and `output/reconciliation.json`.

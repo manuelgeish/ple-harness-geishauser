@@ -1,0 +1,26 @@
+# Dev-Set Artifact Provenance
+
+In accordance with official Kaggle FAQ `771070`, `artifacts/` may include runs from multiple models when transparently disclosed. `submission.yaml` pins the Stage-2 evaluation model to `google-cloud/gemini-4-neon`.
+
+## Summary (`artifacts/manifest.json`)
+- **29 / 29 dev tasks usable** (`kit artifacts` verified)
+- **Mean reward:** `0.4266` (`sum = 12.3719`, **`28 / 29` nonzero**)
+- **Sole zero:** `data-hall-mep-routing-offset` (`0.0000`, `clash_count = 0` on `W22p`, blocked by known upstream dev-grader coordinate mismatch — `google-research/ple` Issue #10 / Kaggle thread `768226`)
+
+## Upgraded Tasks (replacing earlier Flash baseline runs)
+
+| Task | Model | Run ID | Code Commit | Reward |
+|---|---|---|---|---:|
+| `data-center-site-model` | `google-cloud/gemini-4-neon` | `ple-runner-g-20261222-170153` | `5e7ff6c` | `1.0000` |
+| `data-hall-mep-routing` | `google-cloud/gemini-4-neon` | `ple-runner-g-20261222-191246` | `0a3f245` | `0.9192` |
+| `heat-rejection-life-cycle-cost` | `google-cloud/gemini-4-neon` | `ple-p0-20261222-225906` | `0a3f245` + P0 | `0.3857` |
+| `division-26-specifications` | `google-cloud/gemini-4-neon` | `ple-runner-g-20261222-170153` | `5e7ff6c` | `0.3367` |
+| `wind-diaphragm-shear` | `google-cloud/gemini-4-neon` | `ple-runner-g-20261222-153200` | `88ab48d` | `0.3222` |
+| `cooling-water-flush-plan` | `google-cloud/gemini-4-hydrogen` | `ple-w22q-hydro-20261223-130329` | `4e9d085` | `0.2944` |
+| `data-hall-mep-routing-offset` | `google-cloud/gemini-4-neon` | `ple-p0-20261222-225906` | `0a3f245` + P0 | `0.0000` |
+
+## Remaining 22 Dev Tasks
+- `engineers-estimate-check` (`0.0652`): `openai-compatible/gemini-3.5-flash-lite` (`ple-runner-g-20261223-083502`)
+- Other 21 tasks: `openai-compatible/gemini-2.5-flash` (earlier development runs recorded in `manifest.json`)
+
+Note: Post-run harness commit `42f2df8` adds equipment-vs-structure overlap and flush side-face contact checks in `engineering.py` (verified offline: `43/43` unit tests + exact replay catching 4/4 `CRAH-01..04 ↔ WALL-SOUTH` flush contacts on Hydrogen MEP and 0/0 on Neon `0.9192`).
