@@ -219,8 +219,8 @@ NOTE = (
     " deliverable (.docx: unzip -t + python-docx; .xlsx: openpyxl.load_workbook;"
     " .zip: zipfile.testzip(); .ifc: ifcopenshell.open(); .py: python3 script)"
     " and never replace a working deliverable with a stub.\n"
-    "9. SPATIAL / 3D / MEP / IFC ROUTING: hard clashes and clearance"
-    " violations zero the score (a valid IFC alone is NOT enough). Never"
+    "9. SPATIAL / 3D / MEP / IFC ROUTING: distinguish hard failures"
+    " from graded clearance penalties as stated in the brief (a valid IFC alone is NOT enough). Never"
     " check only bare nominal sizes - write and run an independent pairwise"
     " 3D AABB/clearance check using the FULL coordinated outer envelope"
     " (including insulation/jacket thickness, hangers, fittings, bends, and"
@@ -301,10 +301,18 @@ def note(session: taskbridge.Session) -> str:
     `NOTE` for the task's workdir, plus `TIME_NOTE` when the task has a limit.
   """
   left = session.time_left()
-  text = NOTE.format(workdir=session.workdir)
+  modes = engineering.workflows(session.instruction)
+  text = NOTE
+  if not {"records","review"}.intersection(modes):
+    text = text[:text.index("3. DOCUMENT")] + text[text.index("4. DELIVER"):]
+  if "geometry" not in modes:
+    text = text[:text.index("9. SPATIAL")] + text[text.index("10. CONTEXT"):]
+  if ".zip" not in session.instruction.lower():
+    text = text[:text.index("7. ZIP")] + text[text.index("8. VALIDATE"):]
+  text = text.format(workdir=session.workdir)
   if left is None:
     return text
-  return text + TIME_NOTE.format(minutes=int(left // 60))
+  return text + TIME_NOTE.format(minutes=max(0,int((left-STOP_BEFORE_SEC)//60)))
 
 
 def provider() -> tuple[str, dict[str, Any]]:
@@ -504,6 +512,7 @@ async def _prepare(session):
     contract = engineering.infer(session.instruction)
     files = {f: (HERE/f).read_text() for f in ("engineering.py", "py_check.py", "routing.py")}
     files["contract.json"] = json.dumps(contract, indent=2)
+    files["required-ifc.json"] = json.dumps({n:s["ifc"] for n,s in contract["files"].items() if "ifc" in s})
     blob = base64.b64encode(zlib.compress(json.dumps(files).encode())).decode()
     cmd = ("python3 -c 'import tempfile,json,zlib,sys,base64,pathlib;"
            "d=pathlib.Path(tempfile.mkdtemp(prefix=\"ple_audit_\"));"
@@ -523,7 +532,8 @@ def _guidance(session, path):
   text = "\n" + "\n".join(ROUTES[m] for m in engineering.workflows(session.instruction))
   if not path:
     return text
-  if "geometry" in engineering.workflows(session.instruction):
+  spatial = any(k in session.instruction.lower() for k in ("ifc", "mep routing", "clash-free"))
+  if spatial:
     text += """
 For service routing use the temporary routing.py at design time. Derive feeds, rows
 and consumer_counts (service to count) from sheets before planning. For rows set
@@ -533,16 +543,32 @@ Use clearances=[{"services":["a","b"],"stack":100,"separation":50}] where specif
 Compare routing.plan(rows,feed_xy,spines,levels,width,height=depth,shifts=offsets,
 obstacles=boxes,consumers=[(point,reach)],bounds=box) for each service, with X rows,
 alternative trunks near entry, center and far side, approved tiers and small repairs.
-Use routing.coordinate(service_to_plan_kwargs,clearances) to combine allowed tiers.
+Before routing, transcribe an independent ifc.inventory from drawings: source, services
+(list), feeds (service to drawing XY), row_count, consumer_counts and elements
+(list of {"class":"IfcFurniture","where":{"ObjectType":"Rack"},"count":N,
+"psets":{"Pset_name":["field"]}}). Add notes [{name,sources:{sheet:value},resolution}]
+for contradictory numeric requirements. Check the original sheets independently.
+If require_inventory, pin inventory, rows, consumer_counts, terminals and clearances
+with python3 <helper-directory>/engineering.py freeze BEFORE designing, once only.
+Reuse drawing-inventory.json on resume. Networks and segment IDs come later.
+Use routing.coordinate(service_to_plan_kwargs,clearances,review=penalty_function)
+with nonnegative penalty tuple before length. Try profiles with entry_shift within
+entry_reach, offsets per sorted header, spans per header and return_x for folded
+two-header layouts. Generate profiles with routing.corridor_profiles(rows,lateral,
+entry_reach=allowed,returns=opposite_spines). Use lateral = half the sum of both
+half-widths and required gap plus reserve. Nest paths if vertical separation cannot fit.
+Keep feeds at the drawing coordinates in the audit. Use only justified offsets.
+Check source inventory and EXPRESS validation on the final deterministic IFC.
 Use routing.jacket, segment, branch and repair_joint for flush outer cutbacks.
 Check fittings, supports and all required outlets separately. Resolve every mesh hit
 and verify connected coverage on reopened IFC. Keep deliverables self-contained.
 """
-  return text + f"""
+  guide = f"""
 Offline helper directory {path}. Read and correct {path}/contract.json BEFORE verification.
 The seed is heuristic. Keep only requested outputs, expand placeholders, add omissions,
 and set confirmed=true only after reconciling with the brief. files maps output paths to
-specs. ZIP members maps exact member paths to specs. XLSX sheets maps tab names to
+specs. ZIP members maps exact member paths to specs. Reconcile exact (no extras),
+one_of (alternative lists) and groups (glob to required count from source). XLSX sheets maps tab names to
 table specs (min_rows excluding header, columns, numeric, formulas, sums mapping column
 to target). CSV uses the same table specs. DXF layers is a list. requirements is a list
 of objects with rule and evidence. Python deliverables may specify argv (list of strings,
@@ -587,6 +613,13 @@ Use the task's own instructions over any heuristic. Keep helpers outside deliver
 """
 
 
+  if not spatial:
+    guide = guide[:guide.index("For routing set")] + guide[guide.index("For calculation workbooks"):]
+  if "xlsx" not in session.instruction.lower() and "workbook" not in session.instruction.lower():
+    guide = guide[:guide.index("For calculation workbooks")] + guide[guide.index("In memos state"):]
+  return text + guide
+
+
 async def _audit(session, path, stage):
   if not path:
     return ""
@@ -597,11 +630,11 @@ async def _audit(session, path, stage):
     if budget < 5:
       return ""
     smoke_report = ""
-    if stage=="save" and ".py" in session.instruction:
+    if stage in ("save","final") and ".py" in session.instruction:
       left = session.time_left()
-      budget = min(380, int(left-reserve-65) if left is not None else 380)
+      budget = min(380, int(left-reserve-15) if left is not None else 380)
       if budget >= 15:
-        smoke = await session.exec(f"python3 {path}/py_check.py {budget-5}",timeout_sec=budget)
+        smoke = await session.exec(f"python3 {path}/py_check.py {budget-5} {stage}",timeout_sec=budget)
         if smoke.get("exit_code") != 0 or smoke.get("timed_out"):
           smoke_report += "\nINCOMPLETE script check. Verify the executable manually."
         evidence=str(smoke.get("output",""))[:1300]
@@ -765,6 +798,8 @@ async def solve(session: taskbridge.Session) -> str:
   await _coerce_formats(session)
   if run.replies:
     final_report = await _audit(session, audit_dir, "final")
+    if final_report.startswith('{"status": "unchecked"') or not final_report.startswith('{"status":'):
+      session.final_message = (session.final_message or "") + "\nFinal audit incomplete. " + final_report[:300]
     if final_report.startswith('{"status": "errors"'):
       session.final_message = (session.final_message or "") + (
           "\nUnresolved final audit findings: " + final_report[:650]

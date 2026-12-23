@@ -43,3 +43,17 @@ Avoid multiple percentiles immediately before one temperature in a memo. Put the
 ## Verification
 
 Run the offline suite from the repository root with `python -B -m unittest discover -s tests`. The bridge test uses the harness WebSocket dependency. Full fixture coverage uses NumPy, IfcOpenShell, ezdxf and openpyxl. The suite needs no model access.
+
+## Routing and file verification update
+
+For a scripted routing output with require_inventory, fill in ifc.inventory independently from drawings. Include source, services (list), feeds (service to source XY), row_count, consumer_counts and elements. Each element rule specifies class and count, optional where mapping of IFC attributes to values, and optional psets mapping group names to required property names. For conflicting notes supply notes with name, sources mapping sheet to numeric value, optional tolerance and documented resolution. Review each source before running the following once in the helper directory using the task working directory as cwd.
+
+```sh
+python3 "$helper/engineering.py" freeze
+```
+
+This saves the source inventory, rows, consumer_counts, terminals and clearances alongside the contract. Keep these fields constant and add actual network GlobalIds afterward. If transcription was wrong, preserve the old drawing-inventory.json as a dated revision and document the correction before freezing again. The tool checks transcriptions and cannot read plan symbols by itself. For validate_ifc the checks include millimetre IFC4, EXPRESS rules, unique root IDs, spatial aggregates and a second export under a different hash seed. The STEP DATA comparison is strict and can flag harmless serialization changes. The script test uses the same working directory as the task. Avoid side effects. An unchanged script and spec reuse the current receipt. A changed IFC script with final time available receives a bounded recheck. For the same confirmed contract a saved checked script can be restored on final errors or a missing receipt. Contracts with changed specifications require fresh review.
+
+For orthogonal services add profiles to plan or the per-service arguments of coordinate. Each profile may contain offsets and spans aligned to the sorted headers, entry_shift within documented entry_reach, and return_x for a second trunk joining two headers. Reverse the folded direction with reverse=true. Specify source feeds separately from any permitted lateral offset. Use corridor_profiles(rows,lateral,entry_reach=allowed,returns=opposite_spines) for automatic alternatives. An offset on each of two paths of opposite sign can provide the necessary horizontal clearance. Check all segment pairs. The search samples across the input product, then expands complete combinations by length up to the work and time budgets. An optional review(layout) returns a fixed-length tuple of nonnegative penalties, lowest first, ahead of length. Use non-finite penalties for rejection. Length refers to cutback runs and excludes physical fitting lengths.
+
+ZIP specs support exact=true, one_of (lists of mutually exclusive alternative members) and groups (member glob to count). Replace inferred null counts with counts from source documents. Reconcile heuristic sheet names and columns with the actual template. Run all offline checks using python -B -m unittest discover -s tests.

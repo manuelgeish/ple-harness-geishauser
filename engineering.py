@@ -36,6 +36,7 @@ def workflows(text):
 
 def infer(text):
     """Conservative seed. The worker reconciles it with the full instruction."""
+    text = re.sub(r"(?m)^#{1,6}\s+(?=\d+\.)", "", text.replace("**", ""))
     files = {}
     paths = re.findall(
         r"(?i)(?:write|save|produce|return|deliver|submit|output|as|to|at)\s+"
@@ -58,7 +59,12 @@ def infer(text):
         files[script[1]] = {
             "argv": ["{ifc}"],
             "seconds": int(limit[1]) if limit else 120,
-            "ifc": {"routing": True},
+            "ifc": {
+                "routing": True,
+                "require_rows": bool(re.search(r"(?i)every (?:rack )?row", text)),
+                "validate_ifc": "express_rules" in text,
+                "require_inventory": "express_rules" in text,
+            },
         }
     elif archives:
         for path in dict.fromkeys(archives):
@@ -86,6 +92,40 @@ def infer(text):
                     for v in re.findall(r"\b([A-Z])\s+(?:in|∈)\s*\{", text)
                 ):
                     members.setdefault(name, {})
+            package = next(iter(files.values()))
+            for member in re.findall(
+                r"(?m)^\|\s*`([\w./-]+\.(?:" + EXT + r"))`\s*\|", text
+            ):
+                members.setdefault(member, {})
+            for member in re.findall(r"(?i)containing\s+`([\w./-]+\.xlsx)`", text):
+                members.setdefault(member, {})
+            for base, first, second, third in re.findall(
+                r"`([\w/-]+)(\.\w+)`,\s*`(\.\w+)` or `(\.\w+)`", text
+            ):
+                package.setdefault("one_of", []).append(
+                    [base + ext for ext in (first, second, third)]
+                )
+            for folder, ext in re.findall(r"`([\w/-]+/)`:\s*one `(\.\w+)` per", text):
+                package.setdefault("groups", {})[folder + "*" + ext] = None
+            if re.search(r"(?i)exactly (?:these )?(?:\w+) files", text):
+                package["exact"] = True
+            # Explicit sheet/column declarations only. Do not assign ambiguous tables.
+            current = None
+            for line in text.splitlines():
+                match = re.match(r"^(?:\d+\.|#+|[-*])\s+`([^`]+)`", line)
+                if match:
+                    current = (
+                        members.get(match[1]) if match[1].endswith(".xlsx") else None
+                    )
+                if current is not None:
+                    tab = re.search(r"(?i)\bsheet\s+`([^`]+)`", line)
+                    if tab:
+                        rule = current.setdefault("sheets", {}).setdefault(tab[1], {})
+                        tail = line[tab.end() :]
+                        if re.search(r"(?i)columns?\b", tail):
+                            cols = re.findall(r"`([^`]+)`", tail)
+                            if cols:
+                                rule["columns"] = cols
             for tab, count in re.findall(
                 r"(?im)^\|\s*`([^|`]+)`\s*\|[^\n]*?at least (\d+) rows", text
             ):
@@ -546,6 +586,99 @@ def geometry(
     return clashes, disconnected
 
 
+def check_inventory(model, spec, errors):
+    """Compare independent drawing inventory to reopened IFC objects."""
+
+    if spec.get("validate_ifc"):
+        import ifcopenshell.validate as validator
+        from ifcopenshell.util.unit import calculate_unit_scale
+
+        if model.schema != "IFC4" or not math.isclose(
+            calculate_unit_scale(model), 0.001
+        ):
+            errors.append("expected IFC4 with millimetre project units")
+        logger = validator.json_logger()
+        validator.validate(model, logger, express_rules=True)
+        for finding in logger.statements[:5]:
+            errors.append("IFC validation " + str(finding.get("message"))[:250])
+        ids = [x.GlobalId for x in model.by_type("IfcRoot")]
+        if len(set(ids)) != len(ids) or not all(ids):
+            errors.append("missing or duplicate GlobalId")
+        from ifcopenshell.util.element import get_aggregate
+
+        for kind, parent in (
+            ("IfcSite", "IfcProject"),
+            ("IfcBuilding", "IfcSite"),
+            ("IfcBuildingStorey", "IfcBuilding"),
+        ):
+            for obj in model.by_type(kind):
+                root = get_aggregate(obj)
+                if root is None or not root.is_a(parent):
+                    errors.append(f"{kind} missing {parent} aggregate")
+        for kind in ("IfcProject", "IfcSite", "IfcBuilding", "IfcBuildingStorey"):
+            if not model.by_type(kind):
+                errors.append("missing " + kind)
+    inv = spec.get("inventory", {})
+    if spec.get("require_inventory"):
+        for key in (
+            "services",
+            "elements",
+            "source",
+            "row_count",
+            "consumer_counts",
+            "feeds",
+        ):
+            if not inv.get(key):
+                errors.append("missing independent inventory " + key)
+    if not inv:
+        return
+    if not set(inv.get("consumer_counts", {})) <= set(inv["services"]):
+        errors.append("unknown consumer service in inventory")
+    if set(inv["services"]) != set(spec.get("networks", {}).values()):
+        errors.append("inventory service mismatch")
+    rows = spec.get("rows", [])
+    if inv.get("row_count") != len({r["name"] for r in rows}) or len(rows) != inv.get(
+        "row_count"
+    ):
+        errors.append("inventory row count mismatch")
+    for row in rows:
+        if set(row.get("services", inv["services"])) != set(inv["services"]):
+            errors.append("incomplete row service coverage")
+    for service, count in inv.get("consumer_counts", {}).items():
+        if spec.get("consumer_counts", {}).get(service) != count:
+            errors.append("inventory consumer mismatch " + service)
+    for service in inv["services"]:
+        feed = inv.get("feeds", {}).get(service)
+        if not feed or not any(
+            t["service"] == service and t["role"] == "feed" and t["point"] == feed
+            for t in spec.get("terminals", [])
+        ):
+            errors.append("drawing feed mismatch " + service)
+    for item in inv.get("elements", []):
+        objs = [
+            o
+            for o in model.by_type(item["class"])
+            if all(getattr(o, k, None) == v for k, v in item.get("where", {}).items())
+        ]
+        if len(objs) != item["count"]:
+            errors.append(
+                f"{item['class']} {item.get('where', {})}: {len(objs)} expected {item['count']}"
+            )
+        for obj in objs:
+            for group, props in item.get("psets", {}).items():
+                from ifcopenshell.util.element import get_psets
+
+                psets = get_psets(obj, psets_only=True)
+                if group not in psets or set(props) - psets[group].keys():
+                    errors.append(f"{obj.GlobalId} incomplete {group}")
+    for claim in inv.get("notes", []):
+        if len(claim["sources"]) < 2 or max(claim["sources"].values()) - min(
+            claim["sources"].values()
+        ) > claim.get("tolerance", 0):
+            if not claim.get("resolution"):
+                errors.append("unresolved drawing discrepancy " + claim["name"])
+
+
 def ifc_boxes(path, padding=None, *, routing_info=None):
     """IfcOpenShell tessellates in SI, including placement transforms."""
     import ifcopenshell
@@ -557,6 +690,7 @@ def ifc_boxes(path, padding=None, *, routing_info=None):
         routing_info["proxies"] = set()
         routing_info["pipes"] = pipe_axes(model, {}, routing_info["warnings"])
         spec = routing_info.get("spec", {"padding": padding or {}})
+        check_inventory(model, spec, routing_info.setdefault("errors", []))
         routing_info["outer"] = outer_pipes(
             model,
             routing_info["pipes"],
@@ -844,6 +978,25 @@ def inspect_file(name, data, spec, errors, warnings, depth=0):
                 members = spec.get("members", {})
                 if not members:
                     warnings.append(name + " no member contract")
+                from fnmatch import fnmatchcase
+
+                actual = {n for n in names if not n.endswith("/")}
+                known = set(members)
+                for options in spec.get("one_of", []):
+                    known.update(options)
+                    if len(actual.intersection(options)) != 1:
+                        errors.append(f"expected exactly one of {options}")
+                for pattern, count in spec.get("groups", {}).items():
+                    group = {n for n in actual if fnmatchcase(n, pattern)}
+                    known.update(group)
+                    if not group or (count is not None and len(group) != count):
+                        errors.append(
+                            f"{pattern}: found {len(group)}, expected {count or 'at least one'}"
+                        )
+                    if count is None:
+                        warnings.append(f"unchecked group count for {pattern}")
+                if spec.get("exact") and actual - known:
+                    errors.append(f"unexpected files {sorted(actual - known)}")
                 for child in sorted(members.keys() - set(names)):
                     errors.append("missing " + child)
                 for child in names:
@@ -1053,11 +1206,71 @@ def script_digest(data, spec):
     ).hexdigest()
 
 
+def freeze_inventory(contract, home=HOME):
+    """Pin source-side expectations separately before generating geometry."""
+    selected = {}
+    for name, file in contract["files"].items():
+        spec = file.get("ifc", {})
+        if spec.get("require_inventory"):
+            if (
+                not spec.get("inventory")
+                or not spec.get("rows")
+                or not spec.get("terminals")
+            ):
+                raise ValueError(
+                    f"{name}: transcribe drawing inventory, rows and terminals first"
+                )
+            selected[name] = {
+                k: spec.get(k)
+                for k in (
+                    "inventory",
+                    "rows",
+                    "terminals",
+                    "clearances",
+                    "consumer_counts",
+                )
+            }
+    if not selected:
+        raise ValueError("no independent routing inventory")
+    path = home / "drawing-inventory.json"
+    with path.open("x") as target:
+        json.dump(selected, target, sort_keys=True)
+    return {"status": "inventory saved"}
+
+
+def source_errors(contract, home):
+    errors = []
+    files = contract["files"]
+    seed = home / "required-ifc.json"
+    if seed.exists():
+        for name, flags in json.loads(seed.read_text()).items():
+            spec = files.get(name, {}).get("ifc", {})
+            if any(spec.get(k) != v for k, v in flags.items() if v):
+                errors.append(f"{name}: mandatory IFC checks removed")
+    path = home / "drawing-inventory.json"
+    expected = json.loads(path.read_text()) if path.exists() else {}
+    for name, file in files.items():
+        spec = file.get("ifc", {})
+        if spec.get("require_inventory") and name not in expected:
+            errors.append(
+                f"{name}: missing drawing inventory. Run engineering.py freeze before routing"
+            )
+    for name, fields in expected.items():
+        current = files.get(name, {}).get("ifc", {})
+        for k, v in fields.items():
+            if current.get(k) != v:
+                errors.append(f"{name}: changed source inventory {k}")
+    return errors
+
+
 def audit(contract, stage="check", home=HOME):
     """Preserve a complete, explicitly confirmed output set across verifier edits."""
     errors, warnings, outputs = [], [], {}
     can_save = stage == "save"
     files = contract["files"]
+    errors.extend(source_errors(contract, home))
+    if not files and errors:
+        return {"status": "errors", "errors": errors}
     if not files:
         return {"status": "unchecked", "warnings": ["no file contract"]}
     for name, spec in files.items():
@@ -1098,9 +1311,21 @@ def audit(contract, stage="check", home=HOME):
         can_save
         and confirmed
         and not errors
-        and not any(n.endswith(".py") for n in files)
         and all(
-            w.startswith(("unverified: ", "near limit: ", "sensitive: "))
+            not n.endswith(".py") or (v.get("ifc") and "{ifc}" in v.get("argv", []))
+            for n, v in files.items()
+        )
+        and all(
+            w.startswith(
+                (
+                    "unverified: ",
+                    "near limit: ",
+                    "sensitive: ",
+                    "shared feed ",
+                    "flush proxy contacts",
+                )
+            )
+            or " flush proxy contacts for review " in w
             for w in warnings
         )
         and not state.exists()
@@ -1113,14 +1338,20 @@ def audit(contract, stage="check", home=HOME):
             digests = {}
             for i, name in enumerate(sorted(files)):
                 (snapshot / str(i)).write_bytes(outputs[name])
+                if name.endswith(".py"):
+                    receipt = home / (
+                        "ifc-" + script_digest(outputs[name], files[name]) + ".json"
+                    )
+                    (snapshot / receipt.name).write_bytes(receipt.read_bytes())
                 digests[name] = hashlib.sha256(outputs[name]).hexdigest()
             (snapshot / "contract").write_text(json.dumps(contract))
             (snapshot / "digests").write_text(json.dumps(digests))
             snapshot.rename(state)
         status = "saved_partial" if warnings else "saved"
+    missing_check = any("IFC not verified" in w for w in warnings)
     if (
         stage == "final"
-        and errors
+        and (errors or missing_check)
         and confirmed
         and state.is_dir()
         and json.loads((state / "contract").read_text()) == contract
@@ -1151,9 +1382,14 @@ def audit(contract, stage="check", home=HOME):
             finally:
                 for temp, _ in pending:
                     temp.unlink(missing_ok=True)
+            for receipt in state.glob("ifc-*.json"):
+                (home / receipt.name).write_bytes(receipt.read_bytes())
             status = "restored"
     warnings.sort(
-        key=lambda w: (w.startswith("unverified: "), w.startswith("sensitive: "))
+        key=lambda w: (
+            w.startswith("unverified: "),
+            w.startswith("sensitive: "),
+        )
     )
     return {"status": status, "errors": errors[:15], "warnings": warnings[:10]}
 
@@ -1161,7 +1397,7 @@ def audit(contract, stage="check", home=HOME):
 if __name__ == "__main__":
     stage = sys.argv[1] if len(sys.argv) > 1 else "check"
     contract = json.loads((HOME / "contract.json").read_text())
-    result = audit(contract, stage)
+    result = freeze_inventory(contract) if stage == "freeze" else audit(contract, stage)
     for key in ("errors", "warnings"):
         if key in result:
             result[key] = [str(line)[:400] for line in result[key]]

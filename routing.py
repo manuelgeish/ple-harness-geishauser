@@ -1,7 +1,6 @@
 """Design-time orthogonal coordination helpers. World coordinates in mm."""
 
 import math
-from itertools import product
 
 EPS = 1e-5
 
@@ -165,6 +164,115 @@ def headers(rows, parity):
         i += 1
 
 
+def corridor_profiles(rows, lateral, *, entry_reach=0, returns=()):
+    """Generate nested and parallel corridor options for adjacent pairs.
+    lateral is a centreline shift, e.g. half the required distance between axes.
+    """
+    if not all(math.isfinite(v) and v >= 0 for v in (lateral, entry_reach)):
+        raise ValueError("invalid corridor distances")
+    ordered = sorted(rows, key=lambda r: r["across"])
+    count = len(list(headers(ordered, 0)))
+    options = [{}]
+    for sign in (-1, 1):
+        d = sign * lateral
+        shift = sign * min(entry_reach, lateral)
+        for offsets in ([d] * count, [d * (-1) ** i for i in range(count)]):
+            base = {
+                "offsets": offsets,
+                "entry_shift": shift,
+                "entry_reach": entry_reach,
+            }
+            if base not in options:
+                options.append(base)
+            if count == 2:
+                for x in returns:
+                    for reverse in (False, True):
+                        options.append({**base, "return_x": x, "reverse": reverse})
+    return options
+
+
+def _layout(rows, feed, x, z, width, height, offset, parity, profile):
+    """Build a comb or a folded pair of headers, fed on either side."""
+    reach = profile.get("entry_reach", 0)
+    if not math.isfinite(reach) or reach < 0:
+        raise ValueError("invalid entry reach")
+    entry = feed[1] + profile.get("entry_shift", 0)
+    if abs(entry - feed[1]) > profile.get("entry_reach", 0):
+        return []
+    left = min(r["span"][0] for r in rows)
+    right = max(r["span"][1] for r in rows)
+    ys = sorted(set(headers(rows, parity)))
+    shifts = profile.get("offsets", [0] * len(ys))
+    spans = profile.get("spans", [(left, right)] * len(ys))
+    if len(ys) != len(shifts) or len(ys) != len(spans):
+        return []
+    runs = [(y + offset + d, *span) for y, d, span in zip(ys, shifts, spans)]
+    if any(a >= b for _, a, b in runs):
+        raise ValueError("invalid header extent")
+    half = width / 2
+    folded = profile.get("return_x")
+    extra = []
+    if folded is not None:
+        if len(runs) != 2 or abs(folded - x) <= width + EPS:
+            return []
+        first, second = runs[:: -1 if profile.get("reverse") else 1]
+        y, u, v = first
+        y2, u2, v2 = second
+        if abs(y2 - y) <= width:
+            return []
+        far = segment(
+            (folded, min(y, y2) - half, z),
+            (folded, max(y, y2) + half, z),
+            width,
+            height,
+        )
+        stop = u2 if folded > x else v2
+        if (folded - stop) * (folded - x) <= 0 or abs(folded - stop) <= half + EPS:
+            return []
+        extra = [far, branch(far, (stop, y2, z), width, height)]
+        end = folded - half if folded > x else folded + half
+        runs = [(y, min(x, end), max(x, end))]
+    if not extra and all(y == entry for y, _, _ in runs):
+        return [
+            segment(
+                (min(feed[0], *(u for _, u, _ in runs)), entry, z),
+                (max(feed[0], *(v for _, _, v in runs)), entry, z),
+                width,
+                height,
+            )
+        ]
+    low = min(entry, *(y for y, _, _ in runs)) - half
+    high = max(entry, *(y for y, _, _ in runs)) + half
+    trunk = segment((x, low, z), (x, high, z), width, height)
+    tips = [(feed[0], entry, z)]
+    for y, u, v in runs:
+        if u < x - half:
+            tips.append((u, y, z))
+        if v > x + half:
+            tips.append((v, y, z))
+    rays = {}
+    for tip in sorted(tips):
+        key = tip[1], tip[0] > x
+        if abs(tip[0] - x) > half + EPS and (
+            key not in rays or abs(tip[0] - x) > abs(rays[key][0] - x)
+        ):
+            rays[key] = tip
+    return [trunk] + [branch(trunk, t, width, height) for t in rays.values()] + extra
+
+
+def _sample(options, limit):
+    """Spread a finite budget across the product without materializing it."""
+    pools = [tuple(pool) for pool in options]
+    size = math.prod(map(len, pools))
+    for k in range(min(limit, size)):
+        index = k * (size - 1) // max(1, min(limit, size) - 1)
+        selection = []
+        for pool in reversed(pools):
+            index, i = divmod(index, len(pool))
+            selection.append(pool[i])
+        yield tuple(reversed(selection))
+
+
 def plan(
     rows,
     feed,
@@ -180,9 +288,10 @@ def plan(
     stack=0,
     separation=0,
     limit=500,
+    profiles=({},),
     pairings=(0, 1, None),
 ):
-    """Shortest feasible single-service comb among bounded XY/Z repairs.
+    """Shortest feasible single-service layout among bounded XY/Z repairs.
     Feed XY. Rows along X. Supply other service boxes as obstacles.
     Consumers are (point,reach) pairs. Add perimeter headers as extra rows.
     """
@@ -210,44 +319,13 @@ def plan(
         for v in (stack, separation, *(r for _, r in consumers))
     ):
         raise ValueError("invalid distances")
-    left = min(r["span"][0] for r in rows)
-    right = max(r["span"][1] for r in rows)
     best = None
-    for n, (offset, z, x, parity) in enumerate(
-        product(shifts, levels, spines, pairings)
+    for offset, z, x, parity, profile in _sample(
+        (shifts, levels, spines, pairings, profiles), limit
     ):
-        if n >= limit:
-            break
-        ys = {y + offset for y in headers(rows, parity)}
-        low = min(*ys, feed[1]) - width / 2
-        high = max(*ys, feed[1]) + width / 2
-        trunk = segment((x, low, z), (x, high, z), width, height)
-        tips = {
-            (end, y, z)
-            for y in ys
-            for end in (left, right)
-            if (end == left and end < x - width / 2)
-            or (end == right and end > x + width / 2)
-        }
-        if abs(feed[0] - x) > width / 2:
-            tips.add((*feed, z))
-        # Merge a feed and header on the same ray before trimming.
-        rays = {}
-        for tip in sorted(tips):
-            key = (tip[1], tip[0] > x)
-            if key not in rays or abs(tip[0] - x) > abs(rays[key][0] - x):
-                rays[key] = tip
-        parts = [trunk] + [branch(trunk, t, width, height) for t in rays.values()]
-        if ys == {feed[1]}:
-            # One corridor through the feed needs no tee or short dummy trunk.
-            parts = [
-                segment(
-                    (min(left, feed[0]), feed[1], z),
-                    (max(right, feed[0]), feed[1], z),
-                    width,
-                    height,
-                )
-            ]
+        parts = _layout(rows, feed, x, z, width, height, offset, parity, profile)
+        if not parts:
+            continue
         length = sum(p["length"] for p in parts)
         if best and length >= best["length"]:
             continue
@@ -276,6 +354,7 @@ def plan(
             "spine": x,
             "level": z,
             "shift": offset,
+            "profile": profile,
         }
     return best
 
@@ -307,7 +386,7 @@ def repair_joint(main, run, width, height=None):
     return branch(main, max((p, q), key=lambda a: abs(a[i] - center)), width, height)
 
 
-def coordinate(services, clearances=(), budget=300):
+def coordinate(services, clearances=(), budget=300, *, review=None, seconds=30):
     """Bounded joint search over per-service plan arguments and allowed tiers.
     Keep the best complete layout. No partial result on exhaustion.
     """
@@ -325,62 +404,72 @@ def coordinate(services, clearances=(), budget=300):
             for k in ("stack", "separation")
         ):
             raise ValueError("invalid clearance")
+    import time
+
+    deadline = time.monotonic() + seconds
     best = None
     available = {}
     for name, args in services.items():
         choices = []
-        for i, (z, x, shift, pairing) in enumerate(
-            product(
-                args["levels"],
-                args["spines"],
-                args.get("shifts", (0,)),
-                args.get("pairings", (0, 1, None)),
-            )
-        ):
-            if i >= budget:
-                break
-            candidate = plan(
-                **{
-                    **args,
-                    "levels": [z],
-                    "spines": [x],
-                    "shifts": [shift],
-                    "pairings": [pairing],
-                }
-            )
-            if candidate and candidate["parts"] not in [c["parts"] for c in choices]:
+        keys = ("levels", "spines", "shifts", "pairings", "profiles")
+        options = [
+            args["levels"],
+            args["spines"],
+            args.get("shifts", (0,)),
+            args.get("pairings", (0, 1, None)),
+            args.get("profiles", ({},)),
+        ]
+        for selection in _sample(options, budget):
+            if time.monotonic() >= deadline:
+                return None
+            candidate = plan(**{**args, **{k: [v] for k, v in zip(keys, selection)}})
+            if candidate and all(candidate["parts"] != c["parts"] for c in choices):
                 choices.append(candidate)
         if not choices:
             return None
         available[name] = sorted(choices, key=lambda c: c["length"])
     order = sorted(available, key=lambda s: len(available[s]))
-    remaining = budget
+    # Best-first expansion by total length. Expand neighbors even on conflict.
+    import heapq
 
-    def visit(layout, length):
-        nonlocal best, remaining
-        if len(layout) == len(order):
-            best = {"length": length, "services": layout}
-            return
-        name = order[len(layout)]
-        for c in available[name]:
-            total = length + c["length"]
-            if remaining <= 0 or (best and total >= best["length"]):
-                break
-            remaining -= 1
-            for other, previous in layout.items():
-                relevant = [
-                    rule for rule in rules if set(rule["services"]) == {name, other}
-                ]
-                stack = max((rule.get("stack", 0) for rule in relevant), default=0)
-                sep = max((rule.get("separation", 0) for rule in relevant), default=0)
+    base = (0,) * len(order)
+
+    def cost(idx):
+        return sum(available[n][i]["length"] for n, i in zip(order, idx))
+
+    heap = [(cost(base), base)]
+    seen = {base}
+
+    def compatible(layout):
+        for i, name in enumerate(order):
+            for other in order[:i]:
+                relevant = [r for r in rules if set(r["services"]) == {name, other}]
+                stack = max((r.get("stack", 0) for r in relevant), default=0)
+                sep = max((r.get("separation", 0) for r in relevant), default=0)
                 if any(
                     not spacing(a["box"], b["box"], stack, sep)
-                    for a in c["parts"]
-                    for b in previous["parts"]
+                    for a in layout[name]["parts"]
+                    for b in layout[other]["parts"]
                 ):
-                    break
-            else:
-                visit({**layout, name: c}, total)
+                    return False
+        return True
 
-    visit({}, 0)
+    while heap and budget >= len(order) and time.monotonic() < deadline:
+        total, idx = heapq.heappop(heap)
+        budget -= len(order)
+        layout = {n: available[n][i] for n, i in zip(order, idx)}
+        if compatible(layout):
+            penalties = tuple(review(layout)) if review else ()
+            if all(math.isfinite(x) and x >= 0 for x in penalties):
+                rank = (*penalties, total)
+                if best is None or rank < best["rank"]:
+                    best = {"length": total, "services": layout, "rank": rank}
+                if not any(penalties):
+                    break
+        for i, name in enumerate(order):
+            if idx[i] + 1 < len(available[name]):
+                nxt = idx[:i] + (idx[i] + 1,) + idx[i + 1 :]
+                if nxt not in seen:
+                    seen.add(nxt)
+                    heapq.heappush(heap, (cost(nxt), nxt))
     return best
