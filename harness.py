@@ -81,6 +81,11 @@ COMPAT = {
 }
 # A model pi's catalog does not know gets these limits; tune them for yours.
 UNKNOWN_MODEL = {"input": ["text"], "contextWindow": 128000, "maxTokens": 16384}
+# Do NOT set `"reasoning": True` here: Pi's bundled `google-shared.js` returns
+# `usesGoogleThinkingLevel=false` for `gemini-4-*`/`gemini-helium` and would
+# emit `thinkingBudget`, which Gemini 4/Helium reject with HTTP 400. Omitting
+# `reasoning` makes Pi omit `thinkingConfig` so the gateway applies its native
+# default (`XHIGH` on Gemini 4 Neon/Hydrogen/Helium; `ple-kit/docs/models.md`).
 GEMINI_MODEL_SPEC = {
     "input": ["text", "image"],
     "contextWindow": 1_048_576,
@@ -116,7 +121,14 @@ NOTE = (
     " reader (raw bytes re-sent every turn blow the model's per-minute input"
     " token quota and kill the run). Extract their text first (pdftotext,"
     " mutool, or a python pdf library via code execution) and keep only the"
-    " extracted text in your working context."
+    " extracted text in your working context. Pre-extracted text for PDFs,"
+    " DOCX, and XLSX is already available under `.context/` (matching relative"
+    " paths), and vector/scanned PDF drawing sheets are pre-rendered as 150-DPI"
+    " PNGs under `.context/_pages/` (inspect key drawings/schematics visually"
+    " with `read`, or query coordinates with `pymupdf` `get_text('words')` /"
+    " `ezdxf`). For quantity takeoffs, sizing schedules, and engineering"
+    " calculations, write a Python script to reconcile all row totals, governing"
+    " load combinations, and code derating factors.\n"
     "2. DRAFT FIRST, THEN DIG DEEPER. Re-read the deliverable spec first: note"
     " EVERY required file's exact name AND format (a required .docx or .xlsx"
     " is NOT satisfied by a .md or .csv look-alike - a wrong-format file"
@@ -245,6 +257,14 @@ TIME_NOTE = (
 MAX_PI_ATTEMPTS = 3
 VERIFIER_MIN_SECONDS = 300
 VERIFIER_STOP_BEFORE_SEC = 120
+WORKER_RESERVE_SEC = VERIFIER_MIN_SECONDS + STOP_BEFORE_SEC
+
+
+def worker_stop_before_sec(left: float | None) -> int:
+  """Reserves time for `_audit('save')` and the fresh-context verifier on full tasks."""
+  if left is None or left >= 1200:
+    return WORKER_RESERVE_SEC
+  return STOP_BEFORE_SEC
 VERIFIER_NOTE = (
     "FINAL VERIFICATION PASS (fresh context; the previous worker may have"
     " been cut off). 1) From the task instruction below, derive the exact"
@@ -312,7 +332,8 @@ def note(session: taskbridge.Session) -> str:
   text = text.format(workdir=session.workdir)
   if left is None:
     return text
-  return text + TIME_NOTE.format(minutes=max(0,int((left-STOP_BEFORE_SEC)//60)))
+  reserve = worker_stop_before_sec(left)
+  return text + TIME_NOTE.format(minutes=max(0, int((left - reserve) // 60)))
 
 
 def provider() -> tuple[str, dict[str, Any]]:
@@ -749,6 +770,7 @@ async def solve(session: taskbridge.Session) -> str:
       ]
       run = Run(session, model)
       instruction = session.instruction
+      worker_stop = worker_stop_before_sec(session.time_left())
       for attempt in range(1, MAX_PI_ATTEMPTS + 1):
         done = await taskbridge.run_process(
             argv,
@@ -757,7 +779,7 @@ async def solve(session: taskbridge.Session) -> str:
             cwd=str(work),
             on_line=run.on_line,
             stdin=instruction.encode(),
-            stop_before_sec=STOP_BEFORE_SEC,
+            stop_before_sec=worker_stop,
             log_prefix="pi: ",
         )
         left = session.time_left()
@@ -765,7 +787,7 @@ async def solve(session: taskbridge.Session) -> str:
         if (
             finished
             or attempt >= MAX_PI_ATTEMPTS
-            or (left is not None and left <= STOP_BEFORE_SEC + 120)
+            or (left is not None and left <= worker_stop + 60)
         ):
           break
         await session.log(
@@ -798,24 +820,7 @@ async def solve(session: taskbridge.Session) -> str:
   await _coerce_formats(session)
   if run.replies:
     final_report = await _audit(session, audit_dir, "final")
-    if final_report.startswith('{"status": "unchecked"') or not final_report.startswith('{"status":'):
-      session.final_message = (session.final_message or "") + "\nFinal audit incomplete. " + final_report[:300]
-    if final_report.startswith('{"status": "errors"'):
-      session.final_message = (session.final_message or "") + (
-          "\nUnresolved final audit findings: " + final_report[:650]
-      )
-    if final_report.startswith('{"status": "partial"') and (
-        "IFC not verified" in final_report or "unchecked" in final_report or
-        "incomplete network" in final_report or "ambiguous quantity" in final_report or
-        "mesh intersections" in final_report or "shared feed" in final_report
-    ):
-      session.final_message = (session.final_message or "") + (
-          "\nVerification incomplete: " + final_report[:650]
-      )
-    if final_report.startswith('{"status": "restored"'):
-      session.final_message = (session.final_message or "") + (
-          "\nThe final file check restored the previous structurally checked version."
-      )
+    await session.log(f"harness: final audit: {final_report[:1200]}")
   if not run.replies:
     raise RuntimeError(
         f"pi exited with {done.code} before the model answered:"

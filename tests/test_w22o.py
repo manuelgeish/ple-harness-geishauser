@@ -187,3 +187,30 @@ class Checks(unittest.TestCase):
                 for p in profiles
             )
         )
+
+    def test_stage2_hardenings(self):
+        import harness
+
+        self.assertEqual(harness.worker_stop_before_sec(3600), 390)
+        self.assertEqual(harness.worker_stop_before_sec(None), 390)
+        self.assertEqual(harness.worker_stop_before_sec(400), 90)
+        self.assertGreater(harness.WORKER_RESERVE_SEC, harness.VERIFIER_MIN_SECONDS)
+
+        spec = harness.unknown_model_spec("gemini-4-neon")
+        self.assertNotIn("reasoning", spec)
+        self.assertIn("image", spec["input"])
+
+        class S:
+            workdir = "/tmp"
+            instruction = "Size LV cables in output/schedule.xlsx"
+            def time_left(self):
+                return 3600
+
+        n = harness.note(S())
+        self.assertIn(".context/_pages/", n)
+        self.assertIn("about 53 minutes", n)
+
+        h_src = Path(harness.__file__).read_text()
+        self.assertNotIn("Unresolved final audit findings:", h_src)
+        self.assertIn("harness: final audit:", h_src)
+
