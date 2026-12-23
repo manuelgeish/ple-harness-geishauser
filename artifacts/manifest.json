@@ -1,29 +1,36 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-12-23T15:00:26Z",
+  "created": "2026-12-23T16:19:05Z",
   "harness": {
     "name": "ple-runner-g",
     "model_api": "google-cloud/gemini-4-neon",
-    "tree": "b678b48f530a049d7a4c52318778ceeee2aee6e41074a6a90435cd88fa691912",
+    "tree": "f0e73a7ede4d58944dac656c97f4d03e39fdeea225dc94987923c56045376e46",
     "files": {
       ".gitignore": "100644 e8b2b095b1dd3217a34ac297eb10cef3df71e833",
       "LICENSE": "100644 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
       "README.md": "100644 3cda0f5f39d28a1c5623a416bdf98cf3e49464de",
       "coerce_formats.py": "100644 f765b4c1bbca1289bd36d6a7cd6f5b38054b897e",
+      "docs/artifacts-provenance.md": "100644 229c47147c01d0d176cee215ceeddd54083a92b2",
+      "docs/engineering.md": "100644 dd41a9c250aa556893f3fba0866fe5c794b5acdb",
       "docs/writeup-outline.md": "100644 09ab45c44caa0d60743cb7e116598dfadf3b9484",
-      "harness.py": "100644 0b577fa145a7326a792463ca9c872b343dac7ec2",
-      "index_context.py": "100644 80626780ac7669d552fbcb993708fa0d6e86011a",
+      "engineering.py": "100644 8061f471c066ad86e79cce41cd47085394d45f31",
+      "harness.py": "100644 548a8634d9748609c9fc6ffc3683ccd93cab67fc",
+      "index_context.py": "100644 d1fb1435b23511797bcbd3d14d7ab1fb1a9580bf",
       "package-lock.json": "100644 5dba6d2880e4966fca650af70db1c7345d14d20b",
       "package.json": "100644 701346d5e2e0f3fe4eee265d535319c0b8f634c5",
-      "py_check.py": "100644 c74c071314cb1059cdfa2994d795eeb955036f2b",
+      "py_check.py": "100644 1e2848ddb0377d2ae3c0e49699a2dce925c47ad6",
       "requirements.txt": "100644 7bc03d775075fc452cc88d8aa6292087dd8eec65",
+      "routing.py": "100644 8ee7a9c8483b8c6d18a4b26c81c9f0489d63ed9d",
       "serve.py": "100644 a0b209c2c38dc8204a48d1eb9e48b123f646707f",
       "submission.yaml": "100644 ff6b42c3b75fc0ac20c858d15fb4059803919013",
       "task-tools.ts": "100644 f0f8e7043d3d4c56e8c473b6af0686145706811b",
-      "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40"
+      "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40",
+      "tests/test_engineering.py": "100644 e47ef4616deaf27cd51c20e8a25ec7d31e822f72",
+      "tests/test_routing.py": "100644 14ff33ea8a360b485d4120342949bf2e4dcbc32e",
+      "tests/test_w22o.py": "100644 f57cfad709be3cfdf656e4fee17041514c47f4ee"
     },
-    "commit": "0a3f24553a797ae053dc906a1ac568293b867d46",
+    "commit": "0b42486f22566df50d3693ff4460e6be9e357ecf",
     "dirty": false
   },
   "tasks": {
@@ -1567,20 +1574,6 @@
       "deleted": [],
       "skipped": []
     },
-    "lv-cable-sizing": {
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-      "run": "ple-runner-g-20261221-094252",
-      "trial": "lv-cable-sizing__pueZUdZ",
-      "ended": "ok",
-      "reward": 0.092987,
-      "tree": "f61838165f77cbfd23d0ad5b5351ec359199112fe23c9b82d17cc220473e3342",
-      "files": {
-        "filesystem/electrical__lv_cable_sizing__blind/output/submission.zip": "e5eb02143635f8205958d32e070ee0830373a880"
-      },
-      "final_message": "69b00eb5988ff5c54492948e8a81a07cb3ed5a4c",
-      "deleted": [],
-      "skipped": []
-    },
     "seismic-diaphragm-shear": {
       "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-runner-g-20261221-111443",
@@ -1770,16 +1763,30 @@
       "skipped": []
     },
     "data-hall-mep-routing": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-runner-g-20261222-191246",
       "trial": "data-hall-mep-routing__epimQtM",
       "ended": "ok",
       "reward": 0.919192,
       "tree": "b678b48f530a049d7a4c52318778ceeee2aee6e41074a6a90435cd88fa691912",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "app/files/dc_model__hall_seed000_d000__mep_routing/output/solution.py": "12d5e924c4a7f514090a55f6655b375e30704931"
       },
       "final_message": "be5be36d5e9bf6d7f32b346b6e2f5087fd47c446",
+      "deleted": [],
+      "skipped": []
+    },
+    "lv-cable-sizing": {
+      "run": "ple-w22t-neon-20261223-152208",
+      "trial": "lv-cable-sizing__hHzVwwC",
+      "ended": "ok; graded again from its deliverables",
+      "reward": 0.860355,
+      "tree": "f0e73a7ede4d58944dac656c97f4d03e39fdeea225dc94987923c56045376e46",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/electrical__lv_cable_sizing__blind/output/submission.zip": "717e14382b9489faf3277025dcd2bec64ba8bc4b"
+      },
+      "final_message": "beab4abc24fe98051697254c3c3a7bb5df667ea6",
       "deleted": [],
       "skipped": []
     }
