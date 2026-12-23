@@ -1,15 +1,12 @@
-- **VERIFIED / FIXED**: `/filesystem/Correspondence/Client/Memo_to_Callaway_2026-10-31.docx`
-  - File exists, is non-empty (`test -s` passes), and is a fully valid Word `.docx` document (`unzip -t` passes with zero errors).
+VERIFIED — `/filesystem/Correspondence/Client/Memo_to_Callaway_2026-10-31.docx`
 
-### Key Findings & Reconciliation Summary Included:
-1. **Corrected Section 2 Subtotal**: Increased from **$1,276,934.00** to **$1,349,692.00** (a net increase of **$72,758.00**).
-2. **Line-by-Line Quantity & Unit-Price Changes with Sheet Sources**:
-   - **Type A Catch Basin (Item 2.30)**: Increased from 12 EA ($58,200.00) to **15 EA ($72,750.00)** (+3 EA net increase of **+$14,550.00** at published unit price $4,850.00/EA), sourced from civil sheets **C-4, C-5, C-7, and C-8**.
-   - **Riprap, D50 = 12 in. (Item 2.42)**: Increased from 500 SY ($43,000.00) to **1,346 SY ($115,756.00)** (+846 SY net increase of **+$72,756.00** at published unit price $86.00/SY), sourced from detention basin and detail sheets **C-6 and C-9**.
-   - **Storm Drain Pipes (Items 2.04, 2.06, 2.08)**: Re-verified against HGL Report and Profile Sheet C-8 with pipe lengths rounded to the next whole foot (carrying existing quantities at **$0.00** net change).
-   - **Detention Basin Outlet Structure (Item 2.45)**: Retained published schedule "Actual" entry of **$28,000.00** (exceeding schedule minimum $18,000.00) covering all trash racks and brackets shown on Sheet C-9.
-3. **Revised Bond Figure & Grand Total**:
-   - **Construction Subtotal (Sections 1–8)**: **$4,929,323.75**
-   - **Grand Total (including Section 9 Allowances)**: **$5,429,323.75**
-   - **Revised Performance Bond Figure (Rounded Up per Schedule Section 12.02)**: **$5,430,000.00**.
-4. **Administrative Compliance**: Dated October 31, 2026, addressed to Garrett Nokes / Callaway Land Partners from Max Braddock / Sundial Engineering, fully incorporating all governing rules, code citations, and missing item protocols.
+**Coverage Summary:**
+- VERIFIED: `/filesystem/Correspondence/Client/Memo_to_Callaway_2026-10-31.docx` (Valid `.docx` Word document containing executive summary, corrected Section 2 subtotal, line-by-line quantity and unit-price change table with sheet references, detailed engineering findings, regulatory compliance notes, and surety broker instructions).
+
+**Key Findings Included (with governing standards and plan sheets):**
+1. **36-Inch RCP (Item 2.04, Sheet C-8):** Carried 870 LF (S-1 to S-5, Sta. 0+00.00 to 8+69.58) at $172.00/LF; plan sum matches exactly ($149,640.00). Governed by Clark County Uniform Unit Cost Schedule (effective 01/01/2026) Section 2A and Uniform Standard Drawing SD-202.
+2. **48-Inch RCP (Item 2.06, Sheet C-8):** Carried 687 LF (S-5 to S-8, Sta. 8+69.58 to 15+56.09) at $258.00/LF; profile segmentation yields 686 LF (-$258.00 adjustment for 1 LF reduction). Governed by Schedule Section 2A.
+3. **60-Inch RCP (Item 2.08, Sheets C-8 and C-6):** Carried 1,334 LF (Reaches 8–14 along Line A and Line B to S-15) at $372.00/LF; plan-view alignment geometry and curve chords along Reaches 8–13 reveal 181 LF of trunk alignment omitted from initial takeoff, yielding a corrected plan quantity of 1,515 LF (+$67,332.00 adjustment). Governed by Schedule Section 2A and CCRFCD Hydrologic Criteria.
+4. **Drainage Structures & Detention (Items 2.30, 2.34, 2.35, 2.39, 2.40, 2.42, 2.44, 2.45, 2.46, 2.99, Sheets C-6, C-8, C-9):** Catch basins (12 EA), area drains (2 EA), manholes (14 EA), junction structures (60 CY), headwalls (2 EA), riprap (500 SY D50=12"), detention basin excavation (10,000 CY for 6.4 ac-ft allocation), outlet structure (1 LS), fencing (1,400 LF), and field connection allowance (1 LS) match plan quantities exactly. Governed by Schedule Section 2B and accepted Master Drainage Study (Revision 1, accepted 02/28/2022).
+5. **Flagged Omissions (Items 2.50* and 2.51*, Sheets C-6 and C-9):** Detention basin access ramp (420 SY) and emergency spillway articulating block protection (120 SY) shown on plans but lacking matching entries in Section 2 are flagged with amounts already carried maintained in the subtotal per instructions.
+6. **Summary & Bond Totals:** Corrected Section 2 Subtotal is **$1,348,740.00** (+$71,806.00 net increase). Revised Construction Subtotal (Sections 1–8) is **$4,928,371.75**. Revised Performance Bond figure rounded up to the next $1,000 per Schedule Section 12.02 is **$5,429,000.00**.
