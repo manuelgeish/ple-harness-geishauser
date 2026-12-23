@@ -542,7 +542,8 @@ class Tests(unittest.TestCase):
         self.assertEqual(pairs[("CRAH-1", "WALL-S")], 0.0)
         # Verify equipment+structure sets exist in engineering.ifc_boxes source
         src = Path(e.__file__).read_text()
-        self.assertIn("flush equipment-structure contacts for review", src)
+        self.assertIn("flush equipment-structure contacts (0 mm gap", src)
+        self.assertIn('routing_info["names"]', src)
         self.assertIn('obj.is_a("IfcDistributionElement")', src)
 
     def test_bridge(self):

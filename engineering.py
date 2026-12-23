@@ -694,6 +694,11 @@ def ifc_boxes(path, padding=None, *, routing_info=None):
         routing_info["proxies"] = set()
         routing_info["equipment"] = set()
         routing_info["structure"] = set()
+        routing_info["names"] = {
+            obj.GlobalId: (obj.Name or obj.is_a())
+            for obj in model.by_type("IfcElement")
+            if obj.GlobalId
+        }
         routing_info["pipes"] = pipe_axes(model, {}, routing_info["warnings"])
         spec = routing_info.get("spec", {"padding": padding or {}})
         check_inventory(model, spec, routing_info.setdefault("errors", []))
@@ -707,8 +712,15 @@ def ifc_boxes(path, padding=None, *, routing_info=None):
         try:
             hits = mesh_pairs(model, spec.get("tolerance", 0))
             if hits:
+                names = routing_info["names"]
+                fmt_hits = [
+                    (f"{names.get(a, a)} ({a})" if a in names else a,
+                     f"{names.get(b, b)} ({b})" if b in names else b,
+                     mode)
+                    for a, b, mode in hits[:4]
+                ]
                 routing_info.setdefault("errors", []).append(
-                    f"mesh findings {len(hits)} {hits[:4]}: inspect joints independently"
+                    f"mesh findings {len(hits)} {fmt_hits}: inspect joints independently"
                 )
         except (RuntimeError, ValueError, TypeError, AttributeError) as exc:
             routing_info.setdefault("errors", []).append(
@@ -1148,10 +1160,16 @@ def inspect_file(name, data, spec, errors, warnings, depth=0):
                 errors,
                 warnings,
             )
+            names = info.get("names", {})
+            def _lbl(gid):
+                nm = names.get(gid)
+                return f"{nm} ({gid})" if nm else gid
+
             intrusions, _ = pipe_joints(info["outer"], networks, joint_gap)
             if intrusions:
+                fmt_int = [(_lbl(a), _lbl(b), d) for a, b, d in intrusions[:5]]
                 errors.append(
-                    f"{name} {len(intrusions)} outer pipe intrusions (mm) {intrusions[:5]}. Rebuild flush joints or use fittings."
+                    f"{name} {len(intrusions)} outer pipe intrusions (mm) {fmt_int}. Rebuild flush joints or use fittings."
                 )
             blocks = info["blocks"]
             block_hits, _ = geometry(blocks, gap=1e-5)
@@ -1182,16 +1200,19 @@ def inspect_file(name, data, spec, errors, warnings, depth=0):
                     if pos >= 2:
                         equip_contacts.append((a, b))
             if overlaps:
+                fmt_ov = [(_lbl(a), _lbl(b), d) for a, b, d in overlaps[:5]]
                 errors.append(
-                    f"{name} solid box intrusions (mm) {len(overlaps)} {overlaps[:5]}"
+                    f"{name} solid box intrusions (mm) {len(overlaps)} {fmt_ov}"
                 )
             if contacts:
+                fmt_ct = [(_lbl(a), _lbl(b)) for a, b in contacts[:5]]
                 warnings.append(
-                    f"{name} flush proxy contacts for review {len(contacts)} {contacts[:5]}"
+                    f"{name} flush proxy contacts for review {len(contacts)} {fmt_ct}"
                 )
             if equip_contacts:
+                fmt_ec = [(_lbl(a), _lbl(b)) for a, b in equip_contacts[:5]]
                 warnings.append(
-                    f"{name} flush equipment-structure contacts for review {len(equip_contacts)} {equip_contacts[:5]}"
+                    f"{name} flush equipment-structure contacts (0 mm gap — verify clearance requirement or shift off wall) {len(equip_contacts)} {fmt_ec}"
                 )
             components = {}
             pairs, groups = geometry(
@@ -1226,8 +1247,9 @@ def inspect_file(name, data, spec, errors, warnings, depth=0):
             if spec.get("require_rows") and not spec.get("rows"):
                 errors.append("row coverage unchecked. Supply rows where required.")
             if pairs:
+                fmt_p = [(_lbl(a), _lbl(b), d) for a, b, d in pairs[:6]]
                 warnings.append(
-                    f"{name} {len(pairs)} AABB candidates incl. {pairs[:6]}"
+                    f"{name} {len(pairs)} AABB candidates incl. {fmt_p}"
                 )
             missing = [k for k in info["routes"] if not networks.get(k)]
             if missing or not networks:
