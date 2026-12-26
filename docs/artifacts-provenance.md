@@ -26,5 +26,9 @@ In accordance with official Kaggle FAQ `771070`, `artifacts/` may include runs f
 
 Note: Post-run harness commit `42f2df8` adds equipment-vs-structure overlap and flush side-face contact checks in `engineering.py` (verified offline: `43/43` unit tests + exact replay catching 4/4 `CRAH-01..04 ↔ WALL-SOUTH` flush contacts on Hydrogen MEP and 0/0 on Neon `0.9192`).
 
+A second paid Hydrogen run on `data-hall-mep-routing` (`ple-w22w-hydro-20261223-165034`) is not part of the archive. The new check found the four contacts, but reported them as warnings only. The model left them in place and the run scored `0.0000` with 10 clashes.
+
+Harness commit `26674a6` reports exactly flush contacts (0.0 mm) of routed parts and equipment as errors and asks for a 1 mm gap. All artifacts were made before this commit. Saved solutions that had scored `0.0000` were regraded offline after only this gap had been edited in: Neon `ple-runner-g-20261222-170153` `0.925`, Hydrogen `ple-w22q-hydro-20261223-130329` `0.928`. These are counterfactual checks, not harness results, and they are not in the manifest.
+
 ## Judge disclosure for `lv-cable-sizing`
 The agent ran once on `gemini-4-neon` (commit `0b42486`). The first grading failed because Google withdrew `gemini-2.5-flash` for this key (HTTP 404), so the deliverables were graded again (`eval/run.py --regrade`, no model calls) with the free-tier `JUDGE_MODEL=gemini-3.5-flash-lite`. Other tasks were judged by `gemini-2.5-flash` or `gemini-3.5-flash-lite` as recorded in `manifest.json`. The task's checks are mostly deterministic (register recall/precision 1.00, package total USD 150,979 vs reference USD 150,679); the judge decides only 3 of 35 check families.

@@ -1,63 +1,47 @@
-# pi-opus: Pi Coding Agent on Claude Opus 5.5
+# ple-runner-g: deterministic engineering checks around the Pi coding agent
 
-Wraps the open-source [Pi](https://github.com/badlogic/pi-mono) coding agent
-(`@earendil-works/pi-coding-agent`, pinned to `1.1.0`) on the Google-sponsored
-`google-cloud/claude-opus-5-5` model. `harness.py` and the TypeScript extension
-`task-tools.ts` bridge Pi to the serve protocol.
+Entry for the Kaggle competition *Physical-Engineering's Last Exam*. The harness wraps the
+open-source [Pi](https://github.com/badlogic/pi-mono) coding agent
+(`@earendil-works/pi-coding-agent`, pinned to `1.1.0`) and runs on `google-cloud/gemini-4-neon`.
+Reading project files, checking 3D geometry and checking deliverables happen in local Python
+code, not in the model.
 
-## How it works
+## Flow of one task
 
-`serve.py` starts the WebSocket server (`taskbridge.run(harness.solve)`). For
-each task connection, `harness.py`:
+1. `index_context.py` extracts text from PDF, DOCX and XLSX files into `.context/` and renders
+   drawing sheets before the first model request.
+2. `harness.py` derives a first `contract.json` (output paths, tables, limits) from the brief and
+   places the helper scripts in a temporary folder of the task container.
+3. Pi works on the task. `task-tools.ts` runs its `read`, `write`, `edit` and `bash` tools in the
+   task container. MCP servers of the task are passed through.
+4. `engineering.py` checks the files: tables and balances, ZIP members, DXF layers, and for IFC
+   models clashes, flush contacts, connectivity and coverage. `py_check.py` runs delivered scripts.
+5. A second pass with a fresh context gets the check results and corrects the deliverables.
+6. If late edits broke a package, the last clean snapshot is restored.
 
-1. Starts a local `taskbridge.Relay` so Pi can reach the task container over HTTP.
-2. Writes per-task Pi configuration files into a scratch directory: `models.json`, `settings.json`, and `mcp.json` (pointing to the relay URLs of the task's MCP servers).
-3. Runs `pi --print --mode json` with the task instruction piped to stdin. Pi handles the agent loop, tool execution, retries, and context compaction.
-4. Streams Pi's JSON events into `log` and `usage` messages and returns Pi's final answer as `final_message`.
-
-Because Pi runs inside the serve container while the project files live in the
-task container, the TypeScript extension `task-tools.ts` overrides Pi's `read`,
-`write`, `edit`, and `bash` tools to execute inside the task container via the
-relay (resolving relative paths and running commands in the task's `workdir`).
+## Files
 
 | File | Purpose |
 |---|---|
-| `submission.yaml` | Installs Pi via `npm ci` and a Python venv for the wrapper, then runs `serve.py` |
-| `package.json`, `package-lock.json` | Pinned Pi package and dependency lockfile |
-| `serve.py` | WebSocket entrypoint (`taskbridge.run(harness.solve)`) |
-| `harness.py` | Per-task Pi configuration, subprocess management, and event streaming |
-| `task-tools.ts` | Pi extension redirecting `read`, `write`, `edit`, and `bash` to the task container |
-| `taskbridge.py` | Serve protocol and local HTTP relay (shared across Python samples) |
+| `submission.yaml` | Model, install and serve commands |
+| `serve.py`, `taskbridge.py` | WebSocket server, serve protocol and local HTTP relay |
+| `harness.py` | Prompts, Pi configuration and control flow |
+| `engineering.py`, `py_check.py` | Deterministic checks inside the task container |
+| `routing.py` | Orthogonal routing helpers for pipes, trays and busways |
+| `index_context.py`, `coerce_formats.py` | Document index, last-resort DOCX/ZIP creation |
+| `docs/engineering.md` | Reference for the checks and the contract format |
+| `docs/artifacts-provenance.md` | Model, run and commit behind each dev-set artifact |
+| `artifacts/` | Dev-set deliverables, trajectories and manifest |
 
-## Customizing
+## Tests
 
-In `harness.py`, you can edit `NOTE` (and `TIME_NOTE`) to append instructions to Pi's system
-prompt, or adjust `THINKING` (`off` through `max`, default `max`, the highest) to change
-the reasoning budget. To customize tools, modify `task-tools.ts` or pass
-additional extensions via `-e` in `harness.py`. To upgrade Pi itself, update
-the version in `package.json`, run `npm install --package-lock-only` to refresh
-`package-lock.json`, and commit both files.
+    pip install -r requirements.txt
+    PYTHONPATH=.:tests python -m unittest tests/test_engineering.py tests/test_routing.py tests/test_w22o.py
 
-To change the model, set `model_api` in `submission.yaml` to any model in
-[`docs/models.md`](../../docs/models.md). Claude models
-(`google-cloud/claude-*`, or `anthropic/*` in a local run on your own key) use
-Pi's native `anthropic` provider, and Gemini models (`google-cloud/gemini-*`, or
-`gemini/*` in a local run) use Pi's native `google` provider, inheriting context
-limits, thinking support, and vision support from Pi's built-in catalog. Any
-model not in Pi 1.1.0's catalog, including OpenAI-compatible models and
-`google-cloud/gemini-4-argon`, falls back to `UNKNOWN_MODEL` in `harness.py`
-(128k context, 16k max output tokens, text-only). Update those limits to match
-your model (for Gemini 4 Argon: 1,048,576 context and 65,536 max output
-tokens). For Argon, also leave `reasoning` unset: Pi's `reasoning: true` sends a
-token budget that Argon rejects with `400`.
+Tests that need `ifcopenshell` or `openpyxl` are skipped if the package is missing.
 
-## Notes
+## Origin and license
 
-- Only `read`, `bash`, `edit`, and `write` are enabled. Pi's built-in `grep`, `find`, and `ls` tools are disabled because they would run against the
-  serve container's filesystem rather than the task container (`bash` handles
-  those inside the task container).
-- Individual `bash` calls can run for up to 600 seconds (the protocol maximum).
-- `harness.py` appends the task's remaining minutes to Pi's system prompt, stops Pi 90 seconds before the task deadline, and sends Pi's latest response as `final_message`.
-- Pi is configured (`SETTINGS` in `harness.py`) to retry failed model requests up to 8 times over ~4 minutes, allow up to an hour for silent reasoning streams, and keep Claude's prompt cache warm during long commands.
-- Task MCP servers are passed to Pi via `mcp.json`.
-- `npm ci` installs exact versions from `package-lock.json`, so every build gets the same packages.
+`serve.py`, `taskbridge.py`, `task-tools.ts` and the first version of `harness.py` come from the
+`pi-opus` sample of the official [`ple-kit`](https://github.com/google-research/ple). Apache
+License 2.0, see `LICENSE`.
