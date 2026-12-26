@@ -24,6 +24,12 @@ class RoutingTests(unittest.TestCase):
             b = r.branch(main, (100 * side, 50, 0), 16)
             self.assertEqual(b["a"][0], 8 * side)
             self.assertTrue(r.spacing(main["box"], b["box"]))
+            cut = r.trim(b)
+            self.assertEqual(cut["length"], b["length"] - 2)
+            self.assertEqual((cut["a"][0], cut["b"][0]), (9 * side, 99 * side))
+            self.assertEqual(cut["box"], r.segment(cut["a"], cut["b"], 16)["box"])
+        with self.assertRaises(ValueError):
+            r.trim(r.segment((0, 0, 0), (2, 0, 0), 16))
         with self.assertRaises(ValueError):
             r.branch(main, (1, 50, 0), 2)
         with self.assertRaises(ValueError):

@@ -15,6 +15,9 @@ from pathlib import Path, PurePosixPath
 
 HOME = Path(__file__).resolve().parent
 LIMIT = 64 * 1024**2
+JOINT_GAP = 3  # mm between two parts of one service that still count as connected
+# Supports carry the runs, so their contact is intended.
+SUPPORT = re.compile(r"(?i)(?<![a-z])(?:sup|supports?|hng|hangers?|brackets?|trapezes?|clamps?)(?![a-z])")
 EXT = r"zip|xlsx|docx|pdf|ifc|dxf|csv|json|md|py|txt"
 
 
@@ -345,8 +348,11 @@ def outer_pipes(model, pipes, spec, errors, warnings):
     return result
 
 
-def mesh_pairs(model, tolerance):
-    """Check routes, distribution equipment and proxies against all solids."""
+def mesh_pairs(model, tolerance, touching=None):
+    """Check routes, distribution equipment and proxies against all solids.
+
+    `touching`, a set, receives the pairs that share a face without overlapping.
+    """
     from ifcopenshell import geom
 
     elements = [
@@ -392,6 +398,13 @@ def mesh_pairs(model, tolerance):
             if c.a.id() != c.b.id():
                 a, b = sorted(model.by_id(o.id()).GlobalId for o in (c.a, c.b))
                 hits.add((a, b, mode))
+    if touching is not None:
+        for c in tree.clash_collision_many(subjects, elements, allow_touching=True):
+            if c.a.id() != c.b.id():
+                touching.add(
+                    tuple(sorted(model.by_id(o.id()).GlobalId for o in (c.a, c.b)))
+                )
+        touching -= {(a, b) for a, b, _ in hits}
     return sorted(hits)
 
 
@@ -691,7 +704,6 @@ def ifc_boxes(path, padding=None, *, routing_info=None):
     model = ifcopenshell.open(str(path))
     if routing_info is not None:
         routing_info["blocks"] = {}
-        routing_info["proxies"] = set()
         routing_info["equipment"] = set()
         routing_info["structure"] = set()
         routing_info["names"] = {
@@ -710,7 +722,10 @@ def ifc_boxes(path, padding=None, *, routing_info=None):
             routing_info["warnings"],
         )
         try:
-            hits = mesh_pairs(model, spec.get("tolerance", 0))
+            routing_info["touching"] = set()
+            hits = mesh_pairs(
+                model, spec.get("tolerance", 0), routing_info["touching"]
+            )
             if hits:
                 names = routing_info["names"]
                 fmt_hits = [
@@ -770,9 +785,7 @@ def ifc_boxes(path, padding=None, *, routing_info=None):
                         routing_info["blocks"][key] = [
                             fn(axis) * 1000 for fn in (min, max) for axis in axes
                         ]
-                        if obj.is_a("IfcBuildingElementProxy"):
-                            routing_info["proxies"].add(key)
-                        elif obj.is_a("IfcDistributionElement") and not (
+                        if obj.is_a("IfcDistributionElement") and not (
                             obj.is_a("IfcFlowSegment") or obj.is_a("IfcFlowFitting")
                         ):
                             routing_info["equipment"].add(key)
@@ -1148,7 +1161,7 @@ def inspect_file(name, data, spec, errors, warnings, depth=0):
             if skipped:
                 errors.append(f"{name} incomplete routing geometry {skipped[:5]}")
             networks = spec.get("networks") or {}
-            joint_gap = spec.get("joint_gap", 0)
+            joint_gap = spec.get("joint_gap", JOINT_GAP)
             pipes = {k: v for k, v in info["pipes"].items() if k in boxes}
             unknown = set(networks) - info["routes"]
             if unknown:
@@ -1169,13 +1182,20 @@ def inspect_file(name, data, spec, errors, warnings, depth=0):
             if intrusions:
                 fmt_int = [(_lbl(a), _lbl(b), d) for a, b, d in intrusions[:5]]
                 errors.append(
-                    f"{name} {len(intrusions)} outer pipe intrusions (mm) {fmt_int}. Rebuild flush joints or use fittings."
+                    f"{name} {len(intrusions)} outer pipe intrusions (mm) {fmt_int}. Cut the pipe back to leave a gap of 1 mm, or use fittings."
                 )
             blocks = info["blocks"]
             block_hits, _ = geometry(blocks, gap=1e-5)
             equipment = info.get("equipment", set())
             structure = info.get("structure", set())
-            overlaps, contacts, equip_contacts = [], [], []
+            overlaps, equip_contacts = [], []
+            # Exactly flush solids overlap by 0 mm, yet mesh checkers report some
+            # of these contacts as hard clashes, for round and box sections alike.
+            flush = {
+                (a, b)
+                for a, b in info.get("touching", ())
+                if a in info["routes"] or b in info["routes"]
+            }
             for a, b, depth in block_hits:
                 is_route = a in info["routes"] or b in info["routes"]
                 is_equip = a in equipment or b in equipment
@@ -1188,31 +1208,39 @@ def inspect_file(name, data, spec, errors, warnings, depth=0):
                 if depth > 0:
                     if is_route or is_equip_struct or (a in equipment and b in equipment):
                         overlaps.append((a, b, depth))
-                elif is_route and (a in info["proxies"] or b in info["proxies"]):
-                    contacts.append((a, b))
-                elif is_equip_struct:
+                else:
                     ba, bb = blocks[a], blocks[b]
-                    # Count only side/vertical face contacts (positive extent on 2+ axes)
+                    # Count only face contacts (positive extent on 2+ axes)
                     pos = sum(
                         min(ba[i + 3], bb[i + 3]) - max(ba[i], bb[i]) > 1e-5
                         for i in range(3)
                     )
-                    if pos >= 2:
+                    if pos >= 2 and is_route:
+                        flush.add(tuple(sorted((a, b))))
+                    elif pos >= 2 and is_equip_struct:
                         equip_contacts.append((a, b))
             if overlaps:
                 fmt_ov = [(_lbl(a), _lbl(b), d) for a, b, d in overlaps[:5]]
                 errors.append(
                     f"{name} solid box intrusions (mm) {len(overlaps)} {fmt_ov}"
                 )
-            if contacts:
-                fmt_ct = [(_lbl(a), _lbl(b)) for a, b in contacts[:5]]
-                warnings.append(
-                    f"{name} flush proxy contacts for review {len(contacts)} {fmt_ct}"
+            intended = {frozenset(pair) for pair in spec.get("allowed", [])}
+            flush = sorted(pair for pair in flush if frozenset(pair) not in intended)
+            held = [p for p in flush if any(SUPPORT.search(names.get(g, "")) for g in p)]
+            if held:
+                warnings.append(f"{name} {len(held)} supports touch the runs they carry")
+                flush = [pair for pair in flush if pair not in held]
+            if flush:
+                fmt_fl = [(_lbl(a), _lbl(b)) for a, b in flush[:5]]
+                (errors if joint_gap > 0 else warnings).append(
+                    f"{name} {len(flush)} flush contacts of routed parts (0 mm gap) {fmt_fl}. "
+                    f"A mesh check can count them as clashes. Leave 1 mm: shorten each end, move taps off the face "
+                    f"(up to joint_gap {joint_gap:g} mm counts as connected). List a pair in allowed, or set joint_gap=0, only if the brief demands contact."
                 )
             if equip_contacts:
                 fmt_ec = [(_lbl(a), _lbl(b)) for a, b in equip_contacts[:5]]
-                warnings.append(
-                    f"{name} flush equipment-structure contacts (0 mm gap — verify clearance requirement or shift off wall) {len(equip_contacts)} {fmt_ec}"
+                errors.append(
+                    f"{name} flush equipment-structure contacts (0 mm gap, a mesh check can count them as clashes, move the equipment 1 mm off) {len(equip_contacts)} {fmt_ec}"
                 )
             components = {}
             pairs, groups = geometry(
@@ -1384,10 +1412,10 @@ def audit(contract, stage="check", home=HOME):
                     "near limit: ",
                     "sensitive: ",
                     "shared feed ",
-                    "flush proxy contacts",
                 )
             )
-            or " flush proxy contacts for review " in w
+            or " supports touch the runs they carry" in w
+            or " flush contacts of routed parts " in w
             for w in warnings
         )
         and not state.exists()

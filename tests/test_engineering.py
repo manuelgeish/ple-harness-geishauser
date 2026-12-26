@@ -215,7 +215,7 @@ class Tests(unittest.TestCase):
 
         for x, finding in [
             (2.9, "solid box intrusions"),
-            (3.0, "flush proxy contacts"),
+            (3.0, "flush contacts"),
         ]:
             mat[:3, 3] = [x, 0, 0]
             api.run("geometry.edit_object_placement", model, product=wall, matrix=mat)
@@ -223,9 +223,26 @@ class Tests(unittest.TestCase):
                 "route.ifc", model.to_string().encode(), {"routing": True}
             )
             self.assertTrue(
-                any(finding in item for item in (errors if x < 3 else warnings)),
+                any(finding in item for item in errors),
                 (errors, warnings),
             )
+        # the contact is an error, unless it is intended or 1 mm stays free
+        flush = lambda **spec: any(
+            "flush contacts" in item
+            for item in self.inspect(
+                "route.ifc", model.to_string().encode(), dict(spec, routing=True)
+            )[0]
+        )
+        pair = [p.GlobalId for p in model.by_type("IfcElement")]
+        self.assertTrue(flush())
+        self.assertFalse(flush(joint_gap=0))
+        self.assertFalse(flush(allowed=[pair]))
+        for label, expected in (("SUP-BW-01", False), ("Hanger 3", False), ("Supply tap", True)):
+            wall.Name = label
+            self.assertEqual(flush(), expected, label)
+        mat[0, 3] = 3.001
+        api.run("geometry.edit_object_placement", model, product=wall, matrix=mat)
+        self.assertFalse(flush())
 
     def test_pipe_contact_and_intrusion(self):
         pipes = {
@@ -387,6 +404,18 @@ class Tests(unittest.TestCase):
         mat[0, 3] = 0.05
         api.run("geometry.edit_object_placement", model, product=obj, matrix=mat)
         self.assertEqual(verify(), ([], []))
+        # exactly flush is reported unless the contact is listed as intended
+        allowed = spec.pop("allowed")
+        errors, _ = verify()
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("1 flush contacts", errors[0])
+        # 1 mm apart is clean and still connected
+        mat[0, 3] = 0.051
+        api.run("geometry.edit_object_placement", model, product=obj, matrix=mat)
+        self.assertEqual(verify()[0], [])
+        mat[0, 3] = 0.05
+        api.run("geometry.edit_object_placement", model, product=obj, matrix=mat)
+        spec["allowed"] = allowed
         spec["outer_diameter_mm"] = dict.fromkeys(networks, 120)
         self.assertTrue(any("intrusions" in err for err in verify()[0]))
         spec["outer_diameter_mm"] = dict.fromkeys(networks, 100)

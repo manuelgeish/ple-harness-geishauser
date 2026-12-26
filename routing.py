@@ -359,6 +359,20 @@ def plan(
     return best
 
 
+def trim(run, gap=1.0):
+    """Shorten a run at both ends, so that it does not touch what it connects."""
+    i, sign = run["axis"], 1 if run["b"][run["axis"]] > run["a"][run["axis"]] else -1
+    if not math.isfinite(gap) or gap < 0 or run["length"] <= 2 * gap + EPS:
+        raise ValueError("run too short for this gap")
+    a, b, box = list(run["a"]), list(run["b"]), list(run["box"])
+    a[i] += sign * gap
+    b[i] -= sign * gap
+    box[i] += gap
+    box[i + 3] -= gap
+    length = run["length"] - 2 * gap
+    return {"a": tuple(a), "b": tuple(b), "axis": i, "box": tuple(box), "length": length}
+
+
 def repair_joint(main, run, width, height=None):
     """Rebuild the near end of a declared joint. Reject ambiguous crossing runs."""
     i = run["axis"]

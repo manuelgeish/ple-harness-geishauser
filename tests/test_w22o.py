@@ -54,7 +54,15 @@ class Checks(unittest.TestCase):
                 "ifc-" + e.script_digest(script.read_bytes(), spec) + ".json"
             )
             receipt.write_text(
-                json.dumps({"errors": [], "warnings": ["shared feed (0,0)"]})
+                json.dumps(
+                    {
+                        "errors": [],
+                        "warnings": [
+                            "shared feed (0,0)",
+                            "m.ifc 3 supports touch the runs they carry",
+                        ],
+                    }
+                )
             )
             self.assertIn(
                 e.audit(c, "save", root)["status"], ["saved", "saved_partial"]

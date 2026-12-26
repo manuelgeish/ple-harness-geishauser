@@ -580,7 +580,8 @@ entry_reach=allowed,returns=opposite_spines). Use lateral = half the sum of both
 half-widths and required gap plus reserve. Nest paths if vertical separation cannot fit.
 Keep feeds at the drawing coordinates in the audit. Use only justified offsets.
 Check source inventory and EXPRESS validation on the final deterministic IFC.
-Use routing.jacket, segment, branch and repair_joint for flush outer cutbacks.
+Use routing.jacket, segment, branch and repair_joint for outer cutbacks, then
+routing.trim(run, 1) on every run, so that 1 mm stays free at each joint.
 Check fittings, supports and all required outlets separately. Resolve every mesh hit
 and verify connected coverage on reopened IFC. Keep deliverables self-contained.
 """
@@ -603,9 +604,11 @@ common origin. Provide outer_diameter_mm by pipe GlobalId, including insulation 
 jacket, even if the IFC models only the bare cylinder. Model fittings explicitly.
 Do not add radial padding to an already insulated diameter. Use padding (extra mm per GlobalId),
 tolerance and gap in mm, allowed (intentional contact pairs), networks (GlobalId to
-service). joint_gap is a separate connection distance in mm, default zero. Set from
+service). joint_gap is a separate connection distance in mm, default 3. Set from
 the brief if specified. Map ALL flow segments and flow fittings. Never force connectivity by adding a
-positive overlap. Use flush connections or explicit fittings. Check nominal outside
+positive overlap. Exactly flush faces (0 mm) can be counted as clashes too. Leave
+about 1 mm between a run and its fitting, header, riser, tap or equipment, and
+between equipment and walls, unless the brief demands contact. Supports may touch. Check nominal outside
 radii, then independently verify solids, continuity and reach to each required endpoint.
 Run python3 {path}/py_check.py 360 after final changes to script-generated IFC.
 Import engineering from this directory for ifc_boxes and geometry. Use engineering.route(start,goal,obstacles,bounds,
